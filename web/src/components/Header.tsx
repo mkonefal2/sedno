@@ -37,15 +37,14 @@ export function Header({
     <header className="sticky top-0 z-30 w-full bg-paper-bg/95 dark:bg-night-bg/95 backdrop-blur-sm border-b border-paper-border/75 dark:border-night-border safe-top">
       <div className="max-w-[560px] mx-auto px-5">
         <div className="h-14 flex items-center justify-between gap-3">
-          <div className="flex items-baseline gap-3 min-w-0">
+          <div className="flex items-center gap-3.5 min-w-0">
             <button
               type="button"
               onClick={onBrandClick}
-              className="font-serif text-[23px] leading-none font-medium tracking-tight text-paper-ink dark:text-night-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent rounded-sm"
+              className="shrink-0 font-mono uppercase font-semibold tracking-[0.35em] mr-[-0.35em] text-lg sm:text-xl leading-none text-paper-ink dark:text-night-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent rounded-sm"
               title="Przewiń na górę"
             >
-              Sedno
-              <span className="text-paper-accent dark:text-night-accent">.</span>
+              SEDNO
             </button>
             <time
               dateTime={editionDate}

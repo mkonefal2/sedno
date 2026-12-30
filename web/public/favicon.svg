@@ -1,14 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Sedno">
   <rect width="512" height="512" fill="#F7F5F0" />
   <text
-    x="236"
+    x="256"
     y="356"
     text-anchor="middle"
-    font-family="Georgia, 'Times New Roman', serif"
+    font-family="'IBM Plex Mono', ui-monospace, 'Courier New', monospace"
     font-size="312"
-    font-weight="500"
+    font-weight="600"
     fill="#1C1B19"
-    letter-spacing="-6"
   >S</text>
-  <circle cx="348" cy="336" r="22" fill="#2F5D50" />
 </svg>

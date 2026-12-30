@@ -7,6 +7,7 @@ export default {
       fontFamily: {
         serif: ['"Newsreader"', 'Georgia', '"Times New Roman"', 'serif'],
         sans: ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
         paper: {

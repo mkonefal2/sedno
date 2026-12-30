@@ -103,9 +103,8 @@ export function App() {
     return (
       <div className="min-h-[100dvh] safe-area-shell flex items-center justify-center px-5 bg-paper-bg dark:bg-night-bg">
         <div className="text-center">
-          <p className="font-serif text-3xl font-medium text-paper-ink dark:text-night-ink">
-            Sedno
-            <span className="text-paper-accent dark:text-night-accent">.</span>
+          <p className="font-mono uppercase font-semibold tracking-[0.35em] pl-[0.35em] text-xl leading-none text-paper-ink dark:text-night-ink">
+            SEDNO
           </p>
           <p className="mt-2 text-xs text-paper-muted dark:text-night-muted">
             Wczytywanie dzisiejszego wydania…

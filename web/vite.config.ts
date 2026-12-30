@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['sedno-icon.svg'],
+      includeAssets: ['favicon.svg'],
       manifest: {
         name: 'Sedno',
         short_name: 'Sedno',
@@ -22,7 +22,7 @@ export default defineConfig({
         scope: './',
         icons: [
           {
-            src: 'sedno-icon.svg',
+            src: 'favicon.svg',
             sizes: 'any',
             type: 'image/svg+xml',
             purpose: 'any maskable',
