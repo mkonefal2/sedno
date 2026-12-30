@@ -3,6 +3,7 @@ import {
   PROFILE_META,
   PROFILE_ORDER,
   SourceItem,
+  normalizeProfile,
 } from '../types';
 
 interface SourceProfileBarProps {
@@ -20,15 +21,16 @@ export function SourceProfileBar({
 
   const counts = sources.reduce<Record<EditorialProfile, number>>(
     (acc, src) => {
-      acc[src.profile] = (acc[src.profile] ?? 0) + 1;
+      const normalized = normalizeProfile(src.profile);
+      acc[normalized] = (acc[normalized] ?? 0) + 1;
       return acc;
     },
     {
-      agencja: 0,
-      centrum: 0,
-      liberalne: 0,
-      konserwatywne: 0,
+      dziennik: 0,
+      nadawca: 0,
+      portal: 0,
       branzowe: 0,
+      think_tank: 0,
     }
   );
 
@@ -59,7 +61,7 @@ export function SourceProfileBar({
   }
 
   return (
-    <div aria-label="Rozkład profili redakcyjnych źródeł">
+    <div aria-label="Rozkład typów źródeł">
       <div className="flex h-[3px] w-full overflow-hidden bg-[#E6E2D8] dark:bg-[#2A2926] gap-[2px]">
         {activeProfiles.map((profile) => {
           const widthPct = (counts[profile] / total) * 100;

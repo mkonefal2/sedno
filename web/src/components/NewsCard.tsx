@@ -1,7 +1,17 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
-import { Card, PROFILE_META } from '../types';
+import { Card, getProfileMeta } from '../types';
 import { SourceProfileBar } from './SourceProfileBar';
+
+function formatPublisherCount(count: number): string {
+  if (count === 1) return '1 niezależny wydawca';
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) {
+    return `${count} niezależnych wydawców`;
+  }
+  return `${count} niezależnych wydawców`;
+}
 
 interface NewsCardProps {
   card: Card;
@@ -18,6 +28,13 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
 
   const numberLabel = String(index + 1).padStart(2, '0');
   const totalLabel = String(total).padStart(2, '0');
+  const hasDistinctPublisherCount =
+    typeof card.publisher_count === 'number' &&
+    card.publisher_count > 0 &&
+    card.publisher_count < card.source_count;
+  const sourcesButtonLabel = hasDistinctPublisherCount
+    ? `Źródła (${card.source_count}, w tym ${formatPublisherCount(card.publisher_count!)}) — zobacz różne ujęcia`
+    : `Źródła (${card.source_count}) — zobacz różne ujęcia`;
 
   return (
     <article className="animate-card-fade py-2 lg:py-0">
@@ -53,7 +70,7 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
           aria-expanded={sourcesOpen}
           className="mt-5 w-full flex items-center justify-between gap-2 text-left font-mono text-xs uppercase tracking-[0.1em] text-paper-ink dark:text-night-ink hover:text-paper-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent py-1"
         >
-          <span>Źródła ({card.source_count}) — zobacz różne ujęcia</span>
+          <span>{sourcesButtonLabel}</span>
           <ChevronDown
             className={[
               'w-4 h-4 shrink-0 text-paper-muted dark:text-night-muted transition-transform duration-200',
@@ -66,7 +83,11 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
         {sourcesOpen && (
           <ul className="mt-4 border-t border-[#DDD8CE]/80 dark:border-[#2A2926] divide-y divide-[#DDD8CE]/70 dark:divide-[#2A2926] animate-card-fade">
             {card.sources.map((source, idx) => {
-              const profileMeta = PROFILE_META[source.profile];
+              const profileMeta = getProfileMeta(source.profile);
+              const showPublisher =
+                Boolean(source.publisher_group) &&
+                source.publisher_group!.trim().toLowerCase() !==
+                  source.name.trim().toLowerCase();
               return (
                 <li key={`${source.url}-${idx}`} className="py-3.5">
                   <a
@@ -76,12 +97,13 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
                     className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0">
                         <span className="text-[13px] font-medium text-paper-ink dark:text-night-ink group-hover:text-paper-accent dark:group-hover:text-night-accent transition-colors truncate">
                           {source.name}
                         </span>
                         <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-paper-muted dark:text-night-muted">
                           {profileMeta.label}
+                          {showPublisher ? ` · ${source.publisher_group}` : ''}
                         </span>
                       </div>
                       <ExternalLink

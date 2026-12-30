@@ -12,7 +12,7 @@ from config import TIER_WEIGHTS
 
 Category = Literal["Polska", "Świat", "Gospodarka", "Tech"]
 EditorialProfile = Literal[
-    "agencja", "centrum", "liberalne", "konserwatywne", "branzowe"
+    "dziennik", "nadawca", "portal", "branzowe", "think_tank"
 ]
 SourceKind = Literal["news", "analysis"]
 SourceTier = Literal[1, 2, 3]
@@ -94,7 +94,9 @@ class SourceConfig(BaseModel):
     profile: EditorialProfile
     kind: SourceKind
     tier: SourceTier
+    publisher_group: str = Field(min_length=1)
     rss_url: str = Field(min_length=1)
+    site_url: Optional[str] = None
     enabled: bool = True
     ci_enabled: bool = True
     fallback_rss_url: Optional[str] = None
@@ -106,11 +108,11 @@ class SourceConfig(BaseModel):
             raise ValueError("rss_url musi zaczynać się od http:// lub https://")
         return value
 
-    @field_validator("fallback_rss_url")
+    @field_validator("site_url", "fallback_rss_url")
     @classmethod
-    def validate_fallback_rss_url(cls, value: Optional[str]) -> Optional[str]:
+    def validate_optional_url(cls, value: Optional[str]) -> Optional[str]:
         if value is not None and not value.startswith(("http://", "https://")):
-            raise ValueError("fallback_rss_url musi zaczynać się od http:// lub https://")
+            raise ValueError("URL musi zaczynać się od http:// lub https://")
         return value
 
 
@@ -124,6 +126,7 @@ class RawArticle(BaseModel):
     profile: EditorialProfile
     kind: SourceKind = "news"
     tier: SourceTier = 2
+    publisher_group: str = ""
     original_title: str
     cleaned_title: str
     cleaned_lead: str
@@ -133,6 +136,10 @@ class RawArticle(BaseModel):
     @property
     def outlet_domain(self) -> str:
         return extract_outlet_domain(self.url) or self.source_name.lower()
+
+    @property
+    def effective_publisher_group(self) -> str:
+        return self.publisher_group.strip().lower() or self.outlet_domain
 
 
 class ArticleCluster(BaseModel):
@@ -147,18 +154,22 @@ class ArticleCluster(BaseModel):
         return len({article.outlet_domain for article in self.articles})
 
     @property
+    def unique_publisher_count(self) -> int:
+        return len({article.effective_publisher_group for article in self.articles})
+
+    @property
     def weighted_score(self) -> float:
-        """Suma wag unikalnych domen w klastrze (tier 1=1.5, 2=1.0, 3=0.6)."""
-        best_tier_by_domain: dict[str, int] = {}
+        """Suma wag unikalnych grup wydawniczych w klastrze (najlepszy tier grupy)."""
+        best_tier_by_group: dict[str, int] = {}
         for article in self.articles:
-            domain = article.outlet_domain
+            group = article.effective_publisher_group
             if (
-                domain not in best_tier_by_domain
-                or article.tier < best_tier_by_domain[domain]
+                group not in best_tier_by_group
+                or article.tier < best_tier_by_group[group]
             ):
-                best_tier_by_domain[domain] = article.tier
+                best_tier_by_group[group] = article.tier
         return sum(
-            TIER_WEIGHTS.get(tier, 1.0) for tier in best_tier_by_domain.values()
+            TIER_WEIGHTS.get(tier, 1.0) for tier in best_tier_by_group.values()
         )
 
     @property
@@ -186,6 +197,7 @@ class SourceItem(BaseModel):
 
     name: str = Field(min_length=1)
     profile: EditorialProfile
+    publisher_group: str = ""
     original_title: str = Field(min_length=1)
     url: str = Field(min_length=1)
 
@@ -205,6 +217,7 @@ class Card(BaseModel):
     title: str = Field(min_length=1)
     what_happened: str = Field(min_length=1)
     source_count: int = Field(ge=1)
+    publisher_count: int = Field(default=1, ge=1)
     sources: list[SourceItem] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -212,6 +225,10 @@ class Card(BaseModel):
         if self.source_count != len(self.sources):
             raise ValueError(
                 f"source_count ({self.source_count}) musi być równe len(sources) ({len(self.sources)})"
+            )
+        if self.publisher_count > self.source_count:
+            raise ValueError(
+                f"publisher_count ({self.publisher_count}) nie może być większe niż source_count ({self.source_count})"
             )
         return self
 
@@ -225,6 +242,7 @@ class AnalysisItem(BaseModel):
     what_happened: str = Field(min_length=1)
     source_name: str = Field(min_length=1)
     profile: EditorialProfile
+    publisher_group: str = ""
     tier: SourceTier
     url: str = Field(min_length=1)
     published_at: str
@@ -243,6 +261,25 @@ class AnalysisItem(BaseModel):
         return value
 
 
+class RegisteredSource(BaseModel):
+    """Wpis rejestru monitorowanych źródeł publikowany w latest.json (źródło prawdy dla UI)."""
+
+    name: str = Field(min_length=1)
+    category: Category
+    profile: EditorialProfile
+    kind: SourceKind
+    tier: SourceTier
+    publisher_group: str = Field(min_length=1)
+    url: str = Field(min_length=1)
+
+    @field_validator("url")
+    @classmethod
+    def validate_url(cls, value: str) -> str:
+        if not value.startswith(("http://", "https://")):
+            raise ValueError("url musi zaczynać się od http:// lub https://")
+        return value
+
+
 class Edition(BaseModel):
     """Pełny kontrakt danych zapisywany do web/public/data/latest.json."""
 
@@ -250,8 +287,9 @@ class Edition(BaseModel):
     generated_at: str
     next_edition_at: str
     mode: Literal["deterministic"] = "deterministic"
-    cards: list[Card] = Field(max_length=12)
+    cards: list[Card] = Field(max_length=10)
     analyses: list[AnalysisItem] = Field(default_factory=list, max_length=4)
+    sources_registry: list[RegisteredSource] = Field(default_factory=list)
 
     @field_validator("edition_date")
     @classmethod
@@ -275,6 +313,7 @@ class EditionState(BaseModel):
     canonical_urls: list[str] = Field(default_factory=list)
     analysis_ids: list[str] = Field(default_factory=list)
     analysis_urls: list[str] = Field(default_factory=list)
+    card_fingerprints: list[str] = Field(default_factory=list)
 
     @field_validator("edition_date")
     @classmethod

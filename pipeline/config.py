@@ -6,11 +6,22 @@ import os
 from pathlib import Path
 
 TIMEZONE = "Europe/Warsaw"
-LOOKBACK_HOURS = int(os.getenv("SEDNO_LOOKBACK_HOURS", "48"))
+NEWS_LOOKBACK_HOURS = int(os.getenv("SEDNO_NEWS_LOOKBACK_HOURS", "30"))
+ANALYSIS_LOOKBACK_HOURS = int(os.getenv("SEDNO_ANALYSIS_LOOKBACK_HOURS", "72"))
+LOOKBACK_HOURS = int(os.getenv("SEDNO_LOOKBACK_HOURS", str(NEWS_LOOKBACK_HOURS)))
 # Próg podobieństwa kosinusowego skalibrowany dla n-gramów znakowych char_wb (3, 5).
 SIMILARITY_THRESHOLD = float(os.getenv("SEDNO_SIMILARITY_THRESHOLD", "0.32"))
-MAX_CARDS = 12
-NEWS_MAX_CARDS = 12
+ANALYSIS_NEWS_OVERLAP_THRESHOLD = float(
+    os.getenv("SEDNO_ANALYSIS_OVERLAP_THRESHOLD", "0.24")
+)
+CARD_NEAR_DUPLICATE_THRESHOLD = float(
+    os.getenv("SEDNO_CARD_DEDUP_THRESHOLD", "0.26")
+)
+STATE_REPEAT_SIMILARITY_THRESHOLD = float(
+    os.getenv("SEDNO_STATE_REPEAT_THRESHOLD", "0.26")
+)
+MAX_CARDS = 10
+NEWS_MAX_CARDS = 10
 MIN_CARDS_PER_CATEGORY = 2
 MAX_CARDS_PER_CATEGORY = 4
 MAX_ANALYSES = 4
@@ -47,13 +58,14 @@ DEFAULT_OUTPUT_PATH = BASE_DIR.parent / "web" / "public" / "data" / "latest.json
 
 CATEGORIES_ORDER = ("Polska", "Świat", "Gospodarka", "Tech")
 
-# Niższa wartość oznacza wyższy priorytet neutralności przy wyborze nagłówka.
+# Niższa wartość oznacza wyższy priorytet wyłącznie jako tie-breaker przy wyborze nagłówka.
+# Wszystkie portale ogólnoinformacyjne i nadawcy mają równą wagę (brak preferencji ideologicznych).
 PROFILE_PRIORITY: dict[str, int] = {
-    "agencja": 0,
-    "centrum": 1,
-    "branzowe": 2,
-    "liberalne": 3,
-    "konserwatywne": 4,
+    "dziennik": 0,
+    "branzowe": 1,
+    "think_tank": 1,
+    "nadawca": 2,
+    "portal": 2,
 }
 
 # Segmenty ścieżki URL oznaczające treści sponsorowane, lifestyle'owe lub reklamowe.
@@ -85,6 +97,11 @@ NEGATIVE_URL_SEGMENTS: tuple[str, ...] = (
     "/przepisy/",
     "/uroda/",
     "/moda/",
+    "/kryminalne/",
+    "/wypadki/",
+    "/kronika-policyjna/",
+    "/plotka/",
+    "/moto/porady/",
 )
 
 # Wzorce wykluczające szum, reklamę i klikbajt jeszcze przed klasteryzacją (case-insensitive).
@@ -148,6 +165,23 @@ NEGATIVE_TITLE_PATTERNS: tuple[str, ...] = (
     r"\bgdzie\s+obejrzeć\s+mecz\b",
     r"\btransmisja\s+meczu\b",
     r"\bo\s+której\s+godzinie\s+mecz\b",
+    # Lokalna kronika kryminalna i wypadki drogowe
+    r"\b(?:zwłoki|ciało)\s+(?:kobiety|mężczyzny|nastolatk\w*|dziecka|noworodka|senior\w*)\s+(?:w|na|znaleziono)\b",
+    r"\bznaleziono\s+(?:zwłoki|ciało)\s+(?:kobiety|mężczyzny|nastolatk\w*|dziecka|noworodka)\b",
+    r"\bmakabryczn\w*\s+odkryci\w*\b",
+    r"\b(?:brutaln\w*\s+)?zabójstw\w*\s+(?:kobiety|mężczyzny|żony|męża|partnerk\w*|matki|ojca|w\s+sklepie|na\s+zapleczu)\b",
+    r"\b(?:zbrodni\w*|tragedi\w*)\s+(?:na\s+zapleczu|w\s+sklepie|w\s+domu\s+jednorodzinnym|na\s+osiedlu)\b",
+    r"\bpijan\w*\s+kierowc\w*\b",
+    r"\b(?:tragiczny|śmiertelny)\s+wypadek\s+(?:na|w|pod)\b",
+    r"\b(?:potrącił|potrącenie)\s+(?:pieszą|pieszego|dziecko|rowerzyst\w*)\b",
+    r"\b(?:poszukiwan\w*|zaginął|zaginęła)\s+\d{1,2}-?lat\w*\b",
+    r"\b(?:wyszedł|wyszła)\s+z\s+domu\s+i\s+nie\s+wrócił\w*\b",
+    # Codzienne komunikaty cen paliw, lotto i niedziele handlowe
+    r"\bmaksymalne\s+ceny\s+paliw\s+(?:w|na)\s+(?:poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę|dziś|dzisiaj|jutro|\d{1,2}\s+\w+)\b",
+    r"\bceny\s+paliw\s+(?:na|w)\s+(?:dziś|dzisiaj|jutro|sylwestra|weekend|poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę|\d{1,2}\s+\w+)\b",
+    r"\bile\s+(?:dziś|dzisiaj|jutro)\s+zapłacimy\s+za\s+(?:paliwo|tankowanie)\b",
+    r"\bwyniki\s+(?:lotto|eurojackpot|mini\s+lotto|multi\s+multi)\b",
+    r"\bniedziel\w*\s+handlow\w*\b.*\b(?:kiedy|czy\s+sklepy|otwarte)\b",
 )
 
 # Wzorce sprawdzane na początku leada wyłącznie dla kind == "news" (nie dla analiz).

@@ -1,366 +1,350 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T13:26:13+01:00",
+  "generated_at": "2026-12-30T14:08:23+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
     {
-      "id": "polska-jest-wyrok-sadu-w-sprawie-wadysawa-teofila-bartoszewskieg",
-      "category": "Polska",
-      "title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
-      "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie. W związku z wyrokiem premier tego samego dnia przyjął dymisję Bartoszewskiego z funkcji wiceministra spraw zagranicznych.",
-      "source_count": 10,
+      "id": "tech-kradziez-kodu-modeli-gemini-atakujacy-wamali-sie-do-chmury",
+      "category": "Tech",
+      "title": "Google wykryło kradzież kodu związanego z modelami Gemini",
+      "what_happened": "Alphabet jest we wtorek najmocniej taniejącym technologicznym blue chipem z tzw. wspaniałej siódemki. To reakcja na ogłoszenie przez należące do tej spółki Google, że ​​haker wykradł kopie kodu modeli sztucznej inteligencji Gemini, informuje Bloomberg.",
+      "source_count": 9,
+      "publisher_count": 9,
       "sources": [
         {
-          "name": "Puls Biznesu",
+          "name": "CyberDefence24",
           "profile": "branzowe",
-          "original_title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
-          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Kradzież kodu modeli Gemini. Atakujący włamali się do chmury Google'a",
+          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/kradziez-kodu-modeli-gemini-atakujacy-wlamali-sie-do-chmury-googlea"
+        },
+        {
+          "name": "Puls Biznesu",
+          "profile": "dziennik",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Google wykryło kradzież kodu związanego z modelami Gemini",
+          "url": "https://www.pb.pl/google-poinformowalo-o-kradziezy-kodu-sztucznej-inteligencji-gemini-1272853"
+        },
+        {
+          "name": "Rzeczpospolita — Ekonomia",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Hakerzy wykradli kod modeli sztucznej inteligencji Google Gemini",
+          "url": "https://cyfrowa.rp.pl/sztuczna-inteligencja/art45696861-hakerzy-wykradli-kod-modeli-sztucznej-inteligencji-google-gemini"
+        },
+        {
+          "name": "PurePC",
+          "profile": "branzowe",
+          "publisher_group": "PurePC",
+          "original_title": "Google potwierdza kradzież kodu Gemini 4 Hydrogen i Carbon. Włamywacz wykorzystał lukę związaną z danymi pracownika",
+          "url": "https://www.purepc.pl/google-kradziez-kodu-gemini-4-hydrogen-gemini-4-carbon-wlamanie"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
+          "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekly-kody-wiodacych-modeli-ai-gemini-4-hydrogen-i-gemini-4-carbon-st9410018"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Poważny cyberatak na Google’a. Sprawą zajęło się FBI",
+          "url": "https://niezalezna.pl/swiat/powazny-cyberatak-na-google-a-sprawa-zajelo-sie-fbi/587439"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
+          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/cyberatak-na-google-hakerzy-ukradli-wazny-kod/34ks783"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Cyberatak na Google. Skradziono kod dwóch modeli Al",
+          "url": "https://dorzeczy.pl/swiat/993807/cyberatak-na-google-hakerzy-wykradli-kod-dwoch-modeli-al.html"
+        },
+        {
+          "name": "Spider's Web",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Spider's Web",
+          "original_title": "Ktoś włamał się do Google'a. Ukradł kod Gemini 4",
+          "url": "https://spidersweb.pl/2026/12/ukradl-kod-gemini-4-google.html"
+        }
+      ]
+    },
+    {
+      "id": "polska-prokuratura-umorzya-sledztwo-w-sprawie-mieszkania-daniela",
+      "category": "Polska",
+      "title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka",
+      "what_happened": "Prokuratura Okręgowa w Warszawie umorzyła śledztwo dotyczące zakupu przez Daniela Obajtka mieszkania na warszawskim Bemowie po cenie niższej od rynkowej. Śledczy badali, czy korzystna transakcja z 2018 r. miała związek ze sponsoringiem Akademii Piłkarskiej Beniaminek Krosno przez Orlen, którym kierował wówczas Obajtek.",
+      "source_count": 9,
+      "publisher_count": 9,
+      "sources": [
+        {
+          "name": "Rzeczpospolita",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka",
+          "url": "https://www.rp.pl/prawo-karne/art45699751-prokuratura-umorzyla-sledztwo-w-sprawie-mieszkania-daniela-obajtka"
+        },
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka. Jest decyzja",
+          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424000,obajtek-zakup-mieszkania-prof-bud-umorzenie-sledztwa.html"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Kapiszon zamiast afery! Prokuratura umarza śledztwo ws. Obajtka. \"To było totalne kłamstwo!\"",
+          "url": "https://niezalezna.pl/polska/kapiszon-zamiast-afery-prokuratura-umarza-sledztwo-ws-obajtka-to-bylo-totalne-klamstwo/587489"
         },
         {
           "name": "Bankier.pl",
           "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Brak dowodów na łapówkarstwo. Prokuratura kończy sprawę zakupu lokalu Obajtka",
+          "url": "https://www.bankier.pl/wiadomosc/brak-dowodow-na-lapowkarstwo-prokuratura-konczy-sprawe-zakupu-lokalu-obajtka-9244592.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Onet — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Prokuratura zdecydowała w sprawie śledztwa dotyczącego Daniela Obajtka. Chodzi o mieszkanie",
+          "url": "https://wiadomosci.onet.pl/kraj/wraca-sprawa-mieszkania-daniela-obajtka-nowa-decyzja-prokuratury/sl8r6nb"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest decyzja prokuratury",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198689,sledztwo-ws-mieszkania-daniela-obajtka-umorzone-jest-decyzja.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest ruch prokuratury",
+          "url": "https://biznes.interia.pl/finanse/news-koniec-sprawy-mieszkania-obajtka-nowe-informacje-z-prokuratu,nId,23594514"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Mieli znaleźć haka na Obajtka. Prokuratura Żurka umorzyła śledztwo",
+          "url": "https://dorzeczy.pl/opinie/994140/porazka-prokuratury-zurka-sledztwo-w-sprawie-obajtka-umorzone.html"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka umorzone. Nie wykazano powiązań",
+          "url": "https://www.rmf24.pl/regiony/warszawa/news-sledztwo-ws-mieszkania-daniela-obajtka-umorzone-nie-wykazano,nIdn,1032262"
+        }
+      ]
+    },
+    {
+      "id": "polska-jest-wyrok-sadu-w-sprawie-wadysawa-teofila-bartoszewskieg",
+      "category": "Polska",
+      "title": "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych. Sąd apelacyjny podjął decyzję",
+      "what_happened": "Sąd Apelacyjny w Warszawie w środę w większości utrzymał w mocy wyrok, na podstawie którego wiceszef MSZ Władysław Teofil Bartoszewski ma zapłacić Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie kilkanaście milionów złotych wraz z odsetkami.",
+      "source_count": 11,
+      "publisher_count": 8,
+      "sources": [
+        {
+          "name": "Puls Biznesu",
+          "profile": "dziennik",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
+        },
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych. Sąd apelacyjny podjął decyzję",
+          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11423899,sad-apelacyjny-w-warszawie-wyrok-w-sprawie-bartoszewskiego.html"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
           "original_title": "Apelacja Bartoszewskiego odrzucona. Premier przyjął dymisję wiceszefa MSZ",
           "url": "https://www.bankier.pl/wiadomosc/apelacja-bartoszewskiego-odrzucona-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-9244532.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
+          "name": "WP Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Wirtualna Polska Holding",
+          "original_title": "13 mln zł do oddania. Sprawdziliśmy oświadczenie majątkowe Bartoszewskiego",
+          "url": "https://wiadomosci.wp.pl/dymisja-w-rzadzie-skad-bartoszewski-wezmie-13-milionow-7367199270955424a"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
+          "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
+        },
+        {
           "name": "Interia — Biznes",
-          "profile": "centrum",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
           "original_title": "Małe oszczędności i drogi zegarek. Oświadczenie majątkowe Bartoszewskiego",
           "url": "https://biznes.interia.pl/polityka/news-skromne-oszczednosci-i-drogi-zegarek-oto-majatek-bartoszewsk,nId,23594475"
         },
         {
-          "name": "WP Wiadomości",
-          "profile": "centrum",
-          "original_title": "Wyrok ws. Bartoszewskiego. Złożył rezygnację",
-          "url": "https://wiadomosci.wp.pl/wyrok-ws-bartoszewskiego-zlozyl-rezygnacje-7367176638802336a"
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Premier przyjął dymisję. Bartoszewski traci stanowisko w MSZ",
+          "url": "https://dorzeczy.pl/kraj/994062/afera-w-rzadzie-bartoszewski-traci-stanowisko-w-msz.html"
         },
         {
           "name": "Polsat News — Polska",
-          "profile": "centrum",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
           "original_title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
           "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/wladyslaw-teofil-bartoszewski-zdymisjonowany-poklosie-wyroku-sadu/"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
           "original_title": "Sąd apelacyjny podtrzymał wyrok. Bartoszewski musi oddać kilkanaście milionów",
           "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198298,sad-apelacyjny-podtrzymal-wyrok-bartoszewski-musi-oddac-kilkanascie.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
           "name": "Business Insider Polska",
-          "profile": "centrum",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
           "original_title": "Dymisja po wyroku sądu. Taki majątek ma Władysław T. Bartoszewski",
           "url": "https://businessinsider.com.pl/wiadomosci/wladyslaw-bartoszewski-odchodzi-z-rzadu-co-ma-w-majatku/64tr51p"
         },
         {
           "name": "Onet — Wiadomości",
-          "profile": "centrum",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
           "original_title": "Zapadła decyzja. Dymisja w rządzie po wyroku sądu",
           "url": "https://wiadomosci.onet.pl/kraj/zapadla-decyzja-dymisja-w-rzadzie-po-wyroku-sadu/l446xxl"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
-          "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "Premier przyjął dymisję. Bartoszewski traci stanowisko w MSZ",
-          "url": "https://dorzeczy.pl/kraj/994062/afera-w-rzadzie-bartoszewski-traci-stanowisko-w-msz.html"
         }
       ]
     },
     {
       "id": "polska-konrad-berkowicz-doacza-do-nowego-ugrupowania-w-domu-najl",
       "category": "Polska",
-      "title": "Konrad Berkowicz dołącza do nowego ugrupowania. \"W domu najlepiej\"",
-      "what_happened": "Konrad Berkowicz dołączył do Radykalnej Prawicy Janusza Korwin-Mikkego. - Radykalna Prawica potrzebuje skrzydła umiarkowanego - mówił polityk na nagraniu opublikowanym w sieci. W rozmowie z PAP wskazał jednocześnie, że nie złożył rezygnacji ani z pełnienia funkcji wiceprezesa w Nowej Nadziei, ani z członkostwa w Radzie Liderów Konfederacji, ani z członkostwa w Klubie Konfederacji w Sejmie.",
-      "source_count": 9,
+      "title": "Zmiany w Konfederacji. Konrad Berkowicz opuszcza Mentzena",
+      "what_happened": "Poseł Konrad Berkowicz opuszcza Nową Nadzieję Sławomira Mentzena i dołącza do Radykalnej Prawicy Janusza Korwin-Mikkego. Swoją decyzję ogłosił w nagraniu, w którym wystąpili także Korwin-Mikke i lider Konfederacji Korony Polskiej Grzegorz Braun. Berkowicz tłumaczył, że wraca do politycznego domu.",
+      "source_count": 8,
+      "publisher_count": 7,
       "sources": [
         {
           "name": "Polsat News — Polska",
-          "profile": "centrum",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
           "original_title": "Konrad Berkowicz dołącza do nowego ugrupowania. \"W domu najlepiej\"",
           "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/konrad-berkowicz-odchodzi-z-konfederacji-wracam-do-domu/"
         },
         {
-          "name": "WP Wiadomości",
-          "profile": "centrum",
-          "original_title": "Berkowicz tłumaczy WP swój polityczny transfer. Zapisał się do nowej partii, ale ze starej nie odszedł",
-          "url": "https://wiadomosci.wp.pl/berkowicz-tlumaczy-wp-swoj-polityczny-transfer-zapisal-sie-do-nowej-partii-ale-nie-zamierza-odchodzic-ze-starej-7367168540166624a"
-        },
-        {
           "name": "Bankier.pl",
           "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
           "original_title": "Zmiany w Konfederacji. Konrad Berkowicz opuszcza Mentzena",
           "url": "https://www.bankier.pl/wiadomosc/zmiany-w-konfederacji-konrad-berkowicz-opuszcza-mentzena-9244555.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Berkowicz dołączył do partii Korwin-Mikkego. \"Nie złożyłem rezygnacji w funkcji wiceprezesa Nowej Nadziei\"",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Berkowicz dołączył do partii Korwin-Mikkego. \"Nie złożyłem rezygnacji z funkcji wiceprezesa Nowej Nadziei\"",
           "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198364,konrad-berkowicz-odchodzi-z-konfederacji-i-zaczyna-wspolprce.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
+          "name": "Onet — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Kulisy zmiany partyjnych barw przez Konrada Berkowicza. \"Taki to może być układ\"",
+          "url": "https://wiadomosci.onet.pl/kraj/kulisy-zmiany-partyjnych-barw-przez-konrada-berkowicza-taki-to-moze-byc-uklad/87stcqj"
+        },
+        {
           "name": "TVN24 — Polska",
-          "profile": "liberalne",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
           "original_title": "Poseł dołącza do nowej partii i twierdzi, że z dotychczasowej nie rezygnuje",
           "url": "https://tvn24.pl/polska/posel-konrad-berkowicz-zmienil-partie-dolaczyl-do-korwin-mikkego-i-brauna-st9410794"
         },
         {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Konfederacja traci posła. Berkowicz ogłasza \"powrót do domu\"",
+          "url": "https://dorzeczy.pl/kraj/994020/konrad-berkowicz-dolacza-do-radykalnej-prawicy-korwin-mikkego.html"
+        },
+        {
           "name": "RMF24 — Fakty",
-          "profile": "centrum",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
           "original_title": "Berkowicz „opuścił Konfederację” i dołączył do Korwin-Mikkego. „Wraca do rodziny”",
           "url": "https://www.rmf24.pl/fakty/polityka/news-berkowicz-opuscil-konfederacje-i-dolaczyl-do-korwin-mikkego-,nIdn,1032255"
         },
         {
           "name": "Interia — Kraj",
-          "profile": "centrum",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
           "original_title": "Konfederacja traci posła, Konrad Berkowicz ogłasza. \"Powrót do domu\"",
           "url": "https://wydarzenia.interia.pl/kraj/news-konfederacja-traci-posla-konrad-berkowicz-oglasza-powrot-do,nId,23594394"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "Konfederacja traci posła. Berkowicz ogłasza \"powrót do domu\"",
-          "url": "https://dorzeczy.pl/kraj/994020/konrad-berkowicz-dolacza-do-radykalnej-prawicy-korwin-mikkego.html"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Transfer na politycznej scenie. Przeszedł od Mentzena do Brauna i Korwin-Mikke",
-          "url": "https://niezalezna.pl/polityka/transfer-na-politycznej-scenie-przeszedl-od-mentzena-do-brauna-i-korwin-mikke/587475"
         }
       ]
     },
     {
-      "id": "gospodarka-maksymalne-ceny-paliw-w-srode-ile-zapacimy-na-stacjac",
-      "category": "Gospodarka",
-      "title": "Maksymalne ceny paliw w środę. Ile zapłacimy na stacjach?",
-      "what_happened": "W środę litr benzyny 95 kosztować będzie nie więcej niż 5,92 zł, benzyny 98 – 6,55 zł, a diesla – 6,91 zł – wynika z wtorkowego obwieszczenia ministra energii. Ceny maksymalne nie zmienią się w środę w porównaniu z wtorkiem.",
-      "source_count": 5,
-      "sources": [
-        {
-          "name": "Energetyka24",
-          "profile": "branzowe",
-          "original_title": "Maksymalne ceny paliw w środę. Ile zapłacimy na stacjach?",
-          "url": "https://energetyka24.com/surowce/ropa/maksymalne-ceny-paliw-w-srode-ile-zaplacimy-na-stacjach"
-        },
-        {
-          "name": "Rzeczpospolita",
-          "profile": "centrum",
-          "original_title": "Rząd podał ceny paliwa na ostatni dzień roku. Tanieje olej napędowy",
-          "url": "https://energia.rp.pl/paliwa/art45699701-rzad-podal-ceny-paliwa-na-ostatni-dzien-roku-tanieje-olej-napedowy"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "liberalne",
-          "original_title": "Ceny paliw na sylwestra. Ile zapłacimy za tankowanie?",
-          "url": "https://tvn24.pl/biznes/pieniadze/ceny-paliw-w-sylwestra-czwartek-31-grudnia-2026-ile-zaplacimy-za-pb95-pb98-i-on-st9410507"
-        },
-        {
-          "name": "Interia — Biznes",
-          "profile": "centrum",
-          "original_title": "Maksymalne ceny paliw na środę 30 grudnia. Tyle zapłacimy na stacjach",
-          "url": "https://biznes.interia.pl/gospodarka/news-maksymalne-ceny-paliw-na-srode-30-grudnia-tyle-zaplacimy-za,nId,23593846"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Ile dziś zapłacimy za paliwo? Nowe ceny maksymalne",
-          "url": "https://niezalezna.pl/polska/ile-dzis-zaplacimy-za-paliwo-nowe-ceny-maksymalne/587444"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-kradziez-kodu-modeli-gemini-atakujacy-wamali-sie-do-c",
-      "category": "Gospodarka",
-      "title": "Kradzież kodu modeli Gemini. Atakujący włamali się do chmury Google'a",
-      "what_happened": "Wykradziono kod dwóch modeli Gemini. Atakujący znaleźli podatność związaną z danymi jednego z pracowników, dzięki czemu dostali się do środowiska testowego w chmurze i przechwycili kod do dwóch „powszechnie dostępnych modeli”. Według CISO oraz Google Cloud, nie jest to jedyny tego rodzaju incydent – odnotowano szereg prób mających na celu uzyskanie dostępu do kodu AI Google’a oraz innych firm technologicznych.",
-      "source_count": 5,
-      "sources": [
-        {
-          "name": "CyberDefence24",
-          "profile": "branzowe",
-          "original_title": "Kradzież kodu modeli Gemini. Atakujący włamali się do chmury Google'a",
-          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/kradziez-kodu-modeli-gemini-atakujacy-wlamali-sie-do-chmury-googlea"
-        },
-        {
-          "name": "Puls Biznesu",
-          "profile": "branzowe",
-          "original_title": "Google wykryło kradzież kodu związanego z modelami Gemini",
-          "url": "https://www.pb.pl/google-poinformowalo-o-kradziezy-kodu-sztucznej-inteligencji-gemini-1272853"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "liberalne",
-          "original_title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
-          "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekly-kody-wiodacych-modeli-ai-gemini-4-hydrogen-i-gemini-4-carbon-st9410018"
-        },
-        {
-          "name": "Business Insider Polska",
-          "profile": "centrum",
-          "original_title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
-          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/cyberatak-na-google-hakerzy-ukradli-wazny-kod/34ks783"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "Cyberatak na Google. Skradziono kod dwóch modeli Al",
-          "url": "https://dorzeczy.pl/swiat/993807/cyberatak-na-google-hakerzy-wykradli-kod-dwoch-modeli-al.html"
-        }
-      ]
-    },
-    {
-      "id": "polska-makabryczne-odkrycie-na-zapleczu-sklepu-w-zamosciu-sa-pie",
-      "category": "Polska",
-      "title": "Makabryczne odkrycie na zapleczu sklepu w Zamościu. Są pierwsze ustalenia",
-      "what_happened": "Ofiara i sprawca prawdopodobnie nie znali się, a do zabójstwa miało dojść na tle rabunkowym - to nieoficjalne ustalenia Polsat News w sprawie tragedii w sklepie w Zamościu, gdzie we wtorek znalezione zostały zwłoki kobiety. Jeszcze tego samego dnia policja zatrzymała mężczyznę, który jest podejrzewany w sprawie. Prokuratura prowadzi śledztwo w kierunku zabójstwa w związku z rozbojem.",
-      "source_count": 6,
-      "sources": [
-        {
-          "name": "Polsat News — Polska",
-          "profile": "centrum",
-          "original_title": "Makabryczne odkrycie na zapleczu sklepu w Zamościu. Są pierwsze ustalenia",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/zbrodnia-na-zapleczu-sklepu-policja-zatrzymala-46-latka/"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "liberalne",
-          "original_title": "Zwłoki kobiety w sklepie, policja zatrzymała 46-latka",
-          "url": "https://tvn24.pl/lublin/zamosc-w-sklepie-znaleziono-zwloki-kobiety-st9410342"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Zabójstwo kobiety w Zamościu. Zwłoki znaleziono w sklepie komputerowym",
-          "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33198274,zabojstwo-kobiety-w-zamosciu-zwloki-znaleziono-w-sklepie-komputerowym.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "centrum",
-          "original_title": "W sklepie w Zamościu znaleziono ciało kobiety z ranami kłutymi",
-          "url": "https://www.rmf24.pl/regiony/lublin/news-w-sklepie-w-zamosciu-znaleziono-cialo-kobiety-z-ranami-kluty,nIdn,1032172"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Zwłoki kobiety znaleziono w sklepie. Rusza śledztwo ws. zabójstwa",
-          "url": "https://niezalezna.pl/polska/zwloki-kobiety-znaleziono-w-sklepie-rusza-sledztwo-ws-zabojstwa/587473"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "Brutalne zabójstwo w Zamościu. Śledczy podejrzewają napad na tle rabunkowym",
-          "url": "https://dorzeczy.pl/opinie/994125/brutalne-zabojstwo-w-zamosciu-sledczy-napad-na-tle-rabunkowym.html"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-ce",
-      "category": "Gospodarka",
-      "title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
-      "what_happened": "Polskie farmy wiatrowe osiągnęły rekordową moc produkcji energii, co pozwoliło pokryć około 62 proc. krajowego zapotrzebowania na moc. Według ministry klimatu Pauliny Hennig-Kloski rosnąca produkcja energii z wiatru i słońca pozwoli utrzymać ceny prądu dla odbiorców w 2027 roku na niezmienionym poziomie, mimo wysokich cen gazu i napięć na rynkach surowców energetycznych.",
-      "source_count": 4,
-      "sources": [
-        {
-          "name": "Puls Biznesu",
-          "profile": "branzowe",
-          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
-          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
-        },
-        {
-          "name": "Energetyka24",
-          "profile": "branzowe",
-          "original_title": "Rekord w systemie elektroenergetycznym. Produkcja z farm wiatrowych z nowym wynikiem",
-          "url": "https://energetyka24.com/energetyka/oze/rekord-w-systemie-elektroenergetycznym-produkcja-z-farm-wiatrowych-z-nowym-wynikiem"
-        },
-        {
-          "name": "Interia — Biznes",
-          "profile": "centrum",
-          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
-          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "liberalne",
-          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
-          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
-        }
-      ]
-    },
-    {
-      "id": "polska-sad-pyta-anne-korwin-piotrowska-o-status-sedziego-tk-ma-w",
-      "category": "Polska",
-      "title": "Sąd pyta Annę Korwin-Piotrowską o status sędziego TK. Ma wyjaśnić, na jakiej podstawie kieruje Trybunałem",
-      "what_happened": "Sąd Okręgowy w Warszawie zwrócił się do kierującej Trybunałem Konstytucyjnym sędzi Anny Korwin-Piotrowskiej o wyjaśnienie, czy jest sędzią TK i na jakiej podstawie zastępuje prezesa Bogdana Święczkowskiego – informuje RMF FM.",
-      "source_count": 5,
-      "sources": [
-        {
-          "name": "Rzeczpospolita",
-          "profile": "centrum",
-          "original_title": "Sąd pyta Annę Korwin-Piotrowską o status sędziego TK. Ma wyjaśnić, na jakiej podstawie kieruje Trybunałem",
-          "url": "https://www.rp.pl/sady-i-trybunaly/art45699361-sad-pyta-anne-korwin-piotrowska-o-status-sedziego-tk-ma-wyjasnic-na-jakiej-podstawie-kieruje-trybunalem"
-        },
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "centrum",
-          "original_title": "Sędzia kieruje pytania do Anny Korwin-Piotrowskiej. Żąda trzech rzeczy",
-          "url": "https://wiadomosci.onet.pl/kraj/sedzia-kieruje-pytania-do-anny-korwin-piotrowskiej-zada-trzech-rzeczy/s6s99q8"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "centrum",
-          "original_title": "Sąd pisze do Trybunału. Żąda informacji od Korwin-Piotrowskiej",
-          "url": "https://www.rmf24.pl/fakty/polska/news-sad-pisze-do-trybunalu-zada-informacji-od-korwin-piotrowskie,nIdn,1032237"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "Warszawski sąd żąda wyjaśnień od Korwin-Piotrowskiej. Chodzi o kierowanie TK",
-          "url": "https://dorzeczy.pl/kraj/994065/sad-chce-dowodow-na-uprawnienia-korwin-piotrowskiej-wyznaczono-termin.html"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Sąd pyta Korwin-Piotrowską, czy jest sędzią TK i dlaczego wykonuje kompetencje prezesa. Ma 7 dni na odpowiedź",
-          "url": "https://niezalezna.pl/polityka/sad-pyta-korwin-piotrowska-czy-jest-sedzia-tk-i-dlaczego-wykonuje-kompetencje-prezesa-ma-7-dni-na-odpowiedz/587481"
-        }
-      ]
-    },
-    {
-      "id": "swiat-rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-prad",
+      "id": "swiat-tysiace-zonierzy-ma-trafic-do-krolewca-genera-nato-ocenia",
       "category": "Świat",
-      "title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
-      "what_happened": "Na kilka godzin przed rozpoczęciem noworocznego zawieszenia broni Rosja przeprowadziła kolejną falę ataków na Ukrainę. W wyniku nocnych uderzeń na Kijów i obwód kijowski zginęła jedna osoba, a pięć zostało rannych. Ataki na infrastrukturę krytyczną doprowadziły również do rozległych przerw w dostawach energii elektrycznej, obejmujących m.in.",
-      "source_count": 4,
+      "title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
+      "what_happened": "Rosja zamierza zwiększyć liczebność swoich wojsk w obwodzie królewieckim o kilka tysięcy żołnierzy, odbudowując stacjonujące tam siły do poziomu około 10 tys. wojskowych. Taką ocenę przedstawił w opublikowanym w środę wywiadzie dla litewskiego portalu 15min dyrektor generalny Międzynarodowego Sztabu Wojskowego NATO gen. Remigijus Baltrėnas.",
+      "source_count": 5,
+      "publisher_count": 5,
       "sources": [
         {
           "name": "Defence24",
           "profile": "branzowe",
-          "original_title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
-          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-pradu"
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
+          "url": "https://defence24.pl/polityka-obronna/tysiace-zolnierzy-ma-trafic-do-krolewca-general-nato-ocenia-plany-moskwy"
         },
         {
-          "name": "Polsat News — Świat",
-          "profile": "centrum",
-          "original_title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu/"
-        },
-        {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Rosyjski atak tuż przed rozejmem. Są ofiary",
-          "url": "https://tvn24.pl/swiat/ukraina-nocny-atak-na-kijow-tuz-przed-kolejnym-rozejmem-sa-ofiary-st9410254"
+          "name": "WP Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Wirtualna Polska Holding",
+          "original_title": "Putin śle wojsko do Królewca. Gen. Baltrenas: Pokaz dla mafii i oligarchów",
+          "url": "https://wiadomosci.wp.pl/putin-sle-wojsko-do-krolewca-nato-to-tylko-pokaz-dla-mafii-7367174628694432a"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Atak Rosji na Ukrainę w przeddzień zawieszenia broni. Rakiety spadły też na Kijów",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198200,atak-rosji-na-ukraine-w-przeddzien-zawieszenia-broni-rakiety.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Generał NATO: Rosja odbuduje swoje siły w obwodzie królewieckim",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198714,general-nato-rosja-odbuduje-swoje-sily-w-obwodzie-krolewieckim.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
+          "url": "https://wiadomosci.onet.pl/swiat/obwod-krolewiecki-na-celowniku-putina-moskwa-zwiekszy-liczbe-zolnierzy/tj8ns0l"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Putin wyśle tysiące żołnierzy do Królewca? Generał NATO mówi, jaki jest cel",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-putin-wysle-tysiace-zolnierzy-do-krolewca-general-nato-mowi-,nIdn,1032225"
         }
       ]
     },
@@ -369,85 +353,164 @@
       "category": "Gospodarka",
       "title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
       "what_happened": "Prezes UOKiK nałożył 10 mln zł kary na spółkę Euro-net, która posiada sieć sklepów RTV Euro AGD, za utrudnianie przeszukania. Przeszukanie było prowadzone w biurze spółki w związku z podejrzeniem niedozwolonego ustalania cen produktów.",
-      "source_count": 4,
+      "source_count": 5,
+      "publisher_count": 5,
       "sources": [
         {
           "name": "Puls Biznesu",
-          "profile": "branzowe",
+          "profile": "dziennik",
+          "publisher_group": "Bonnier Business Polska",
           "original_title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
           "url": "https://www.pb.pl/uokik-ukaral-wlasciciela-rtv-euro-agd-10-mln-zl-za-utrudnianie-przeszukania-1272818"
         },
         {
+          "name": "wPolityce.pl — Gospodarka",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "UOKiK bezlitosny. 10 mln kary dla znanej sieci za utrudnianie",
+          "url": "https://wpolityce.pl/gospodarka/uokik-bezlitosny-10-mln-kary-dla-znanej-sieci-za-utrudnianie,451807"
+        },
+        {
           "name": "TVN24 — Biznes",
-          "profile": "liberalne",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
           "original_title": "Kara dla właściciela sklepów RTV Euro AGD. Jest decyzja UOKiK",
           "url": "https://tvn24.pl/biznes/z-kraju/uokik-nalozyl-kare-w-wysokosci-10-milionow-zlotych-na-wlasciciela-sklepow-rtv-euro-agd-st9409086"
         },
         {
           "name": "Interia — Biznes",
-          "profile": "centrum",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
           "original_title": "UOKiK: 10 mln zł kary dla właściciela RTV Euro AGD za utrudnianie kontroli",
           "url": "https://biznes.interia.pl/gospodarka/news-10-mln-zl-kary-uokik-na-wlasciciela-rtv-euro-agd-utrudnianie,nId,23594004"
         },
         {
           "name": "Antyweb",
           "profile": "branzowe",
+          "publisher_group": "Antyweb",
           "original_title": "Poważne problemy właściciela RTV Euro AGD. UOKiK nałożył ogromną karę",
           "url": "https://antyweb.pl/powazne-problemy-wlasciciela-rtv-euro-agd-uokik-nalozyl-ogromna-kare"
         }
       ]
     },
     {
-      "id": "swiat-zmasowany-atak-rosji-na-ukraine-wielu-gornikow-byo-uwiezio",
-      "category": "Świat",
-      "title": "Zmasowany atak Rosji na Ukrainę. Wielu górników było uwięzionych pod ziemią",
-      "what_happened": "Na kilka godzin przed planowanym rozpoczęciem noworocznego rozejmu Rosja przeprowadziła ataki rakietami balistycznymi i dronami na Kijów oraz inne ukraińskie miasta. W efekcie Krzywy Róg został całkowicie pozbawiony prądu, a z powodu blackoutu pod ziemią utknęło 223 górników. Wszyscy zostali już wyprowadzeni na powierzchnię.",
+      "id": "polska-ceny-paliw-31-grudnia-2026-ile-bedzie-kosztowac-benzyna-9",
+      "category": "Polska",
+      "title": "Rząd podał ceny paliwa na ostatni dzień roku. Tanieje olej napędowy",
+      "what_happened": "Jest nowe obwieszczenie Ministra Energii ustalające ceny maksymalne paliw na czwartek. 31 grudnia zapłacimy dokładnie tyle samo za benzynę i o 9 groszy mniej za olej napędowy.",
       "source_count": 4,
+      "publisher_count": 4,
       "sources": [
         {
-          "name": "Onet — Świat",
-          "profile": "centrum",
-          "original_title": "Zmasowany atak Rosji na Ukrainę. Wielu górników było uwięzionych pod ziemią",
-          "url": "https://wiadomosci.onet.pl/swiat/nocny-atak-rosji-na-ukraine-wielu-gornikow-uwiezionych-pod-ziemia/p4r7eqs"
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Ceny paliw 31 grudnia 2026. Ile będzie kosztować benzyna 95, 98 i diesel?",
+          "url": "https://www.gazetaprawna.pl/biznes/artykuly/11424033,maksymalne-ceny-paliw-czwartek-31-grudnia.html"
+        },
+        {
+          "name": "Rzeczpospolita",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Rząd podał ceny paliwa na ostatni dzień roku. Tanieje olej napędowy",
+          "url": "https://energia.rp.pl/paliwa/art45699701-rzad-podal-ceny-paliwa-na-ostatni-dzien-roku-tanieje-olej-napedowy"
         },
         {
           "name": "Bankier.pl",
           "profile": "branzowe",
-          "original_title": "Ponad 200 górników utknęło pod ziemią. Efekt zmasowanego ataku na sieć",
-          "url": "https://www.bankier.pl/wiadomosc/ponad-200-gornikow-utknelo-pod-ziemia-efekt-zmasowanego-ataku-na-siec-9244569.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Jutro diesel jeszcze taniej, od stycznia skok cen. Ile zapłacimy na stacjach?",
+          "url": "https://www.bankier.pl/wiadomosc/jutro-diesel-jeszcze-taniej-od-stycznia-skok-cen-ile-zaplacimy-na-stacjach-9244617.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
-          "name": "RMF24 — Świat",
-          "profile": "centrum",
-          "original_title": "Ewakuowano 223 górników uwięzionych pod ziemią po rosyjskich atakach",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-ewakuowano-223-gornikow-uwiezionych-pod-ziemia-po-rosyjskich,nIdn,1032214"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Blackout po rosyjskim ataku! 223 górników uwięzionych pod ziemią",
-          "url": "https://niezalezna.pl/swiat/blackout-po-rosyjskim-ataku-223-gornikow-uwiezionych-pod-ziemia/587484"
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Są nowe ceny paliw. Od 1 stycznia CPN na innych zasadach",
+          "url": "https://dorzeczy.pl/ekonomia/994128/ceny-paliw-w-czwartek-31-grudnia-tyle-zaplacisz-w-sylwestra.html"
         }
       ]
     },
     {
-      "id": "tech-korea-ponocna-bije-rekord-hakerzy-ukradli-niemal-7-mld-dola",
-      "category": "Tech",
-      "title": "Korea Północna bije rekord. Hakerzy ukradli niemal 7 mld dolarów",
-      "what_happened": "Korea Północna w 2026 roku ukradła aktywa wirtualne o wartości blisko 7 mld dolarów – wynika z ustaleń południowokoreańskiego wywiadu. To najwyższa odnotowana dotychczas kwota. Za zdecydowaną większość tej sumy odpowiada październikowy cyberatak na giełdę kryptowalut Binance.",
-      "source_count": 2,
+      "id": "swiat-rosnie-liczba-ofiar-wybuchu-w-niemczech-suzby-mog-zostac-w",
+      "category": "Świat",
+      "title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
+      "what_happened": "Do ośmiu wzrosła liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen w zachodnich Niemczech - podaje Reuters, powołując się na niemiecką straż pożarną. Możliwe, że kolejne osoby znajdują się jeszcze pod gruzami. Ratownicy kontynuują działania.",
+      "source_count": 5,
+      "publisher_count": 5,
       "sources": [
         {
-          "name": "CyberDefence24",
-          "profile": "branzowe",
-          "original_title": "Korea Północna bije rekord. Hakerzy ukradli niemal 7 mld dolarów",
-          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/korea-polnocna-bije-rekord-hakerzy-ukradli-niemal-7-mld-dolarow"
+          "name": "TVN24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
+          "url": "https://tvn24.pl/swiat/niemcy-wybuch-w-leverkusen-mogl-zostac-wywolany-celowo-st9409969"
         },
         {
-          "name": "Business Insider Polska",
-          "profile": "centrum",
-          "original_title": "Tak Korea Północna ukradła 6,5 mld euro. Są nowe dane",
-          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/tak-korea-polnocna-ukradla-65-mld-euro/k53wdc1"
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Osiem ofiar pod gruzami domu w Leverkusen. Śledczy sprawdzają, czy motywem była zazdrość",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198134,piata-ofiara-pod-gruzami-domu-w-leverkusen-sledczy-sprawdzaja.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Rośnie liczba ofiar po katastrofie budowlanej w Niemczech. Służby wciąż są na miejscu",
+          "url": "https://wiadomosci.onet.pl/swiat/katastrofa-budowlana-w-leverkusen-rosnie-liczba-ofiar/tsf9zx5"
+        },
+        {
+          "name": "Deutsche Welle",
+          "profile": "nadawca",
+          "publisher_group": "Deutsche Welle (ARD)",
+          "original_title": "Zawalony dom w Leverkusen. Liczba ofiar wzrosła do ośmiu",
+          "url": "https://www.dw.com/pl/zawalony-dom-w-leverkusen-liczba-ofiar-wzrosła-do-ośmiu/a-80320659?maca=pol-rss-pol-all-1492-rdf"
+        },
+        {
+          "name": "Interia — Świat",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
+          "url": "https://wydarzenia.interia.pl/zagranica/news-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosla-lic,nId,23594436"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-ce",
+      "category": "Gospodarka",
+      "title": "Rekord w systemie elektroenergetycznym. Produkcja z farm wiatrowych z nowym wynikiem",
+      "what_happened": "We wtorek 29 grudnia 2026 r. Polskie Sieci Elektroenergetyczne odnotowały nowy rekord generacji wiatrowej, zaledwie trzy tygodnie po poprzednim rekordzie. Turbiny wiatrowe zapewniły ponad 60 proc. produkcji energii elektrycznej.",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Puls Biznesu",
+          "profile": "dziennik",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
+          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
+        },
+        {
+          "name": "Energetyka24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Rekord w systemie elektroenergetycznym. Produkcja z farm wiatrowych z nowym wynikiem",
+          "url": "https://energetyka24.com/energetyka/oze/rekord-w-systemie-elektroenergetycznym-produkcja-z-farm-wiatrowych-z-nowym-wynikiem"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
+          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
+          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
         }
       ]
     },
@@ -456,42 +519,42 @@
       "category": "Tech",
       "title": "Stan wyjątkowy w Wyoming. Powodem seria cyberataków",
       "what_happened": "Władze amerykańskiego stanu Wyoming wprowadziły stan wyjątkowy w związku z serią cyberataków na infrastrukturę informatyczną administracji publicznej. Część usług elektronicznych pozostaje niedostępna, a hakerzy wykradli dane osobowe. W działania na rzecz usunięcia skutków incydentów zaangażowano Gwardię Narodową.",
-      "source_count": 2,
+      "source_count": 3,
+      "publisher_count": 3,
       "sources": [
         {
           "name": "CyberDefence24",
           "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
           "original_title": "Stan wyjątkowy w Wyoming. Powodem seria cyberataków",
           "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/stan-wyjatkowy-w-wyoming-powodem-seria-cyberatakow"
         },
         {
           "name": "TVN24 — Biznes",
-          "profile": "liberalne",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
           "original_title": "Stan wyjątkowy i gwardia narodowa. Reakcja amerykańskiego gubernatora na cyberatak",
           "url": "https://tvn24.pl/biznes/tech/usa-cyberataki-na-agencje-rzadowe-gubernator-wyoming-mark-gordon-wprowadza-stan-wyjatkowy-st9410095"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Cyberataki sparaliżowały systemy Wyoming. Gubernator mobilizuje Gwardię Narodową",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-cyberataki-sparalizowaly-systemy-wyoming-gubernator-mobilizu,nIdn,1032169"
         }
       ]
     }
   ],
   "analyses": [
     {
-      "id": "analiza-polska-dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad",
-      "category": "Polska",
-      "title": "Dymisja wiceszefa MSZ Teofila Bartoszewskiego. Sąd orzekł, że przywłaszczył miliony złotych",
-      "what_happened": "Niekorzystny dla Teofila Bartoszewskiego prawomocny wyrok wydał Sąd Apelacyjny w Warszawie. Od tego wyroku premier Donald Tusk uzależniał jego dymisję i właśnie go odwołał. Wcześniej wiceszefowi MSZ i jego żonie zarzuty karne postawiła Prokuratura Krajowa.",
-      "source_name": "OKO.press",
-      "profile": "liberalne",
-      "tier": 1,
-      "url": "https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych",
-      "published_at": "2026-12-30T12:50:06+01:00"
-    },
-    {
-      "id": "analiza-polska-amerykanska-trauma-i-koniec-marchewki-dlaczego-wa",
-      "category": "Polska",
+      "id": "analiza-swiat-amerykanska-trauma-i-koniec-marchewki-dlaczego-was",
+      "category": "Świat",
       "title": "Amerykańska trauma i koniec marchewki. Dlaczego Waszyngton wraca na Kubę?",
       "what_happened": "Uderzenie w Kubę to próba wykorzystania historycznej słabości reżimu w Hawanie a łamanie dawnych zasad prawa międzynarodowego nie jest dla Polski korzystne. Cierń w boku Ameryki Amerykańskie uderzenie na Kubę wpisuje się w logikę Donalda Trumpa wobec najbliższych peryferii Stanów Zjednoczonych.",
       "source_name": "Klub Jagielloński",
-      "profile": "konserwatywne",
+      "profile": "think_tank",
+      "publisher_group": "Klub Jagielloński",
       "tier": 1,
       "url": "https://klubjagiellonski.pl/2026/12/30/amerykanska-trauma-i-koniec-marchewki-dlaczego-waszyngton-wraca-na-kube/",
       "published_at": "2026-12-30T12:29:30+01:00"
@@ -502,21 +565,451 @@
       "title": "Ukraina demonstruje możliwości produkcji własnych systemów rakietowych",
       "what_happened": "27 grudnia 2026 r. Ukraina zaatakowała zakład w Karaczewie w obwodzie briańskim, wykorzystując wyłącznie własne systemy rakietowe. Wskazuje to na jej rosnący potencjał w zakresie ich produkcji, jednak nie oznacza pełniej niezależności od państw partnerskich.",
       "source_name": "PISM",
-      "profile": "branzowe",
+      "profile": "think_tank",
+      "publisher_group": "Polski Instytut Spraw Międzynarodowych",
       "tier": 1,
       "url": "https://pism.pl/publikacje/ukraina-demonstruje-mozliwosci-produkcji-wlasnych-systemow-rakietowych",
       "published_at": "2026-12-30T11:39:18+01:00"
     },
     {
+      "id": "analiza-swiat-putinowska-teoria-incydentu-z-rur-sie-leje-a-mroz",
+      "category": "Świat",
+      "title": "Putinowska teoria „incydentu”. Z rur się leje, a mróz trzaska [GOWORIT MOSKWA]",
+      "what_happened": "W rosyjskim oficjalnym przekazie pojawiło się w ostatnich dniach bardzo dużo bardzo złych wiadomości z Rosji. Nie wiemy, czy tak bardzo się tam pogorszyło, czy też ludzie zaczęli po prostu zauważać stan kraju w piątym roku wojny. W każdym razie propaganda stara się te złe wiadomości oswoić i opowiedzieć po swojemu.",
+      "source_name": "OKO.press",
+      "profile": "think_tank",
+      "publisher_group": "Fundacja OKO",
+      "tier": 1,
+      "url": "https://oko.press/putinowska-teoria-incydentu-z-rur-sie-leje-a-mroz-trzaska-goworit-moskwa",
+      "published_at": "2026-12-30T11:20:08+01:00"
+    },
+    {
       "id": "analiza-tech-wyciek-danych-uzytkownikow-parkingow-w-wieluniu",
       "category": "Tech",
       "title": "Wyciek danych użytkowników parkingów w Wieluniu",
-      "what_happened": "18 grudnia 2026 Gmina Wieluń poinformowała (a ściślej: opublikowała komunikat w Biuletynie Informacji Publicznej) o naruszeniu ochrony danych osobowych użytkowników gminnych parkingów. Wskazano, że 24 listopada 2026 r. doszło do ataku na systemy firmy Paymove Sp.",
+      "what_happened": "18 grudnia 2026 Gmina Wieluń poinformowała (a ściślej: opublikowała komunikat w Biuletynie Informacji Publicznej) o naruszeniu ochrony danych osobowych użytkowników gminnych parkingów. Wskazano, że 24 listopada 2026 r. doszło do ataku na systemy firmy Paymove Sp. z o.o. obsługującej proces rozliczania opłat parkingowych w gminie.",
       "source_name": "Sekurak",
-      "profile": "branzowe",
+      "profile": "think_tank",
+      "publisher_group": "Securitum",
       "tier": 1,
       "url": "https://sekurak.pl/wyciek-danych-uzytkownikow-parkingow-w-wieluniu/",
       "published_at": "2026-12-30T10:27:44+01:00"
+    }
+  ],
+  "sources_registry": [
+    {
+      "name": "Do Rzeczy",
+      "category": "Polska",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "PMPG Polskie Media",
+      "url": "https://dorzeczy.pl"
+    },
+    {
+      "name": "Dziennik Gazeta Prawna",
+      "category": "Polska",
+      "profile": "dziennik",
+      "kind": "news",
+      "tier": 1,
+      "publisher_group": "Grupa Infor PL",
+      "url": "https://www.gazetaprawna.pl"
+    },
+    {
+      "name": "Gazeta.pl — Wiadomości",
+      "category": "Polska",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa Agora",
+      "url": "https://wiadomosci.gazeta.pl"
+    },
+    {
+      "name": "Interia — Kraj",
+      "category": "Polska",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://wydarzenia.interia.pl"
+    },
+    {
+      "name": "Klub Jagielloński",
+      "category": "Polska",
+      "profile": "think_tank",
+      "kind": "analysis",
+      "tier": 1,
+      "publisher_group": "Klub Jagielloński",
+      "url": "https://klubjagiellonski.pl"
+    },
+    {
+      "name": "Krytyka Polityczna",
+      "category": "Polska",
+      "profile": "think_tank",
+      "kind": "analysis",
+      "tier": 1,
+      "publisher_group": "Stowarzyszenie im. Stanisława Brzozowskiego",
+      "url": "https://krytykapolityczna.pl"
+    },
+    {
+      "name": "Niezależna.pl",
+      "category": "Polska",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Słowo Niezależne",
+      "url": "https://niezalezna.pl"
+    },
+    {
+      "name": "OKO.press",
+      "category": "Polska",
+      "profile": "think_tank",
+      "kind": "analysis",
+      "tier": 1,
+      "publisher_group": "Fundacja OKO",
+      "url": "https://oko.press"
+    },
+    {
+      "name": "Onet — Wiadomości",
+      "category": "Polska",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Ringier Axel Springer Polska",
+      "url": "https://wiadomosci.onet.pl"
+    },
+    {
+      "name": "Polsat News — Polska",
+      "category": "Polska",
+      "profile": "nadawca",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://www.polsatnews.pl"
+    },
+    {
+      "name": "RMF24 — Fakty",
+      "category": "Polska",
+      "profile": "nadawca",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa RMF",
+      "url": "https://www.rmf24.pl"
+    },
+    {
+      "name": "Rzeczpospolita",
+      "category": "Polska",
+      "profile": "dziennik",
+      "kind": "news",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.rp.pl"
+    },
+    {
+      "name": "TVN24 — Polska",
+      "category": "Polska",
+      "profile": "nadawca",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Warner Bros. Discovery",
+      "url": "https://tvn24.pl"
+    },
+    {
+      "name": "WP Wiadomości",
+      "category": "Polska",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Wirtualna Polska Holding",
+      "url": "https://wiadomosci.wp.pl"
+    },
+    {
+      "name": "Defence24",
+      "category": "Świat",
+      "profile": "branzowe",
+      "kind": "news",
+      "tier": 1,
+      "publisher_group": "Grupa Defence24",
+      "url": "https://defence24.pl"
+    },
+    {
+      "name": "Deutsche Welle",
+      "category": "Świat",
+      "profile": "nadawca",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Deutsche Welle (ARD)",
+      "url": "https://www.dw.com/pl"
+    },
+    {
+      "name": "Interia — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://wydarzenia.interia.pl"
+    },
+    {
+      "name": "Onet — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Ringier Axel Springer Polska",
+      "url": "https://wiadomosci.onet.pl"
+    },
+    {
+      "name": "OSW",
+      "category": "Świat",
+      "profile": "think_tank",
+      "kind": "analysis",
+      "tier": 1,
+      "publisher_group": "Ośrodek Studiów Wschodnich",
+      "url": "https://www.osw.waw.pl"
+    },
+    {
+      "name": "PISM",
+      "category": "Świat",
+      "profile": "think_tank",
+      "kind": "analysis",
+      "tier": 1,
+      "publisher_group": "Polski Instytut Spraw Międzynarodowych",
+      "url": "https://pism.pl"
+    },
+    {
+      "name": "Polsat News — Świat",
+      "category": "Świat",
+      "profile": "nadawca",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://www.polsatnews.pl"
+    },
+    {
+      "name": "RMF24 — Świat",
+      "category": "Świat",
+      "profile": "nadawca",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa RMF",
+      "url": "https://www.rmf24.pl"
+    },
+    {
+      "name": "TVN24 — Świat",
+      "category": "Świat",
+      "profile": "nadawca",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Warner Bros. Discovery",
+      "url": "https://tvn24.pl"
+    },
+    {
+      "name": "wPolityce.pl — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Fratria",
+      "url": "https://wpolityce.pl"
+    },
+    {
+      "name": "Wprost — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "PMPG Polskie Media",
+      "url": "https://www.wprost.pl"
+    },
+    {
+      "name": "300Gospodarka",
+      "category": "Gospodarka",
+      "profile": "think_tank",
+      "kind": "analysis",
+      "tier": 1,
+      "publisher_group": "300Media",
+      "url": "https://300gospodarka.pl"
+    },
+    {
+      "name": "Bankier.pl",
+      "category": "Gospodarka",
+      "profile": "branzowe",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Bonnier Business Polska",
+      "url": "https://www.bankier.pl"
+    },
+    {
+      "name": "Business Insider Polska",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Ringier Axel Springer Polska",
+      "url": "https://businessinsider.com.pl"
+    },
+    {
+      "name": "Energetyka24",
+      "category": "Gospodarka",
+      "profile": "branzowe",
+      "kind": "news",
+      "tier": 1,
+      "publisher_group": "Grupa Defence24",
+      "url": "https://energetyka24.com"
+    },
+    {
+      "name": "Forsal.pl",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa Infor PL",
+      "url": "https://forsal.pl"
+    },
+    {
+      "name": "Interia — Biznes",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://biznes.interia.pl"
+    },
+    {
+      "name": "Money.pl",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Wirtualna Polska Holding",
+      "url": "https://www.money.pl"
+    },
+    {
+      "name": "Parkiet",
+      "category": "Gospodarka",
+      "profile": "dziennik",
+      "kind": "news",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.parkiet.com"
+    },
+    {
+      "name": "Puls Biznesu",
+      "category": "Gospodarka",
+      "profile": "dziennik",
+      "kind": "news",
+      "tier": 1,
+      "publisher_group": "Bonnier Business Polska",
+      "url": "https://www.pb.pl"
+    },
+    {
+      "name": "Rzeczpospolita — Ekonomia",
+      "category": "Gospodarka",
+      "profile": "dziennik",
+      "kind": "news",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.rp.pl"
+    },
+    {
+      "name": "TVN24 — Biznes",
+      "category": "Gospodarka",
+      "profile": "nadawca",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Warner Bros. Discovery",
+      "url": "https://tvn24.pl"
+    },
+    {
+      "name": "wPolityce.pl — Gospodarka",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Fratria",
+      "url": "https://wpolityce.pl"
+    },
+    {
+      "name": "Antyweb",
+      "category": "Tech",
+      "profile": "branzowe",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Antyweb",
+      "url": "https://antyweb.pl"
+    },
+    {
+      "name": "Chip.pl",
+      "category": "Tech",
+      "profile": "branzowe",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Chip.pl",
+      "url": "https://www.chip.pl"
+    },
+    {
+      "name": "CyberDefence24",
+      "category": "Tech",
+      "profile": "branzowe",
+      "kind": "news",
+      "tier": 1,
+      "publisher_group": "Grupa Defence24",
+      "url": "https://cyberdefence24.pl"
+    },
+    {
+      "name": "Nauka w Polsce",
+      "category": "Tech",
+      "profile": "branzowe",
+      "kind": "news",
+      "tier": 1,
+      "publisher_group": "Polska Agencja Prasowa",
+      "url": "https://naukawpolsce.pl"
+    },
+    {
+      "name": "Niebezpiecznik",
+      "category": "Tech",
+      "profile": "think_tank",
+      "kind": "analysis",
+      "tier": 1,
+      "publisher_group": "Niebezpiecznik",
+      "url": "https://niebezpiecznik.pl"
+    },
+    {
+      "name": "PurePC",
+      "category": "Tech",
+      "profile": "branzowe",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "PurePC",
+      "url": "https://www.purepc.pl"
+    },
+    {
+      "name": "Sekurak",
+      "category": "Tech",
+      "profile": "think_tank",
+      "kind": "analysis",
+      "tier": 1,
+      "publisher_group": "Securitum",
+      "url": "https://sekurak.pl"
+    },
+    {
+      "name": "Spider's Web",
+      "category": "Tech",
+      "profile": "branzowe",
+      "kind": "news",
+      "tier": 2,
+      "publisher_group": "Grupa Spider's Web",
+      "url": "https://spidersweb.pl"
+    },
+    {
+      "name": "Zaufana Trzecia Strona",
+      "category": "Tech",
+      "profile": "think_tank",
+      "kind": "analysis",
+      "tier": 1,
+      "publisher_group": "Zaufana Trzecia Strona",
+      "url": "https://zaufanatrzeciastrona.pl"
     }
   ]
 }

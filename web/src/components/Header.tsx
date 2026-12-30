@@ -1,31 +1,39 @@
-import { Info, Moon, Sun } from 'lucide-react';
+import { Info, List, Moon, Sun } from 'lucide-react';
 import { Theme } from '../hooks/useTheme';
-import { formatEditionDate } from '../utils/formatDate';
+import { formatEditionDate, formatEditionTime } from '../utils/formatDate';
 
 interface HeaderProps {
   editionDate: string;
+  generatedAt: string;
   currentIndex: number;
   totalCards: number;
   isCompleted: boolean;
+  isAnalysesTab?: boolean;
   theme: Theme;
   onToggleTheme: () => void;
   onOpenAbout: () => void;
+  onOpenIndex?: () => void;
   onBrandClick: () => void;
 }
 
 export function Header({
   editionDate,
+  generatedAt,
   currentIndex,
   totalCards,
   isCompleted,
+  isAnalysesTab = false,
   theme,
   onToggleTheme,
   onOpenAbout,
+  onOpenIndex,
   onBrandClick,
 }: HeaderProps) {
   const displayStep =
     totalCards === 0 ? 0 : isCompleted ? totalCards : Math.min(currentIndex + 1, totalCards);
   const progressPct = totalCards === 0 ? 0 : (displayStep / totalCards) * 100;
+  const generatedTime = formatEditionTime(generatedAt);
+  const showCardControls = totalCards > 0 && !isAnalysesTab;
 
   return (
     <header className="sticky top-0 lg:static z-30 w-full bg-paper-bg/95 dark:bg-night-bg/95 lg:bg-paper-bg lg:dark:bg-night-bg backdrop-blur-sm lg:backdrop-blur-none safe-top">
@@ -41,18 +49,36 @@ export function Header({
               SEDNO
             </button>
             <time
-              dateTime={editionDate}
+              dateTime={generatedAt || editionDate}
               className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted truncate"
             >
               {formatEditionDate(editionDate)}
+              {generatedTime && (
+                <>
+                  <span className="hidden sm:inline"> · stan na {generatedTime}</span>
+                  <span className="sm:hidden"> · {generatedTime}</span>
+                </>
+              )}
             </time>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-            {totalCards > 0 && (
+            {showCardControls && (
               <span className="hidden sm:inline font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] tabular-nums text-paper-muted dark:text-night-muted">
                 {String(displayStep).padStart(2, '0')} / {String(totalCards).padStart(2, '0')}
               </span>
+            )}
+
+            {showCardControls && onOpenIndex && (
+              <button
+                type="button"
+                onClick={onOpenIndex}
+                className="hidden sm:inline-flex lg:hidden items-center gap-1.5 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+                aria-label="Otwórz spis wydania"
+              >
+                <List className="w-[15px] h-[15px]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Spis</span>
+              </button>
             )}
 
             <button
@@ -82,7 +108,7 @@ export function Header({
         </div>
 
         {/* Podwójna linia gazetowa z wkomponowanym paskiem postępu (2px, #2F5D50) */}
-        {totalCards > 0 ? (
+        {showCardControls ? (
           <div
             className="border-t border-b border-[#1C1B19] dark:border-[#EAE6DF]/80 h-[4px] flex items-stretch"
             role="progressbar"
@@ -103,8 +129,21 @@ export function Header({
           />
         )}
 
-        {totalCards > 0 && (
-          <div className="sm:hidden pt-1.5 pb-1 flex justify-end">
+        {showCardControls && (
+          <div className="sm:hidden pt-1.5 pb-1 flex items-center justify-between gap-3">
+            {onOpenIndex ? (
+              <button
+                type="button"
+                onClick={onOpenIndex}
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted hover:text-paper-accent dark:text-night-muted dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+                aria-label="Otwórz spis wydania"
+              >
+                <List className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>Spis</span>
+              </button>
+            ) : (
+              <span />
+            )}
             <span className="font-mono text-[11px] uppercase tracking-[0.12em] tabular-nums text-paper-muted dark:text-night-muted">
               {String(displayStep).padStart(2, '0')} / {String(totalCards).padStart(2, '0')}
             </span>

@@ -29,7 +29,10 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from config import (
+    ANALYSIS_LOOKBACK_HOURS,
+    ANALYSIS_NEWS_OVERLAP_THRESHOLD,
     ARCHIVE_RETENTION_DAYS,
+    CARD_NEAR_DUPLICATE_THRESHOLD,
     CATEGORIES_ORDER,
     DEFAULT_OUTPUT_PATH,
     HTTP_HEADERS,
@@ -43,12 +46,15 @@ from config import (
     NEGATIVE_LEAD_PATTERNS,
     NEGATIVE_TITLE_PATTERNS,
     NEGATIVE_URL_SEGMENTS,
+    NEWS_LOOKBACK_HOURS,
     NEWS_MAX_CARDS,
     NEXT_EDITION_HOUR,
+    POLISH_STOPWORDS,
     PROFILE_PRIORITY,
     REPEAT_PENALTY_FACTOR,
     SIMILARITY_THRESHOLD,
     SOURCES_PATH,
+    STATE_REPEAT_SIMILARITY_THRESHOLD,
     TIER1_MIN_AVAILABILITY,
     TIMEZONE,
 )
@@ -59,16 +65,85 @@ from models import (
     Edition,
     EditionState,
     RawArticle,
+    RegisteredSource,
     SourceConfig,
     SourceItem,
     canonicalize_url,
 )
-from summarizer import DeterministicSummarizer
+from summarizer import DeterministicSummarizer, truncate_sentences
 
 logger = logging.getLogger(__name__)
 
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
+_HTML_HEADING_RE = re.compile(r"<h[1-6]\b[^>]*>.*?</h[1-6]>", flags=re.IGNORECASE | re.DOTALL)
+_HTML_BLOCK_BREAK_RE = re.compile(
+    r"</(?:p|div|li|blockquote|section|article|tr)\s*>|<br\s*/?>",
+    flags=re.IGNORECASE,
+)
 _WHITESPACE_RE = re.compile(r"\s+")
+_WORD_TOKEN_RE = re.compile(r"(?u)\b[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ0-9]{2,}\b")
+_STOPWORDS_SET = frozenset(POLISH_STOPWORDS)
+_GENERIC_TIME_FILLERS = frozenset(
+    {
+        "stycznia",
+        "lutego",
+        "marca",
+        "kwietnia",
+        "maja",
+        "czerwca",
+        "lipca",
+        "sierpnia",
+        "września",
+        "października",
+        "listopada",
+        "grudnia",
+        "poniedziałek",
+        "wtorek",
+        "środę",
+        "środa",
+        "czwartek",
+        "piątek",
+        "sobotę",
+        "sobota",
+        "niedzielę",
+        "niedziela",
+        "wczoraj",
+        "jutro",
+        "roku",
+        "2025",
+        "2026",
+        "2027",
+        "2028",
+    }
+)
+_TECH_CATEGORY_RE = re.compile(
+    r"\b(?:"
+    r"cyberatak\w*|cyberbezpieczeństw\w*|haker\w*|wyciek\w*\s+danych|"
+    r"ransomware|malware|phishing\w*|podatnoś\w*\s+w\s+system\w*|"
+    r"sztuczn\w*\s+inteligencj\w*|model\w*\s+(?:ai|gemini|gpt|claude|llm)|"
+    r"chmur\w*\s+(?:google|microsoft|aws)|openai|anthropic|"
+    r"półprzewodnik\w*|satelit\w*|nasa"
+    r")\b",
+    flags=re.IGNORECASE,
+)
+_WORLD_CATEGORY_RE = re.compile(
+    r"\b(?:"
+    r"waszyngton\w*|amerykańsk\w*|usa|biały\s+dom|trump\w*|"
+    r"kub[aęy]|hawan\w*|chin\w*|pekin\w*|rosj\w*|moskw\w*|"
+    r"ukrain\w*|kij[oó]w\w*|izrael\w*|iran\w*|gaz[aęy]|"
+    r"bliski\w*\s+wsch[oó]d|tajwan\w*|korea\s+północn\w*|"
+    r"wenezuel\w*|nato|kreml\w*"
+    r")\b",
+    flags=re.IGNORECASE,
+)
+_POLAND_ANCHOR_RE = re.compile(
+    r"\b(?:"
+    r"polsk\w*|warszaw\w*|sejm\w*|senat\w*|rząd\w*\s+tuska|tusk\w*|"
+    r"nawrock\w*|trzaskowsk\w*|kaczyńsk\w*|pis|konfederacj\w*|"
+    r"msz|mon|nbp|uokik|tk|trybunał\w*"
+    r")\b",
+    flags=re.IGNORECASE,
+)
 _MULTI_BANG_RE = re.compile(r"!{2,}")
 _MULTI_Q_RE = re.compile(r"\?{2,}")
 _MULTI_MIX_RE = re.compile(r"[!?]{2,}")
@@ -181,15 +256,37 @@ def _unescape_plain(text: str) -> str:
 
 
 def clean_text(text: str, is_title: bool = False) -> str:
-    """Usuwa HTML, encje, oczywisty clickbait i nadmiarowe spacje."""
+    """Usuwa HTML, osadzone śródtytuły (w leadach), encje, clickbait i nadmiarowe spacje."""
     if not text:
         return ""
 
     value = html.unescape(text)
-    value = _HTML_TAG_RE.sub(" ", value)
-    value = html.unescape(value)
-    value = value.replace("\xa0", " ")
-    value = _WHITESPACE_RE.sub(" ", value).strip()
+    if not is_title:
+        without_headings = _HTML_HEADING_RE.sub("\n", value)
+        if _WHITESPACE_RE.sub(" ", _HTML_TAG_RE.sub(" ", without_headings)).strip():
+            value = without_headings
+        value = _HTML_BLOCK_BREAK_RE.sub("\n", value)
+        value = _HTML_TAG_RE.sub(" ", value)
+        value = html.unescape(value)
+        value = value.replace("\xa0", " ")
+        raw_blocks = [
+            _WHITESPACE_RE.sub(" ", part).strip() for part in value.split("\n")
+        ]
+        blocks = [part for part in raw_blocks if part]
+        if len(blocks) > 1:
+            normalized_blocks: list[str] = []
+            for idx, block in enumerate(blocks):
+                if idx < len(blocks) - 1 and block[-1] not in ".!?…:;—-":
+                    block = f"{block}."
+                normalized_blocks.append(block)
+            value = " ".join(normalized_blocks)
+        else:
+            value = blocks[0] if blocks else ""
+    else:
+        value = _HTML_TAG_RE.sub(" ", value)
+        value = html.unescape(value)
+        value = value.replace("\xa0", " ")
+        value = _WHITESPACE_RE.sub(" ", value).strip()
 
     value = _CLICKBAIT_PREFIX_RE.sub("", value).strip()
     if not is_title:
@@ -265,9 +362,17 @@ def filter_by_freshness(
     articles: list[RawArticle],
     now_utc: datetime,
     lookback_hours: int = LOOKBACK_HOURS,
+    analysis_lookback_hours: Optional[int] = None,
 ) -> tuple[list[RawArticle], int]:
-    """Ogranicza listę artykułów do okna `lookback_hours` godzin względem `now_utc`."""
-    cutoff_utc = now_utc - timedelta(hours=lookback_hours)
+    """Ogranicza listę artykułów do okna świeżości (opcjonalnie osobnego dla analiz)."""
+    news_cutoff_utc = now_utc - timedelta(hours=lookback_hours)
+    analysis_cutoff_utc = now_utc - timedelta(
+        hours=(
+            analysis_lookback_hours
+            if analysis_lookback_hours is not None
+            else lookback_hours
+        )
+    )
     kept: list[RawArticle] = []
     stale_count = 0
 
@@ -278,7 +383,8 @@ def filter_by_freshness(
         else:
             published = published.astimezone(timezone.utc)
 
-        if published < cutoff_utc:
+        cutoff = analysis_cutoff_utc if article.kind == "analysis" else news_cutoff_utc
+        if published < cutoff:
             stale_count += 1
         else:
             kept.append(article)
@@ -318,13 +424,20 @@ def load_state(path: Path) -> Optional[EditionState]:
         return None
 
 
+def _cluster_fingerprint(cluster: ArticleCluster) -> str:
+    """Zwięzły tekstowy odcisk klastra do wykrywania duplikatów między kartami i dniami."""
+    rep = DeterministicSummarizer().select_representative(cluster)
+    lead_first = truncate_sentences(rep.cleaned_lead, max_sentences=1, max_chars=180)
+    return f"{rep.cleaned_title} {lead_first}".strip()
+
+
 def save_state(
     path: Path,
     edition: Edition,
     selected_clusters: list[ArticleCluster],
     now: Optional[datetime] = None,
 ) -> EditionState:
-    """Zapisuje lekki plik `state.json` z hashami klastrów, URL-ami i ID analiz."""
+    """Zapisuje lekki plik `state.json` z hashami klastrów, URL-ami, fingerprintami i ID analiz."""
     tz = ZoneInfo(TIMEZONE)
     current_local = (now or datetime.now(tz)).astimezone(tz)
 
@@ -339,6 +452,9 @@ def save_state(
     )
     analysis_ids = sorted({item.id for item in edition.analyses})
     analysis_urls = sorted({canonicalize_url(item.url) for item in edition.analyses})
+    card_fingerprints = [
+        _cluster_fingerprint(cluster) for cluster in selected_clusters
+    ]
 
     state = EditionState(
         updated_at=current_local.isoformat(timespec="seconds"),
@@ -347,6 +463,7 @@ def save_state(
         canonical_urls=canonical_urls,
         analysis_ids=analysis_ids,
         analysis_urls=analysis_urls,
+        card_fingerprints=card_fingerprints,
     )
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(state.model_dump_json(indent=2), encoding="utf-8")
@@ -519,6 +636,7 @@ def fetch_feed_articles(
                 profile=source.profile,
                 kind=source.kind,
                 tier=source.tier,
+                publisher_group=source.publisher_group,
                 original_title=display_title,
                 cleaned_title=cleaned_title,
                 cleaned_lead=cleaned_lead,
@@ -548,12 +666,20 @@ def fetch_feed_articles(
 def fetch_all_articles_with_report(
     sources: list[SourceConfig],
     lookback_hours: int = LOOKBACK_HOURS,
+    analysis_lookback_hours: Optional[int] = None,
     transport: Optional[httpx.BaseTransport] = None,
     ci_mode: bool = False,
 ) -> FetchReport:
     """Pobiera artykuły z aktywnych kanałów RSS z fallbackiem i klasyfikacją błędów."""
     now_utc = datetime.now(timezone.utc)
-    cutoff_utc = now_utc - timedelta(hours=lookback_hours)
+    news_cutoff_utc = now_utc - timedelta(hours=lookback_hours)
+    analysis_cutoff_utc = now_utc - timedelta(
+        hours=(
+            analysis_lookback_hours
+            if analysis_lookback_hours is not None
+            else lookback_hours
+        )
+    )
     collected: list[RawArticle] = []
     ok_feeds = 0
     tier1_total = 0
@@ -580,8 +706,14 @@ def fetch_all_articles_with_report(
             if source.tier == 1:
                 tier1_total += 1
 
+            source_cutoff_utc = (
+                analysis_cutoff_utc if source.kind == "analysis" else news_cutoff_utc
+            )
+
             try:
-                items = fetch_feed_articles(source, cutoff_utc, client, now_utc=now_utc)
+                items = fetch_feed_articles(
+                    source, source_cutoff_utc, client, now_utc=now_utc
+                )
                 ok_feeds += 1
                 if source.tier == 1:
                     tier1_ok += 1
@@ -609,7 +741,7 @@ def fetch_all_articles_with_report(
                     )
                     try:
                         items = fetch_feed_articles(
-                            fallback_source, cutoff_utc, client, now_utc=now_utc
+                            fallback_source, source_cutoff_utc, client, now_utc=now_utc
                         )
                         ok_feeds += 1
                         if source.tier == 1:
@@ -744,18 +876,44 @@ def check_feeds(sources: list[SourceConfig], ci_mode: bool = False) -> int:
     return 0 if not failed else 1
 
 
+def refine_category(default_category: Category, title: str, lead: str) -> Category:
+    """Deterministyczna korekta kategorii tematycznej dla ewidentnych przypadków Tech i Świat."""
+    title_clean = title.strip()
+    lead_clean = lead.strip()
+
+    if _TECH_CATEGORY_RE.search(title_clean):
+        return "Tech"
+    combined_tech_hits = len(_TECH_CATEGORY_RE.findall(f"{title_clean} {lead_clean}"))
+    if combined_tech_hits >= 2:
+        return "Tech"
+
+    if (
+        default_category == "Polska"
+        and _WORLD_CATEGORY_RE.search(title_clean)
+        and not _POLAND_ANCHOR_RE.search(title_clean)
+    ):
+        return "Świat"
+
+    return default_category
+
+
 def _resolve_cluster_category(articles: list[RawArticle]) -> Category:
     counts = Counter(article.category for article in articles)
     max_count = max(counts.values())
     tied = [cat for cat, cnt in counts.items() if cnt == max_count]
     if len(tied) == 1:
-        return tied[0]
+        base_category = tied[0]
+    else:
+        best_article = min(
+            (a for a in articles if a.category in tied),
+            key=lambda a: (a.tier, PROFILE_PRIORITY.get(a.profile, 99)),
+        )
+        base_category = best_article.category
 
-    best_article = min(
-        (a for a in articles if a.category in tied),
-        key=lambda a: (a.tier, PROFILE_PRIORITY.get(a.profile, 99)),
+    rep = DeterministicSummarizer().select_representative(
+        ArticleCluster(cluster_id="tmp-cat", category=base_category, articles=articles)
     )
-    return best_article.category
+    return refine_category(base_category, rep.cleaned_title, rep.cleaned_lead)
 
 
 def _deduplicate_by_source(articles: list[RawArticle]) -> list[RawArticle]:
@@ -791,10 +949,89 @@ def _deduplicate_by_source(articles: list[RawArticle]) -> list[RawArticle]:
     )
 
 
+def _prepare_clustering_text(title: str, lead: str) -> str:
+    """Usuwa polskie stopwords i generyczne wypełniacze datowe na potrzeby TF-IDF."""
+    raw = f"{title} {title} {lead}"
+    tokens = _WORD_TOKEN_RE.findall(raw.lower())
+    filtered = [
+        tok
+        for tok in tokens
+        if tok not in _STOPWORDS_SET and tok not in _GENERIC_TIME_FILLERS
+    ]
+    return " ".join(filtered) if filtered else raw.lower()
+
+
+def _prepare_word_stem_text(title: str, lead: str) -> str:
+    """Tworzy tekst pseudostemów (6 zn.) z podwójną wagą nazw własnych z tytułu."""
+    stems: list[str] = []
+    title_tokens = _WORD_TOKEN_RE.findall(title)
+    for tok in title_tokens:
+        low = tok.lower()
+        if len(low) < 3 or low in _STOPWORDS_SET or low in _GENERIC_TIME_FILLERS:
+            continue
+        stem = low[:6]
+        stems.append(stem)
+        stems.append(stem)
+        # Podwójna waga dla nazw własnych (np. Lidl, Biedronka, Gemini, Bartoszewski).
+        if tok[0].isupper() and not tok.isupper():
+            stems.append(stem)
+
+    for tok in _WORD_TOKEN_RE.findall(lead):
+        low = tok.lower()
+        if len(low) < 3 or low in _STOPWORDS_SET or low in _GENERIC_TIME_FILLERS:
+            continue
+        stems.append(low[:6])
+
+    return " ".join(stems)
+
+
+def _pairwise_char_similarity(
+    query_texts: list[str], ref_texts: list[str]
+) -> np.ndarray:
+    """Oblicza macierz podobieństwa kosinusowego (char_wb + pseudostemy) po usunięciu stopwords."""
+    if not query_texts or not ref_texts:
+        return np.zeros((len(query_texts), len(ref_texts)), dtype=float)
+
+    q_clean = [_prepare_clustering_text(t, "") for t in query_texts]
+    r_clean = [_prepare_clustering_text(t, "") for t in ref_texts]
+    all_clean = q_clean + r_clean
+
+    char_vec = TfidfVectorizer(
+        analyzer="char_wb",
+        ngram_range=(3, 5),
+        min_df=1,
+        max_df=1.0,
+        sublinear_tf=True,
+    )
+    char_matrix = char_vec.fit_transform(all_clean)
+    n_q = len(q_clean)
+    sim_char = cosine_similarity(char_matrix[:n_q], char_matrix[n_q:])
+
+    q_stem = [_prepare_word_stem_text(t, "") for t in query_texts]
+    r_stem = [_prepare_word_stem_text(t, "") for t in ref_texts]
+    all_stem = q_stem + r_stem
+    if all(not s for s in all_stem):
+        return sim_char
+
+    try:
+        word_vec = TfidfVectorizer(
+            analyzer="word",
+            token_pattern=r"(?u)\b\w{3,}\b",
+            min_df=1,
+            max_df=1.0,
+            sublinear_tf=True,
+        )
+        word_matrix = word_vec.fit_transform(all_stem)
+        sim_word = cosine_similarity(word_matrix[:n_q], word_matrix[n_q:])
+        return 0.65 * sim_char + 0.35 * sim_word
+    except ValueError:
+        return sim_char
+
+
 def cluster_articles(
     articles: list[RawArticle], threshold: float = SIMILARITY_THRESHOLD
 ) -> list[ArticleCluster]:
-    """Grupuje artykuły tematycznie używając n-gramów znakowych TF-IDF (char_wb)."""
+    """Grupuje artykuły tematycznie łącząc n-gramy char_wb (0.65) i pseudostemy wyrazów (0.35)."""
     if not articles:
         return []
 
@@ -803,25 +1040,46 @@ def cluster_articles(
         return [
             ArticleCluster(
                 cluster_id=f"c-1-{_slugify(single.cleaned_title, 'wydarzenie')}",
-                category=single.category,
+                category=refine_category(
+                    single.category, single.cleaned_title, single.cleaned_lead
+                ),
                 articles=[single],
             )
         ]
 
-    corpus = [
-        f"{a.cleaned_title} {a.cleaned_title} {a.cleaned_lead}" for a in articles
+    char_corpus = [
+        _prepare_clustering_text(a.cleaned_title, a.cleaned_lead) for a in articles
+    ]
+    word_corpus = [
+        _prepare_word_stem_text(a.cleaned_title, a.cleaned_lead) for a in articles
     ]
 
     effective_max_df = 0.85 if len(articles) >= 10 else 1.0
-    vectorizer = TfidfVectorizer(
+    char_vectorizer = TfidfVectorizer(
         analyzer="char_wb",
         ngram_range=(3, 5),
         min_df=1,
         max_df=effective_max_df,
         sublinear_tf=True,
     )
-    tfidf_matrix = vectorizer.fit_transform(corpus)
-    similarity = cosine_similarity(tfidf_matrix)
+    char_matrix = char_vectorizer.fit_transform(char_corpus)
+    sim_char = cosine_similarity(char_matrix)
+
+    similarity = sim_char
+    if any(word_corpus):
+        try:
+            word_vectorizer = TfidfVectorizer(
+                analyzer="word",
+                token_pattern=r"(?u)\b\w{3,}\b",
+                min_df=1,
+                max_df=effective_max_df,
+                sublinear_tf=True,
+            )
+            word_matrix = word_vectorizer.fit_transform(word_corpus)
+            sim_word = cosine_similarity(word_matrix)
+            similarity = 0.65 * sim_char + 0.35 * sim_word
+        except ValueError:
+            similarity = sim_char
 
     distance = np.clip(1.0 - similarity, 0.0, 1.0)
     np.fill_diagonal(distance, 0.0)
@@ -866,20 +1124,87 @@ def _is_repeated_cluster(
     return any(canonicalize_url(a.url) in prev_urls for a in cluster.articles)
 
 
+def _resolve_source_site_url(source: SourceConfig) -> str:
+    """Wyznacza główny adres WWW źródła dla rejestru w latest.json."""
+    if source.site_url:
+        return source.site_url
+    parsed = urlparse(source.rss_url.strip())
+    host = (parsed.hostname or "").lower().strip(".")
+    if host.startswith("rss."):
+        host = host[4:]
+    scheme = parsed.scheme if parsed.scheme in ("http", "https") else "https"
+    return f"{scheme}://{host}" if host else source.rss_url
+
+
+def build_sources_registry(sources: list[SourceConfig]) -> list[RegisteredSource]:
+    """Buduje posortowany rejestr aktywnych źródeł (źródło prawdy dla UI)."""
+    category_rank = {cat: idx for idx, cat in enumerate(CATEGORIES_ORDER)}
+    active = [src for src in sources if src.enabled]
+    ordered = sorted(
+        active,
+        key=lambda src: (
+            category_rank.get(src.category, 99),
+            src.name.lower(),
+        ),
+    )
+    return [
+        RegisteredSource(
+            name=src.name,
+            category=src.category,
+            profile=src.profile,
+            kind=src.kind,
+            tier=src.tier,
+            publisher_group=src.publisher_group,
+            url=_resolve_source_site_url(src),
+        )
+        for src in ordered
+    ]
+
+
+def _compute_repeated_cluster_ids(
+    clusters: list[ArticleCluster],
+    prev_state: Optional[EditionState],
+    repeat_similarity_threshold: float = STATE_REPEAT_SIMILARITY_THRESHOLD,
+) -> set[int]:
+    """Wykrywa klastry powtórzone względem state.json po hashu, URL lub podobieństwie fingerprintu."""
+    if not prev_state or not clusters:
+        return set()
+
+    prev_hashes = set(prev_state.cluster_hashes)
+    prev_urls = set(prev_state.canonical_urls)
+    prev_fps = [fp for fp in prev_state.card_fingerprints if fp.strip()]
+
+    repeated_ids: set[int] = set()
+    to_check: list[ArticleCluster] = []
+    for cluster in clusters:
+        if _is_repeated_cluster(cluster, prev_hashes, prev_urls):
+            repeated_ids.add(id(cluster))
+        elif prev_fps:
+            to_check.append(cluster)
+
+    if to_check and prev_fps:
+        query_fps = [_cluster_fingerprint(c) for c in to_check]
+        sim_matrix = _pairwise_char_similarity(query_fps, prev_fps)
+        for row_idx, cluster in enumerate(to_check):
+            if float(np.max(sim_matrix[row_idx])) >= repeat_similarity_threshold:
+                repeated_ids.add(id(cluster))
+
+    return repeated_ids
+
+
 def _cluster_sort_key(
     cluster: ArticleCluster,
-    prev_hashes: set[str],
-    prev_urls: set[str],
+    repeated_ids: set[int],
     repeat_penalty: float,
 ) -> tuple[float, float, int]:
-    """Klucz sortowania Toru 1: waga tierów (z karą za powtórkę), potem świeżość."""
+    """Klucz sortowania Toru 1: waga grup wydawniczych (z karą za powtórkę), potem świeżość."""
     score = cluster.weighted_score
-    if _is_repeated_cluster(cluster, prev_hashes, prev_urls):
+    if id(cluster) in repeated_ids:
         score *= repeat_penalty
     return (
         -score,
         -cluster.newest_published_at.timestamp(),
-        -cluster.unique_source_count,
+        -cluster.unique_publisher_count,
     )
 
 
@@ -891,22 +1216,36 @@ def select_news_clusters(
     max_single_source_tier: int = MAX_SINGLE_SOURCE_TIER,
     prev_state: Optional[EditionState] = None,
     repeat_penalty: float = REPEAT_PENALTY_FACTOR,
+    near_duplicate_threshold: float = CARD_NEAR_DUPLICATE_THRESHOLD,
 ) -> list[ArticleCluster]:
-    """Tor 1: do 12 kart z gwarantowanym min. 2/kat., max 4/kat. i karą za powtórki."""
-    prev_hashes = set(prev_state.cluster_hashes) if prev_state else set()
-    prev_urls = set(prev_state.canonical_urls) if prev_state else set()
+    """Tor 1: do 12 kart z min. 2/kat., max 4/kat., karą za powtórki i blokadą near-duplikatów."""
+    repeated_ids = _compute_repeated_cluster_ids(clusters, prev_state)
+    fingerprints = {id(c): _cluster_fingerprint(c) for c in clusters}
 
     def _sort_key(cluster: ArticleCluster) -> tuple[float, float, int]:
-        return _cluster_sort_key(cluster, prev_hashes, prev_urls, repeat_penalty)
+        return _cluster_sort_key(cluster, repeated_ids, repeat_penalty)
 
     selected: list[ArticleCluster] = []
     selected_ids: set[int] = set()
     cat_counts: Counter[Category] = Counter()
 
-    def _add(cluster: ArticleCluster) -> None:
+    def _is_near_duplicate(candidate: ArticleCluster) -> bool:
+        same_cat = [c for c in selected if c.category == candidate.category]
+        if not same_cat:
+            return False
+        sim = _pairwise_char_similarity(
+            [fingerprints[id(candidate)]],
+            [fingerprints[id(c)] for c in same_cat],
+        )
+        return float(np.max(sim[0])) >= near_duplicate_threshold
+
+    def _try_add(cluster: ArticleCluster) -> bool:
+        if id(cluster) in selected_ids or _is_near_duplicate(cluster):
+            return False
         selected.append(cluster)
         selected_ids.add(id(cluster))
         cat_counts[cluster.category] += 1
+        return True
 
     # Przebieg 1: gwarantowane kwoty minimalne dla każdej kategorii.
     for category in CATEGORIES_ORDER:
@@ -914,14 +1253,14 @@ def select_news_clusters(
             [
                 c
                 for c in clusters
-                if c.category == category and c.unique_source_count >= 2
+                if c.category == category and c.unique_publisher_count >= 2
             ],
             key=_sort_key,
         )
         for cluster in cat_multi:
             if len(selected) >= max_cards or cat_counts[category] >= min_per_category:
                 break
-            _add(cluster)
+            _try_add(cluster)
 
         if len(selected) < max_cards and cat_counts[category] < min_per_category:
             cat_single_quality = sorted(
@@ -929,12 +1268,12 @@ def select_news_clusters(
                     c
                     for c in clusters
                     if c.category == category
-                    and c.unique_source_count == 1
+                    and c.unique_publisher_count == 1
                     and c.best_tier <= max_single_source_tier
                     and id(c) not in selected_ids
                 ],
                 key=lambda c: (
-                    _is_repeated_cluster(c, prev_hashes, prev_urls),
+                    id(c) in repeated_ids,
                     c.best_tier,
                     -c.newest_published_at.timestamp(),
                 ),
@@ -945,7 +1284,7 @@ def select_news_clusters(
                     or cat_counts[category] >= min_per_category
                 ):
                     break
-                _add(cluster)
+                _try_add(cluster)
 
     # Przebieg 2: uzupełnienie do max_cards najlepszymi pozostałymi klastrami (max 4 / kat.).
     if len(selected) < max_cards:
@@ -953,7 +1292,7 @@ def select_news_clusters(
             [
                 c
                 for c in clusters
-                if c.unique_source_count >= 2 and id(c) not in selected_ids
+                if c.unique_publisher_count >= 2 and id(c) not in selected_ids
             ],
             key=_sort_key,
         )
@@ -962,19 +1301,19 @@ def select_news_clusters(
                 break
             if cat_counts[cluster.category] >= max_per_category:
                 continue
-            _add(cluster)
+            _try_add(cluster)
 
     if len(selected) < max_cards:
         remaining_single = sorted(
             [
                 c
                 for c in clusters
-                if c.unique_source_count == 1
+                if c.unique_publisher_count == 1
                 and c.best_tier <= max_single_source_tier
                 and id(c) not in selected_ids
             ],
             key=lambda c: (
-                _is_repeated_cluster(c, prev_hashes, prev_urls),
+                id(c) in repeated_ids,
                 c.best_tier,
                 -c.newest_published_at.timestamp(),
             ),
@@ -984,7 +1323,7 @@ def select_news_clusters(
                 break
             if cat_counts[cluster.category] >= max_per_category:
                 continue
-            _add(cluster)
+            _try_add(cluster)
 
     return sorted(selected, key=_sort_key)
 
@@ -993,8 +1332,10 @@ def select_analyses(
     articles: list[RawArticle],
     max_items: int = MAX_ANALYSES,
     prev_state: Optional[EditionState] = None,
+    selected_clusters: Optional[list[ArticleCluster]] = None,
+    overlap_threshold: float = ANALYSIS_NEWS_OVERLAP_THRESHOLD,
 ) -> list[RawArticle]:
-    """Tor 2: do 4 analiz wg (świeżość względem stanu, tier, -timestamp), max 1 na źródło."""
+    """Tor 2: do 4 analiz, max 1 na grupę wydawniczą, bez dublowania Toru 1."""
     prev_urls = set(prev_state.analysis_urls) if prev_state else set()
     ordered = sorted(
         articles,
@@ -1006,16 +1347,35 @@ def select_analyses(
         ),
     )
 
-    selected: list[RawArticle] = []
-    seen_outlets: set[str] = set()
+    overlapping_indices: set[int] = set()
+    if selected_clusters and ordered:
+        analysis_fps = [
+            f"{a.cleaned_title} {truncate_sentences(a.cleaned_lead, max_sentences=1, max_chars=180)}"
+            for a in ordered
+        ]
+        cluster_fps = [_cluster_fingerprint(c) for c in selected_clusters]
+        sim_matrix = _pairwise_char_similarity(analysis_fps, cluster_fps)
+        for idx in range(len(ordered)):
+            if float(np.max(sim_matrix[idx])) >= overlap_threshold:
+                overlapping_indices.add(idx)
 
-    for article in ordered:
+    selected: list[RawArticle] = []
+    seen_publishers: set[str] = set()
+
+    for idx, article in enumerate(ordered):
         if len(selected) >= max_items:
             break
-        outlet = article.outlet_domain
-        if outlet in seen_outlets:
+        if idx in overlapping_indices:
+            logger.info(
+                "Pominięto analizę '%s' (%s) — powiela temat już obecny w Torze 1.",
+                article.cleaned_title,
+                article.source_name,
+            )
             continue
-        seen_outlets.add(outlet)
+        publisher = article.effective_publisher_group
+        if publisher in seen_publishers:
+            continue
+        seen_publishers.add(publisher)
         selected.append(article)
 
     return selected
@@ -1049,6 +1409,7 @@ def build_edition_with_stats(
     max_per_category: int = MAX_CARDS_PER_CATEGORY,
     max_analyses: int = MAX_ANALYSES,
     lookback_hours: int = LOOKBACK_HOURS,
+    analysis_lookback_hours: Optional[int] = None,
     prev_state: Optional[EditionState] = None,
     repeat_penalty: float = REPEAT_PENALTY_FACTOR,
     now: Optional[datetime] = None,
@@ -1059,6 +1420,7 @@ def build_edition_with_stats(
     tier1_total: int = 0,
     tier1_ok: int = 0,
     failed_by_type: Optional[dict[str, int]] = None,
+    sources: Optional[list[SourceConfig]] = None,
 ) -> tuple[Edition, BuildStats, list[ArticleCluster]]:
     """Buduje zwalidowany obiekt `Edition`, statystyki oraz wybrane klastry Toru 1."""
     tz = ZoneInfo(TIMEZONE)
@@ -1069,7 +1431,10 @@ def build_edition_with_stats(
     )
 
     fresh_articles, stale_count = filter_by_freshness(
-        articles, now_utc=current_utc, lookback_hours=lookback_hours
+        articles,
+        now_utc=current_utc,
+        lookback_hours=lookback_hours,
+        analysis_lookback_hours=analysis_lookback_hours,
     )
     clean_articles, noise_reasons = filter_noise_articles(fresh_articles)
     total_noise = sum(noise_reasons.values())
@@ -1079,7 +1444,7 @@ def build_edition_with_stats(
     analysis_articles = [a for a in clean_articles if a.kind == "analysis"]
 
     clusters = cluster_articles(news_articles, threshold=threshold)
-    multi_source_count = sum(1 for c in clusters if c.unique_source_count >= 2)
+    multi_source_count = sum(1 for c in clusters if c.unique_publisher_count >= 2)
     chosen_clusters = select_news_clusters(
         clusters,
         max_cards=max_cards,
@@ -1089,11 +1454,8 @@ def build_edition_with_stats(
         repeat_penalty=repeat_penalty,
     )
 
-    prev_hashes = set(prev_state.cluster_hashes) if prev_state else set()
-    prev_urls = set(prev_state.canonical_urls) if prev_state else set()
-    repeated_cards = sum(
-        1 for c in chosen_clusters if _is_repeated_cluster(c, prev_hashes, prev_urls)
-    )
+    repeated_ids = _compute_repeated_cluster_ids(chosen_clusters, prev_state)
+    repeated_cards = len(repeated_ids)
 
     cards_payload: list[dict] = []
     used_ids: set[str] = set()
@@ -1101,10 +1463,11 @@ def build_edition_with_stats(
 
     for idx, cluster in enumerate(chosen_clusters, start=1):
         content = summarizer.summarize_cluster(cluster)
-        sources = [
+        sources_payload = [
             SourceItem(
                 name=article.source_name,
                 profile=article.profile,
+                publisher_group=article.publisher_group,
                 original_title=article.original_title,
                 url=article.url,
             )
@@ -1123,21 +1486,28 @@ def build_edition_with_stats(
                 "category": cluster.category,
                 "title": content.title,
                 "what_happened": content.what_happened,
-                "source_count": len(sources),
-                "sources": [s.model_dump() for s in sources],
+                "source_count": len(sources_payload),
+                "publisher_count": cluster.unique_publisher_count,
+                "sources": [s.model_dump() for s in sources_payload],
             }
         )
 
     chosen_analyses = select_analyses(
-        analysis_articles, max_items=max_analyses, prev_state=prev_state
+        analysis_articles,
+        max_items=max_analyses,
+        prev_state=prev_state,
+        selected_clusters=chosen_clusters,
     )
     analyses_payload: list[dict] = []
     used_analysis_ids: set[str] = set()
 
     for idx, article in enumerate(chosen_analyses, start=1):
         content = summarizer.summarize_article(article)
+        refined_cat = refine_category(
+            article.category, article.cleaned_title, article.cleaned_lead
+        )
         base_id = _slugify(
-            f"analiza-{article.category}-{content.title}",
+            f"analiza-{refined_cat}-{content.title}",
             fallback=f"analiza-{idx}",
         )
         analysis_id = base_id if base_id not in used_analysis_ids else f"{base_id}-{idx}"
@@ -1146,11 +1516,12 @@ def build_edition_with_stats(
         analyses_payload.append(
             AnalysisItem(
                 id=analysis_id,
-                category=article.category,
+                category=refined_cat,
                 title=content.title,
                 what_happened=content.what_happened,
                 source_name=article.source_name,
                 profile=article.profile,
+                publisher_group=article.publisher_group,
                 tier=article.tier,
                 url=article.url,
                 published_at=article.published_at.astimezone(tz).isoformat(
@@ -1158,6 +1529,12 @@ def build_edition_with_stats(
                 ),
             ).model_dump()
         )
+
+    registry_payload = (
+        [entry.model_dump() for entry in build_sources_registry(sources)]
+        if sources
+        else []
+    )
 
     edition = Edition.model_validate(
         {
@@ -1167,6 +1544,7 @@ def build_edition_with_stats(
             "mode": "deterministic",
             "cards": cards_payload,
             "analyses": analyses_payload,
+            "sources_registry": registry_payload,
         }
     )
 
@@ -1257,7 +1635,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--min-per-category", type=int, default=MIN_CARDS_PER_CATEGORY)
     parser.add_argument("--max-per-category", type=int, default=MAX_CARDS_PER_CATEGORY)
     parser.add_argument("--max-analyses", type=int, default=MAX_ANALYSES)
-    parser.add_argument("--lookback-hours", type=int, default=LOOKBACK_HOURS)
+    parser.add_argument(
+        "--lookback-hours",
+        type=int,
+        default=None,
+        help="Nadpisuje okno świeżości (w godzinach) jednocześnie dla newsów i analiz.",
+    )
+    parser.add_argument(
+        "--news-lookback-hours",
+        type=int,
+        default=NEWS_LOOKBACK_HOURS,
+        help=f"Okno świeżości dla Toru 1 (domyślnie {NEWS_LOOKBACK_HOURS}h).",
+    )
+    parser.add_argument(
+        "--analysis-lookback-hours",
+        type=int,
+        default=ANALYSIS_LOOKBACK_HOURS,
+        help=f"Okno świeżości dla Toru 2 (domyślnie {ANALYSIS_LOOKBACK_HOURS}h).",
+    )
     parser.add_argument(
         "--repeat-penalty",
         type=float,
@@ -1369,8 +1764,22 @@ def main() -> None:
             len(prev_state.analysis_urls),
         )
 
+    news_window = (
+        args.lookback_hours
+        if args.lookback_hours is not None
+        else args.news_lookback_hours
+    )
+    analysis_window = (
+        args.lookback_hours
+        if args.lookback_hours is not None
+        else args.analysis_lookback_hours
+    )
+
     report = fetch_all_articles_with_report(
-        sources, lookback_hours=args.lookback_hours, ci_mode=ci_mode
+        sources,
+        lookback_hours=news_window,
+        analysis_lookback_hours=analysis_window,
+        ci_mode=ci_mode,
     )
     if not report.articles:
         raise RuntimeError(
@@ -1384,7 +1793,8 @@ def main() -> None:
         min_per_category=args.min_per_category,
         max_per_category=args.max_per_category,
         max_analyses=args.max_analyses,
-        lookback_hours=args.lookback_hours,
+        lookback_hours=news_window,
+        analysis_lookback_hours=analysis_window,
         prev_state=prev_state,
         repeat_penalty=args.repeat_penalty,
         total_feeds=report.total_feeds,
@@ -1394,6 +1804,7 @@ def main() -> None:
         tier1_total=report.tier1_total,
         tier1_ok=report.tier1_ok,
         failed_by_type=report.failed_by_type,
+        sources=sources,
     )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

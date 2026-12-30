@@ -1,11 +1,17 @@
 import { ExternalLink } from 'lucide-react';
-import { AnalysisItem, PROFILE_META } from '../types';
+import { AnalysisItem, getProfileMeta } from '../types';
 
 interface AnalysesSectionProps {
   analyses: AnalysisItem[];
+  standalone?: boolean;
+  className?: string;
 }
 
-export function AnalysesSection({ analyses }: AnalysesSectionProps) {
+export function AnalysesSection({
+  analyses,
+  standalone = false,
+  className = '',
+}: AnalysesSectionProps) {
   if (analyses.length === 0) {
     return null;
   }
@@ -13,15 +19,27 @@ export function AnalysesSection({ analyses }: AnalysesSectionProps) {
   return (
     <section
       aria-labelledby="analyses-section-title"
-      className="mt-14 lg:mt-16 pt-8 border-t-2 border-[#1C1B19] dark:border-[#EAE6DF]/80"
+      className={[
+        standalone
+          ? 'pt-2'
+          : 'mt-14 lg:mt-16 pt-8 border-t-2 border-[#1C1B19] dark:border-[#EAE6DF]/80',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h2
-          id="analyses-section-title"
-          className="font-serif text-2xl lg:text-[28px] leading-[1.2] tracking-[-0.015em] font-medium text-paper-ink dark:text-night-ink"
-        >
-          Analizy i raporty
-        </h2>
+        <div>
+          <h2
+            id="analyses-section-title"
+            className="font-serif text-2xl lg:text-[28px] leading-[1.2] tracking-[-0.015em] font-medium text-paper-ink dark:text-night-ink"
+          >
+            Analizy i raporty
+          </h2>
+          <p className="mt-1.5 text-[13.5px] text-paper-muted dark:text-night-muted">
+            Dla chętnych — pogłębienie po lekturze 10 faktów
+          </p>
+        </div>
         <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] tabular-nums text-paper-muted dark:text-night-muted">
           {String(analyses.length).padStart(2, '0')}
         </span>
@@ -29,7 +47,11 @@ export function AnalysesSection({ analyses }: AnalysesSectionProps) {
 
       <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
         {analyses.map((item) => {
-          const profileMeta = PROFILE_META[item.profile];
+          const profileMeta = getProfileMeta(item.profile);
+          const showPublisher =
+            Boolean(item.publisher_group) &&
+            item.publisher_group!.trim().toLowerCase() !==
+              item.source_name.trim().toLowerCase();
           return (
             <article
               key={item.id}
@@ -42,7 +64,10 @@ export function AnalysesSection({ analyses }: AnalysesSectionProps) {
                   </span>
                   <span className="truncate">{item.source_name}</span>
                 </div>
-                <span className="shrink-0 opacity-80">{profileMeta.label}</span>
+                <span className="shrink-0 opacity-80 text-right">
+                  {profileMeta.label}
+                  {showPublisher ? ` · ${item.publisher_group}` : ''}
+                </span>
               </div>
 
               <a

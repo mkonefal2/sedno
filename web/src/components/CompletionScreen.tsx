@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react';
 import { useCountdown } from '../hooks/useCountdown';
+import { formatEditionTime } from '../utils/formatDate';
 
 interface CompletionScreenProps {
   nextEditionAt: string;
@@ -11,6 +12,7 @@ export function CompletionScreen({
   onReviewAgain,
 }: CompletionScreenProps) {
   const { hours, minutes, seconds } = useCountdown(nextEditionAt);
+  const nextTime = formatEditionTime(nextEditionAt) || '07:00';
 
   return (
     <section
@@ -27,7 +29,7 @@ export function CompletionScreen({
 
       <div className="mt-10 pt-8 border-t border-[#DDD8CE] dark:border-[#2A2926]">
         <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted">
-          Następne wydanie o 07:00
+          Następne wydanie o {nextTime}
         </p>
         <p
           className="mt-3 font-mono text-[30px] sm:text-[34px] leading-none tabular-nums tracking-tight text-paper-ink dark:text-night-ink"

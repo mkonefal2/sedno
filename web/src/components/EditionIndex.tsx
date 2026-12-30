@@ -1,4 +1,5 @@
-import { Check } from 'lucide-react';
+import { useEffect } from 'react';
+import { Check, X } from 'lucide-react';
 import { Card } from '../types';
 
 interface EditionIndexProps {
@@ -19,7 +20,7 @@ function pluralizeSources(count: number): string {
   return `${count} źródeł`;
 }
 
-export function EditionIndex({
+function IndexList({
   cards,
   activeIndex,
   isCompleted,
@@ -27,10 +28,7 @@ export function EditionIndex({
   onSelectCard,
 }: EditionIndexProps) {
   return (
-    <aside
-      aria-label="Spis wydania"
-      className="hidden lg:block lg:border-r lg:border-[#DDD8CE] dark:lg:border-[#2A2926] lg:pr-10 xl:pr-12 divide-y divide-[#DDD8CE]/80 dark:divide-[#2A2926]"
-    >
+    <div className="divide-y divide-[#DDD8CE]/80 dark:divide-[#2A2926]">
       {cards.map((card, index) => {
         const isActive = !isCompleted && index === activeIndex;
         const isVisited = visitedIds.has(card.id) && !isActive;
@@ -99,6 +97,90 @@ export function EditionIndex({
           </button>
         );
       })}
+    </div>
+  );
+}
+
+export function EditionIndex(props: EditionIndexProps) {
+  return (
+    <aside
+      aria-label="Spis wydania"
+      className="hidden lg:block lg:border-r lg:border-[#DDD8CE] dark:lg:border-[#2A2926] lg:pr-10 xl:pr-12"
+    >
+      <IndexList {...props} />
     </aside>
+  );
+}
+
+interface MobileEditionIndexProps extends EditionIndexProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export function MobileEditionIndex({
+  isOpen,
+  onClose,
+  onSelectCard,
+  ...listProps
+}: MobileEditionIndexProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="lg:hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/45 animate-modal-in"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mobile-index-title"
+      onClick={onClose}
+    >
+      <div
+        className="w-full sm:max-w-[520px] max-h-[82dvh] overflow-y-auto bg-paper-bg dark:bg-night-bg border-t sm:border border-[#DDD8CE] dark:border-[#2A2926] px-5 py-6 safe-bottom"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#DDD8CE] dark:border-[#2A2926]">
+          <h2
+            id="mobile-index-title"
+            className="font-serif text-xl font-medium tracking-[-0.015em] text-paper-ink dark:text-night-ink"
+          >
+            Spis wydania
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1.5 shrink-0 text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+            aria-label="Zamknij spis"
+          >
+            <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="mt-2">
+          <IndexList
+            {...listProps}
+            onSelectCard={(index) => {
+              onSelectCard(index);
+              onClose();
+            }}
+          />
+        </div>
+      </div>
+    </div>
   );
 }

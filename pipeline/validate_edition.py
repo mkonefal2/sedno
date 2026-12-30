@@ -106,6 +106,10 @@ def validate_edition_data(
             errors.append(
                 f"{prefix}: source_count ({card.source_count}) != len(sources) ({len(card.sources)})"
             )
+        if card.publisher_count > card.source_count:
+            errors.append(
+                f"{prefix}: publisher_count ({card.publisher_count}) > source_count ({card.source_count})"
+            )
         for s_idx, src in enumerate(card.sources, start=1):
             _check_text_quality(
                 f"{prefix}.sources[{s_idx}].original_title",
@@ -129,6 +133,15 @@ def validate_edition_data(
         )
         if not _is_valid_http_url(item.url):
             errors.append(f"{prefix}.url: niepoprawny URL {item.url!r}")
+
+    for idx, src in enumerate(edition.sources_registry, start=1):
+        prefix = f"sources_registry[{idx}] ({src.name})"
+        if not src.name.strip():
+            errors.append(f"{prefix}: pusta nazwa źródła")
+        if not src.publisher_group.strip():
+            errors.append(f"{prefix}: pusta grupa wydawnicza")
+        if not _is_valid_http_url(src.url):
+            errors.append(f"{prefix}.url: niepoprawny URL {src.url!r}")
 
     return errors
 
