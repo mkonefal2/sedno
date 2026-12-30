@@ -7,9 +7,13 @@ import {
 
 interface SourceProfileBarProps {
   sources: SourceItem[];
+  compact?: boolean;
 }
 
-export function SourceProfileBar({ sources }: SourceProfileBarProps) {
+export function SourceProfileBar({
+  sources,
+  compact = false,
+}: SourceProfileBarProps) {
   if (sources.length === 0) {
     return null;
   }
@@ -30,6 +34,29 @@ export function SourceProfileBar({ sources }: SourceProfileBarProps) {
 
   const activeProfiles = PROFILE_ORDER.filter((p) => counts[p] > 0);
   const total = sources.length;
+
+  if (compact) {
+    return (
+      <div
+        className="w-12 h-[4px] shrink-0 overflow-hidden rounded-full bg-paper-bg dark:bg-night-bg flex gap-[1.5px]"
+        aria-hidden="true"
+      >
+        {activeProfiles.map((profile) => {
+          const widthPct = (counts[profile] / total) * 100;
+          return (
+            <div
+              key={profile}
+              className="h-full first:rounded-l-full last:rounded-r-full"
+              style={{
+                width: `${widthPct}%`,
+                backgroundColor: PROFILE_META[profile].color,
+              }}
+            />
+          );
+        })}
+      </div>
+    );
+  }
 
   return (
     <div aria-label="Rozkład profili redakcyjnych źródeł">

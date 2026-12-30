@@ -1,14 +1,14 @@
-import { TouchEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AboutModal } from './components/AboutModal';
-import { BottomNav } from './components/BottomNav';
 import { CompletionScreen } from './components/CompletionScreen';
 import { Header } from './components/Header';
 import { NewsCard } from './components/NewsCard';
 import { useTheme } from './hooks/useTheme';
-import { Edition } from './types';
+import { Category, Edition } from './types';
 
-const SWIPE_THRESHOLD_PX = 48;
-const SWIPE_AXIS_RATIO = 1.4;
+const CATEGORY_ORDER: Category[] = ['Polska', 'Świat', 'Gospodarka', 'Tech'];
+
+type SelectedCategory = 'Wszystkie' | Category;
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
@@ -16,10 +16,10 @@ export function App() {
   const [edition, setEdition] = useState<Edition | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedCategory, setSelectedCategory] =
+    useState<SelectedCategory>('Wszystkie');
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const fetchEdition = useCallback(async () => {
     setLoading(true);
@@ -31,7 +31,7 @@ export function App() {
       }
       const data: Edition = await response.json();
       setEdition(data);
-      setCurrentIndex(0);
+      setSelectedCategory('Wszystkie');
     } catch {
       setError('Nie udało się wczytać dzisiejszego wydania.');
     } finally {
@@ -43,109 +43,61 @@ export function App() {
     void fetchEdition();
   }, [fetchEdition]);
 
-  const totalCards = edition?.cards.length ?? 0;
-  const isCompleted = totalCards > 0 && currentIndex >= totalCards;
-  const currentCard =
-    edition && !isCompleted && currentIndex >= 0 && currentIndex < totalCards
-      ? edition.cards[currentIndex]
-      : null;
+  const categoryCounts = useMemo<Record<Category, number>>(() => {
+    const counts: Record<Category, number> = {
+      Polska: 0,
+      Świat: 0,
+      Gospodarka: 0,
+      Tech: 0,
+    };
+    if (!edition) return counts;
+    for (const card of edition.cards) {
+      counts[card.category] = (counts[card.category] ?? 0) + 1;
+    }
+    return counts;
+  }, [edition]);
 
-  const scrollTopInstant = useCallback(() => {
-    window.scrollTo({ top: 0 });
-  }, []);
+  const availableCategories = useMemo<Category[]>(
+    () => CATEGORY_ORDER.filter((cat) => categoryCounts[cat] > 0),
+    [categoryCounts]
+  );
 
-  const goNext = useCallback(() => {
-    if (totalCards === 0) return;
-    setCurrentIndex((prev) => {
-      if (prev >= totalCards) return prev;
-      return prev + 1;
-    });
-    scrollTopInstant();
-  }, [totalCards, scrollTopInstant]);
-
-  const goPrev = useCallback(() => {
-    setCurrentIndex((prev) => {
-      if (prev <= 0 || prev >= totalCards) return prev;
-      return prev - 1;
-    });
-    scrollTopInstant();
-  }, [totalCards, scrollTopInstant]);
-
-  const handleReviewAgain = useCallback(() => {
-    setCurrentIndex(0);
-    scrollTopInstant();
-  }, [scrollTopInstant]);
+  const visibleCards = useMemo(() => {
+    if (!edition) return [];
+    if (selectedCategory === 'Wszystkie') return edition.cards;
+    return edition.cards.filter((card) => card.category === selectedCategory);
+  }, [edition, selectedCategory]);
 
   useEffect(() => {
-    if (!edition || isAboutOpen || isCompleted || totalCards === 0) {
-      return;
-    }
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.isContentEditable)
-      ) {
+    const updateScroll = () => {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) {
+        setScrollProgress(100);
         return;
       }
-
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        goNext();
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        goPrev();
-      }
+      const pct = (window.scrollY / maxScroll) * 100;
+      setScrollProgress(Math.max(0, Math.min(100, pct)));
     };
 
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [edition, isAboutOpen, isCompleted, totalCards, goNext, goPrev]);
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', updateScroll);
+    return () => {
+      window.removeEventListener('scroll', updateScroll);
+      window.removeEventListener('resize', updateScroll);
+    };
+  }, [edition, selectedCategory, visibleCards.length]);
 
-  const handleTouchStart = useCallback(
-    (event: TouchEvent<HTMLElement>) => {
-      if (isAboutOpen || isCompleted || event.touches.length !== 1) {
-        touchStartRef.current = null;
-        return;
-      }
-      const touch = event.touches[0];
-      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-    },
-    [isAboutOpen, isCompleted]
-  );
-
-  const handleTouchMove = useCallback((event: TouchEvent<HTMLElement>) => {
-    if (event.touches.length !== 1) {
-      touchStartRef.current = null;
-    }
+  const scrollToTop = useCallback(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
   }, []);
-
-  const handleTouchEnd = useCallback(
-    (event: TouchEvent<HTMLElement>) => {
-      const start = touchStartRef.current;
-      touchStartRef.current = null;
-      if (!start || isAboutOpen || isCompleted || event.changedTouches.length !== 1) {
-        return;
-      }
-
-      const touch = event.changedTouches[0];
-      const dx = touch.clientX - start.x;
-      const dy = touch.clientY - start.y;
-
-      if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * SWIPE_AXIS_RATIO) {
-        if (dx < 0) {
-          goNext();
-        } else {
-          goPrev();
-        }
-      }
-    },
-    [isAboutOpen, isCompleted, goNext, goPrev]
-  );
 
   if (loading) {
     return (
@@ -185,28 +137,62 @@ export function App() {
     );
   }
 
+  const tabs: SelectedCategory[] = ['Wszystkie', ...availableCategories];
+
   return (
     <div className="min-h-[100dvh] flex flex-col bg-paper-bg dark:bg-night-bg">
       <Header
         editionDate={edition.edition_date}
-        currentIndex={currentIndex}
-        totalCards={totalCards}
-        isCompleted={isCompleted}
+        scrollProgress={scrollProgress}
+        factCount={visibleCards.length}
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenAbout={() => setIsAboutOpen(true)}
+        onBrandClick={scrollToTop}
       />
 
-      <main
-        className="flex-1 w-full max-w-[560px] mx-auto px-5 py-6 sm:py-10 flex flex-col justify-center"
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        {totalCards === 0 ? (
+      <main className="flex-1 w-full max-w-[560px] mx-auto px-5 pt-5 pb-12 safe-bottom">
+        <h1 className="sr-only">Sedno — 10 faktów rano. Bez scrollowania.</h1>
+
+        {availableCategories.length > 1 && (
+          <nav
+            aria-label="Filtr kategorii"
+            className="mb-4 flex items-center gap-5 overflow-x-auto border-b border-paper-border/75 dark:border-night-border"
+          >
+            {tabs.map((category) => {
+              const isActive = selectedCategory === category;
+              const count =
+                category === 'Wszystkie'
+                  ? edition.cards.length
+                  : categoryCounts[category];
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={[
+                    'shrink-0 pb-2.5 -mb-px text-[13px] transition-colors border-b-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent rounded-t-sm',
+                    isActive
+                      ? 'border-paper-accent dark:border-night-accent font-medium text-paper-ink dark:text-night-ink'
+                      : 'border-transparent text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink',
+                  ].join(' ')}
+                >
+                  <span>{category}</span>{' '}
+                  <span className="text-[11px] tabular-nums opacity-70">
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
+
+        {visibleCards.length === 0 ? (
           <div className="rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-8 text-center">
             <p className="font-serif text-2xl font-medium text-paper-ink dark:text-night-ink">
-              Dzisiejsze wydanie nie zawiera jeszcze żadnych kart.
+              Dzisiejsze wydanie nie zawiera jeszcze żadnych faktów.
             </p>
             <button
               type="button"
@@ -216,24 +202,22 @@ export function App() {
               Odśwież wydanie
             </button>
           </div>
-        ) : isCompleted ? (
-          <CompletionScreen
-            nextEditionAt={edition.next_edition_at}
-            onReviewAgain={handleReviewAgain}
-          />
         ) : (
-          currentCard && <NewsCard key={currentCard.id} card={currentCard} />
+          <section
+            aria-label="Dzisiejsze fakty"
+            className="rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border shadow-[0_1px_2px_rgba(28,27,25,0.03)] dark:shadow-none divide-y divide-paper-border/80 dark:divide-night-border animate-card-fade"
+          >
+            {visibleCards.map((card, index) => (
+              <NewsCard key={card.id} card={card} index={index} />
+            ))}
+          </section>
         )}
-      </main>
 
-      {!isCompleted && totalCards > 0 && (
-        <BottomNav
-          canPrev={currentIndex > 0}
-          isLastCard={currentIndex === totalCards - 1}
-          onPrev={goPrev}
-          onNext={goNext}
+        <CompletionScreen
+          nextEditionAt={edition.next_edition_at}
+          onReviewAgain={scrollToTop}
         />
-      )}
+      </main>
 
       <AboutModal
         isOpen={isAboutOpen}

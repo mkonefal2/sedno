@@ -4,36 +4,49 @@ import { formatEditionDate } from '../utils/formatDate';
 
 interface HeaderProps {
   editionDate: string;
-  currentIndex: number;
-  totalCards: number;
-  isCompleted: boolean;
+  scrollProgress: number;
+  factCount: number;
   theme: Theme;
   onToggleTheme: () => void;
   onOpenAbout: () => void;
+  onBrandClick: () => void;
+}
+
+function pluralizeFacts(count: number): string {
+  if (count === 1) return '1 fakt';
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) {
+    return `${count} fakty`;
+  }
+  return `${count} faktów`;
 }
 
 export function Header({
   editionDate,
-  currentIndex,
-  totalCards,
-  isCompleted,
+  scrollProgress,
+  factCount,
   theme,
   onToggleTheme,
   onOpenAbout,
+  onBrandClick,
 }: HeaderProps) {
-  const displayStep =
-    totalCards === 0 ? 0 : isCompleted ? totalCards : Math.min(currentIndex + 1, totalCards);
-  const progressPct = totalCards === 0 ? 0 : (displayStep / totalCards) * 100;
+  const clampedProgress = Math.max(0, Math.min(100, scrollProgress));
 
   return (
     <header className="sticky top-0 z-30 w-full bg-paper-bg/95 dark:bg-night-bg/95 backdrop-blur-sm border-b border-paper-border/75 dark:border-night-border safe-top">
       <div className="max-w-[560px] mx-auto px-5">
         <div className="h-14 flex items-center justify-between gap-3">
           <div className="flex items-baseline gap-3 min-w-0">
-            <span className="font-serif text-[23px] leading-none font-medium tracking-tight text-paper-ink dark:text-night-ink">
+            <button
+              type="button"
+              onClick={onBrandClick}
+              className="font-serif text-[23px] leading-none font-medium tracking-tight text-paper-ink dark:text-night-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent rounded-sm"
+              title="Przewiń na górę"
+            >
               Sedno
               <span className="text-paper-accent dark:text-night-accent">.</span>
-            </span>
+            </button>
             <time
               dateTime={editionDate}
               className="text-xs text-paper-muted dark:text-night-muted truncate"
@@ -69,23 +82,23 @@ export function Header({
           </div>
         </div>
 
-        {totalCards > 0 && (
+        {factCount > 0 && (
           <div className="flex items-center gap-3 pb-2.5">
             <div
               className="flex-1 h-[2px] rounded-full bg-paper-border/80 dark:bg-night-border overflow-hidden"
               role="progressbar"
-              aria-valuenow={displayStep}
+              aria-valuenow={Math.round(clampedProgress)}
               aria-valuemin={0}
-              aria-valuemax={totalCards}
-              aria-label={`Karta ${displayStep} z ${totalCards}`}
+              aria-valuemax={100}
+              aria-label="Postęp czytania wydania"
             >
               <div
-                className="h-full bg-paper-accent dark:bg-night-accent transition-[width] duration-200 ease-out"
-                style={{ width: `${progressPct}%` }}
+                className="h-full bg-paper-accent dark:bg-night-accent transition-[width] duration-150 ease-out"
+                style={{ width: `${clampedProgress}%` }}
               />
             </div>
             <span className="shrink-0 text-[11px] font-medium tabular-nums text-paper-muted dark:text-night-muted">
-              {displayStep} / {totalCards}
+              {pluralizeFacts(factCount)}
             </span>
           </div>
         )}
