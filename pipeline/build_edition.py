@@ -1,4 +1,4 @@
-"""Deterministyczny generator dziennego wydania Sedno z kanałów RSS."""
+"""Deterministyczny generator dwutorowego wydania Sedno z kanałów RSS."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ import calendar
 import html
 import logging
 import re
-import time
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass
@@ -29,11 +28,13 @@ from config import (
     DEFAULT_OUTPUT_PATH,
     HTTP_TIMEOUT_SECONDS,
     LOOKBACK_HOURS,
-    MAX_CARDS,
+    MAX_ANALYSES,
     MAX_CARDS_PER_CATEGORY,
-    MIN_CARDS,
+    MAX_SINGLE_SOURCE_TIER,
+    MIN_CARDS_PER_CATEGORY,
     NEGATIVE_LEAD_PATTERNS,
     NEGATIVE_TITLE_PATTERNS,
+    NEWS_MAX_CARDS,
     NEXT_EDITION_HOUR,
     PROFILE_PRIORITY,
     SIMILARITY_THRESHOLD,
@@ -42,15 +43,15 @@ from config import (
     USER_AGENT,
 )
 from models import (
+    AnalysisItem,
     ArticleCluster,
     Category,
     Edition,
-    EditionMode,
     RawArticle,
     SourceConfig,
     SourceItem,
 )
-from summarizer import BaseSummarizer, get_summarizer
+from summarizer import DeterministicSummarizer
 
 logger = logging.getLogger(__name__)
 
@@ -98,18 +99,19 @@ class FetchReport:
 
 @dataclass(frozen=True)
 class BuildStats:
-    """Statystyki budowy wydania do logów podsumowujących."""
+    """Statystyki budowy dwutorowego wydania."""
 
     total_feeds: int
     ok_feeds: int
     fetched_articles: int
     filtered_noise: int
+    news_articles: int
+    analysis_articles: int
     total_clusters: int
     multi_source_clusters: int
     selected_cards: int
+    selected_analyses: int
     cards_by_category: dict[str, int]
-    llm_cards: int = 0
-    deterministic_fallback_cards: int = 0
 
 
 def clean_text(text: str, is_title: bool = False) -> str:
@@ -123,12 +125,10 @@ def clean_text(text: str, is_title: bool = False) -> str:
     value = value.replace("\xa0", " ")
     value = _WHITESPACE_RE.sub(" ", value).strip()
 
-    # Usuwamy powtarzające się prefiksy clickbaitowe (np. "PILNE: ZOBACZ: ...").
     value = _CLICKBAIT_PREFIX_RE.sub("", value).strip()
     if not is_title:
         value = _RSS_TRAILER_RE.sub("", value).strip()
 
-    # Redukujemy nadmiarową interpunkcję emocjonalną.
     value = _MULTI_BANG_RE.sub("", value)
     value = _MULTI_Q_RE.sub("?", value)
     value = _MULTI_MIX_RE.sub("?", value)
@@ -195,7 +195,7 @@ def _parse_entry_timestamp(entry: object, fallback_utc: datetime) -> Optional[da
 
 
 def load_sources(path: Path = SOURCES_PATH) -> list[SourceConfig]:
-    """Wczytuje i waliduje listę kanałów RSS z pliku YAML."""
+    """Wczytuje i waliduje listę kanałów RSS z pliku YAML (w tym kind i tier)."""
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict) or "sources" not in raw:
         raise ValueError(f"Plik {path} musi zawierać główny klucz 'sources'.")
@@ -243,6 +243,8 @@ def fetch_feed_articles(
                 source_name=source.name,
                 category=source.category,
                 profile=source.profile,
+                kind=source.kind,
+                tier=source.tier,
                 original_title=raw_title,
                 cleaned_title=cleaned_title,
                 cleaned_lead=cleaned_lead,
@@ -272,7 +274,13 @@ def fetch_all_articles_with_report(
             try:
                 items = fetch_feed_articles(source, cutoff_utc, client, now_utc=now_utc)
                 ok_feeds += 1
-                logger.info("Źródło %-26s -> %d artykułów", source.name, len(items))
+                logger.info(
+                    "Źródło %-26s [%s/T%d] -> %d artykułów",
+                    source.name,
+                    source.kind,
+                    source.tier,
+                    len(items),
+                )
                 collected.extend(items)
             except Exception as exc:
                 reason = str(exc) or type(exc).__name__
@@ -319,8 +327,10 @@ def check_feeds(sources: list[SourceConfig]) -> int:
                     raise ValueError(detail)
                 ok_count += 1
                 logger.info(
-                    "OK   [%-10s] %-26s (%3d wpisów) %s",
+                    "OK   [%-10s | %-8s | T%d] %-26s (%3d wpisów) %s",
                     source.category,
+                    source.kind,
+                    source.tier,
                     source.name,
                     entry_count,
                     source.rss_url,
@@ -329,8 +339,10 @@ def check_feeds(sources: list[SourceConfig]) -> int:
                 reason = str(exc) or type(exc).__name__
                 failed.append((source.name, source.rss_url, reason))
                 logger.warning(
-                    "FAIL [%-10s] %-26s (%s) %s",
+                    "FAIL [%-10s | %-8s | T%d] %-26s (%s) %s",
                     source.category,
+                    source.kind,
+                    source.tier,
                     source.name,
                     reason,
                     source.rss_url,
@@ -353,16 +365,16 @@ def _resolve_cluster_category(articles: list[RawArticle]) -> Category:
     if len(tied) == 1:
         return tied[0]
 
-    # Przy remisie decyduje najwyższy priorytet profilu (agencja -> centrum -> ...).
+    # Przy remisie decyduje najniższy tier, potem priorytet profilu neutralności.
     best_article = min(
         (a for a in articles if a.category in tied),
-        key=lambda a: PROFILE_PRIORITY.get(a.profile, 99),
+        key=lambda a: (a.tier, PROFILE_PRIORITY.get(a.profile, 99)),
     )
     return best_article.category
 
 
 def _deduplicate_by_source(articles: list[RawArticle]) -> list[RawArticle]:
-    """Zostawia po jednym artykule na unikalną redakcję (domenę)."""
+    """Zostawia po jednym artykule na unikalną redakcję (domenę) wg (tier, -len(lead))."""
     best_by_outlet: dict[str, RawArticle] = {}
     for article in articles:
         outlet_key = article.outlet_domain
@@ -370,16 +382,27 @@ def _deduplicate_by_source(articles: list[RawArticle]) -> list[RawArticle]:
         if existing is None:
             best_by_outlet[outlet_key] = article
             continue
-        # Wybieramy wpis z dłuższym leadem; przy remisie nowszy.
-        if (len(article.cleaned_lead), article.published_at) > (
-            len(existing.cleaned_lead),
-            existing.published_at,
-        ):
+        candidate_rank = (
+            article.tier,
+            -len(article.cleaned_lead.strip()),
+            -article.published_at.timestamp(),
+        )
+        existing_rank = (
+            existing.tier,
+            -len(existing.cleaned_lead.strip()),
+            -existing.published_at.timestamp(),
+        )
+        if candidate_rank < existing_rank:
             best_by_outlet[outlet_key] = article
 
     return sorted(
         best_by_outlet.values(),
-        key=lambda a: (PROFILE_PRIORITY.get(a.profile, 99), a.source_name.lower()),
+        key=lambda a: (
+            a.tier,
+            -len(a.cleaned_lead.strip()),
+            PROFILE_PRIORITY.get(a.profile, 99),
+            a.source_name.lower(),
+        ),
     )
 
 
@@ -405,7 +428,6 @@ def cluster_articles(
         f"{a.cleaned_title} {a.cleaned_title} {a.cleaned_lead}" for a in articles
     ]
 
-    # W małych korpusach testowych nie obcinamy wspólnych n-gramów progiem max_df.
     effective_max_df = 0.85 if len(articles) >= 10 else 1.0
     vectorizer = TfidfVectorizer(
         analyzer="char_wb",
@@ -417,7 +439,6 @@ def cluster_articles(
     tfidf_matrix = vectorizer.fit_transform(corpus)
     similarity = cosine_similarity(tfidf_matrix)
 
-    # Konwersja podobieństwa na macierz odległości bez ujemnych wartości z błędów float.
     distance = np.clip(1.0 - similarity, 0.0, 1.0)
     np.fill_diagonal(distance, 0.0)
 
@@ -451,109 +472,186 @@ def cluster_articles(
     return clusters
 
 
-def select_top_clusters(
-    clusters: list[ArticleCluster],
-    min_cards: int = MIN_CARDS,
-    max_cards: int = MAX_CARDS,
-    max_per_category: int = MAX_CARDS_PER_CATEGORY,
-) -> list[ArticleCluster]:
-    """Wybiera 6–12 najważniejszych klastrów z limitem maks. 4 kart na kategorię.
+def _cluster_sort_key(cluster: ArticleCluster) -> tuple[float, float, int]:
+    """Klucz sortowania Toru 1: waga tierów unikalnych domen, potem świeżość."""
+    return (
+        -cluster.weighted_score,
+        -cluster.newest_published_at.timestamp(),
+        -cluster.unique_source_count,
+    )
 
-    Priorytet mają klastry potwierdzone przez >= 2 niezależne redakcje (sortowane
-    malejąco po liczbie źródeł, a następnie po świeżości). Jeśli jest co najmniej
-    `min_cards` takich klastrów, wydanie NIE jest dopychane wpisami z 1 źródła.
+
+def select_news_clusters(
+    clusters: list[ArticleCluster],
+    max_cards: int = NEWS_MAX_CARDS,
+    min_per_category: int = MIN_CARDS_PER_CATEGORY,
+    max_per_category: int = MAX_CARDS_PER_CATEGORY,
+    max_single_source_tier: int = MAX_SINGLE_SOURCE_TIER,
+) -> list[ArticleCluster]:
+    """Tor 1: wybiera do 12 kart z gwarantowanym min. 2 na kategorię i max 4 na kategorię.
+
+    Przebieg 1: dla każdej z 4 kategorii dobiera min. `min_per_category` kart
+    (najpierw klastry wieloźródłowe, a jeśli brakuje — jednoźródłowe z tier <= 2).
+    Przebieg 2: uzupełnia do `max_cards` najlepszymi pozostałymi klastrami
+    (najpierw wieloźródłowe wg `weighted_score`, potem ewentualnie jednoźródłowe tier <= 2)
+    z twardym limitem `max_per_category` na kategorię.
     """
-    target_min = min(min_cards, max_cards)
-    multi_source = sorted(
-        [c for c in clusters if c.unique_source_count >= 2],
-        key=lambda c: (
-            -c.unique_source_count,
-            -c.newest_published_at.timestamp(),
-            -c.profile_diversity,
+    selected: list[ArticleCluster] = []
+    selected_ids: set[int] = set()
+    cat_counts: Counter[Category] = Counter()
+
+    def _add(cluster: ArticleCluster) -> None:
+        selected.append(cluster)
+        selected_ids.add(id(cluster))
+        cat_counts[cluster.category] += 1
+
+    # Przebieg 1: gwarantowane kwoty minimalne dla każdej kategorii.
+    for category in CATEGORIES_ORDER:
+        cat_multi = sorted(
+            [
+                c
+                for c in clusters
+                if c.category == category and c.unique_source_count >= 2
+            ],
+            key=_cluster_sort_key,
+        )
+        for cluster in cat_multi:
+            if len(selected) >= max_cards or cat_counts[category] >= min_per_category:
+                break
+            _add(cluster)
+
+        if len(selected) < max_cards and cat_counts[category] < min_per_category:
+            cat_single_quality = sorted(
+                [
+                    c
+                    for c in clusters
+                    if c.category == category
+                    and c.unique_source_count == 1
+                    and c.best_tier <= max_single_source_tier
+                    and id(c) not in selected_ids
+                ],
+                key=lambda c: (
+                    c.best_tier,
+                    -c.newest_published_at.timestamp(),
+                ),
+            )
+            for cluster in cat_single_quality:
+                if (
+                    len(selected) >= max_cards
+                    or cat_counts[category] >= min_per_category
+                ):
+                    break
+                _add(cluster)
+
+    # Przebieg 2: uzupełnienie do max_cards najlepszymi pozostałymi klastrami (max 4 / kat.).
+    if len(selected) < max_cards:
+        remaining_multi = sorted(
+            [
+                c
+                for c in clusters
+                if c.unique_source_count >= 2 and id(c) not in selected_ids
+            ],
+            key=_cluster_sort_key,
+        )
+        for cluster in remaining_multi:
+            if len(selected) >= max_cards:
+                break
+            if cat_counts[cluster.category] >= max_per_category:
+                continue
+            _add(cluster)
+
+    if len(selected) < max_cards:
+        remaining_single = sorted(
+            [
+                c
+                for c in clusters
+                if c.unique_source_count == 1
+                and c.best_tier <= max_single_source_tier
+                and id(c) not in selected_ids
+            ],
+            key=lambda c: (
+                c.best_tier,
+                -c.newest_published_at.timestamp(),
+            ),
+        )
+        for cluster in remaining_single:
+            if len(selected) >= max_cards:
+                break
+            if cat_counts[cluster.category] >= max_per_category:
+                continue
+            _add(cluster)
+
+    return sorted(selected, key=_cluster_sort_key)
+
+
+def select_analyses(
+    articles: list[RawArticle], max_items: int = MAX_ANALYSES
+) -> list[RawArticle]:
+    """Tor 2: do 4 najnowszych analiz wg (tier, -timestamp), max 1 na źródło."""
+    ordered = sorted(
+        articles,
+        key=lambda article: (
+            article.tier,
+            -article.published_at.timestamp(),
+            PROFILE_PRIORITY.get(article.profile, 99),
         ),
     )
 
-    selected: list[ArticleCluster] = []
-    cat_counts: Counter[Category] = Counter()
+    selected: list[RawArticle] = []
+    seen_outlets: set[str] = set()
 
-    for cluster in multi_source:
-        if len(selected) >= max_cards:
+    for article in ordered:
+        if len(selected) >= max_items:
             break
-        if cat_counts[cluster.category] >= max_per_category:
+        outlet = article.outlet_domain
+        if outlet in seen_outlets:
             continue
-        selected.append(cluster)
-        cat_counts[cluster.category] += 1
-
-    if len(selected) >= target_min:
-        return selected
-
-    # Fallback wyłącznie gdy w danym dniu klastrów >=2 źródłowych jest mniej niż min_cards.
-    single_source = [c for c in clusters if c.unique_source_count == 1]
-    cat_order = {cat: idx for idx, cat in enumerate(CATEGORIES_ORDER)}
-    pool = list(single_source)
-
-    while len(selected) < target_min and pool:
-        eligible = [c for c in pool if cat_counts[c.category] < max_per_category]
-        if not eligible:
-            break
-        eligible.sort(
-            key=lambda c: (
-                cat_counts[c.category],
-                PROFILE_PRIORITY.get(c.articles[0].profile, 99),
-                cat_order.get(c.category, 99),
-                -c.newest_published_at.timestamp(),
-            )
-        )
-        chosen = eligible[0]
-        pool.remove(chosen)
-        selected.append(chosen)
-        cat_counts[chosen.category] += 1
+        seen_outlets.add(outlet)
+        selected.append(article)
 
     return selected
 
 
 def build_edition_with_stats(
     articles: list[RawArticle],
-    summarizer: BaseSummarizer,
     threshold: float = SIMILARITY_THRESHOLD,
-    min_cards: int = MIN_CARDS,
-    max_cards: int = MAX_CARDS,
+    max_cards: int = NEWS_MAX_CARDS,
+    min_per_category: int = MIN_CARDS_PER_CATEGORY,
     max_per_category: int = MAX_CARDS_PER_CATEGORY,
+    max_analyses: int = MAX_ANALYSES,
     now: Optional[datetime] = None,
     total_feeds: int = 0,
     ok_feeds: int = 0,
 ) -> tuple[Edition, BuildStats]:
-    """Buduje zwalidowany obiekt `Edition` oraz statystyki uruchomienia."""
+    """Buduje zwalidowany obiekt `Edition` (Tor 1 + Tor 2) i statystyki."""
     tz = ZoneInfo(TIMEZONE)
     current_local = (now or datetime.now(tz)).astimezone(tz)
     next_morning = (current_local + timedelta(days=1)).replace(
         hour=NEXT_EDITION_HOUR, minute=0, second=0, microsecond=0
     )
 
+    summarizer = DeterministicSummarizer()
     clean_articles, rejected_noise = filter_noise_articles(articles)
-    clusters = cluster_articles(clean_articles, threshold=threshold)
+
+    news_articles = [a for a in clean_articles if a.kind == "news"]
+    analysis_articles = [a for a in clean_articles if a.kind == "analysis"]
+
+    # Tor 1: klasteryzacja i ranking ważony tierami z gwarantowanymi kwotami kategorii.
+    clusters = cluster_articles(news_articles, threshold=threshold)
     multi_source_count = sum(1 for c in clusters if c.unique_source_count >= 2)
-    chosen_clusters = select_top_clusters(
+    chosen_clusters = select_news_clusters(
         clusters,
-        min_cards=min_cards,
         max_cards=max_cards,
+        min_per_category=min_per_category,
         max_per_category=max_per_category,
     )
 
     cards_payload: list[dict] = []
     used_ids: set[str] = set()
     category_counter: Counter[str] = Counter()
-    llm_cards = 0
-    deterministic_fallback_cards = 0
 
     for idx, cluster in enumerate(chosen_clusters, start=1):
         content = summarizer.summarize_cluster(cluster)
-        if content.generated_by == "llm":
-            llm_cards += 1
-        else:
-            deterministic_fallback_cards += 1
-
-        # Linki i lista źródeł ZAWSZE pochodzą deterministycznie z obiektów RSS.
         sources = [
             SourceItem(
                 name=article.source_name,
@@ -576,25 +674,49 @@ def build_edition_with_stats(
                 "category": cluster.category,
                 "title": content.title,
                 "what_happened": content.what_happened,
-                "why_it_matters": content.why_it_matters,
                 "source_count": len(sources),
                 "sources": [s.model_dump() for s in sources],
             }
         )
 
-        # Pauza anty-429 między kartami (bez pauzy po ostatniej karcie).
-        if idx < len(chosen_clusters) and summarizer.request_delay_seconds > 0:
-            time.sleep(summarizer.request_delay_seconds)
+    # Tor 2: analizy i raporty (bez wymogu klasteryzacji wieloźródłowej).
+    chosen_analyses = select_analyses(analysis_articles, max_items=max_analyses)
+    analyses_payload: list[dict] = []
+    used_analysis_ids: set[str] = set()
 
-    edition_mode: EditionMode = "llm" if llm_cards > 0 else "deterministic"
+    for idx, article in enumerate(chosen_analyses, start=1):
+        content = summarizer.summarize_article(article)
+        base_id = _slugify(
+            f"analiza-{article.category}-{content.title}",
+            fallback=f"analiza-{idx}",
+        )
+        analysis_id = base_id if base_id not in used_analysis_ids else f"{base_id}-{idx}"
+        used_analysis_ids.add(analysis_id)
+
+        analyses_payload.append(
+            AnalysisItem(
+                id=analysis_id,
+                category=article.category,
+                title=content.title,
+                what_happened=content.what_happened,
+                source_name=article.source_name,
+                profile=article.profile,
+                tier=article.tier,
+                url=article.url,
+                published_at=article.published_at.astimezone(tz).isoformat(
+                    timespec="seconds"
+                ),
+            ).model_dump()
+        )
 
     edition = Edition.model_validate(
         {
             "edition_date": current_local.date().isoformat(),
             "generated_at": current_local.isoformat(timespec="seconds"),
             "next_edition_at": next_morning.isoformat(timespec="seconds"),
-            "mode": edition_mode,
+            "mode": "deterministic",
             "cards": cards_payload,
+            "analyses": analyses_payload,
         }
     )
 
@@ -603,35 +725,36 @@ def build_edition_with_stats(
         ok_feeds=ok_feeds,
         fetched_articles=len(articles),
         filtered_noise=rejected_noise,
+        news_articles=len(news_articles),
+        analysis_articles=len(analysis_articles),
         total_clusters=len(clusters),
         multi_source_clusters=multi_source_count,
         selected_cards=len(edition.cards),
+        selected_analyses=len(edition.analyses),
         cards_by_category={
             cat: category_counter.get(cat, 0) for cat in CATEGORIES_ORDER
         },
-        llm_cards=llm_cards,
-        deterministic_fallback_cards=deterministic_fallback_cards,
     )
     return edition, stats
 
 
 def build_edition_from_articles(
     articles: list[RawArticle],
-    summarizer: BaseSummarizer,
     threshold: float = SIMILARITY_THRESHOLD,
-    min_cards: int = MIN_CARDS,
-    max_cards: int = MAX_CARDS,
+    max_cards: int = NEWS_MAX_CARDS,
+    min_per_category: int = MIN_CARDS_PER_CATEGORY,
     max_per_category: int = MAX_CARDS_PER_CATEGORY,
+    max_analyses: int = MAX_ANALYSES,
     now: Optional[datetime] = None,
 ) -> Edition:
     """Buduje zwalidowany obiekt `Edition` z gotowej listy artykułów."""
     edition, _ = build_edition_with_stats(
         articles=articles,
-        summarizer=summarizer,
         threshold=threshold,
-        min_cards=min_cards,
         max_cards=max_cards,
+        min_per_category=min_per_category,
         max_per_category=max_per_category,
+        max_analyses=max_analyses,
         now=now,
     )
     return edition
@@ -639,7 +762,7 @@ def build_edition_from_articles(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generator dziennego wydania Sedno z polskich kanałów RSS."
+        description="Deterministyczny generator dwutorowego wydania Sedno z polskich kanałów RSS."
     )
     parser.add_argument(
         "--sources",
@@ -660,22 +783,28 @@ def parse_args() -> argparse.Namespace:
         help=f"Próg podobieństwa kosinusowego char_wb (domyślnie {SIMILARITY_THRESHOLD})",
     )
     parser.add_argument(
-        "--min-cards",
-        type=int,
-        default=MIN_CARDS,
-        help=f"Minimalna liczba kart (fallback na 1-źródłowe poniżej progu; domyślnie {MIN_CARDS})",
-    )
-    parser.add_argument(
         "--max-cards",
         type=int,
-        default=MAX_CARDS,
-        help=f"Maksymalna liczba kart w wydaniu (domyślnie {MAX_CARDS})",
+        default=NEWS_MAX_CARDS,
+        help=f"Maksymalna liczba kart w Torze 1 (domyślnie {NEWS_MAX_CARDS})",
+    )
+    parser.add_argument(
+        "--min-per-category",
+        type=int,
+        default=MIN_CARDS_PER_CATEGORY,
+        help=f"Gwarantowane minimum kart na kategorię w Torze 1 (domyślnie {MIN_CARDS_PER_CATEGORY})",
     )
     parser.add_argument(
         "--max-per-category",
         type=int,
         default=MAX_CARDS_PER_CATEGORY,
-        help=f"Maksymalna liczba kart z jednej kategorii (domyślnie {MAX_CARDS_PER_CATEGORY})",
+        help=f"Maksymalna liczba kart z jednej kategorii w Torze 1 (domyślnie {MAX_CARDS_PER_CATEGORY})",
+    )
+    parser.add_argument(
+        "--max-analyses",
+        type=int,
+        default=MAX_ANALYSES,
+        help=f"Maksymalna liczba analiz w Torze 2 (domyślnie {MAX_ANALYSES})",
     )
     parser.add_argument(
         "--lookback-hours",
@@ -688,28 +817,24 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Testuje dostępność wszystkich kanałów RSS w sources.yaml bez zapisu latest.json.",
     )
-    parser.add_argument(
-        "--use-llm",
-        action="store_true",
-        help="Aktywuje OpenAICompatibleSummarizer (wymaga zmiennych LLM_*).",
-    )
     return parser.parse_args()
 
 
 def _print_summary(stats: BuildStats, threshold: float, output_path: Path) -> None:
     cats = ", ".join(f"{cat}: {cnt}" for cat, cnt in stats.cards_by_category.items())
-    print("\n=== Podsumowanie generowania wydania Sedno ===")
+    print("\n=== Podsumowanie generowania wydania Sedno (100% deterministyczne) ===")
     print(f"Kanały RSS (OK / wszystkie):  {stats.ok_feeds} / {stats.total_feeds}")
     print(f"Pobrane artykuły:             {stats.fetched_articles}")
     print(f"Odrzucone filtrem śmieci:     {stats.filtered_noise}")
+    print(
+        f"Podział torów:                news={stats.news_articles} | analysis={stats.analysis_articles}"
+    )
     print(f"Próg podobieństwa (char_wb):  {threshold:.2f}")
     print(
         f"Powstałe klastry (wieloźr.):  {stats.total_clusters} ({stats.multi_source_clusters})"
     )
-    print(f"Wybrane karty do wydania:     {stats.selected_cards} [{cats}]")
-    print(
-        f"LLM: {stats.llm_cards} kart | Fallback deterministyczny: {stats.deterministic_fallback_cards} kart"
-    )
+    print(f"Tor 1 — karty wydarzeń:       {stats.selected_cards} [{cats}]")
+    print(f"Tor 2 — analizy i raporty:    {stats.selected_analyses}")
     print(f"Zapisano do:                  {output_path}")
 
 
@@ -725,9 +850,6 @@ def main() -> None:
     if args.check_feeds:
         raise SystemExit(check_feeds(sources))
 
-    summarizer = get_summarizer(use_llm=args.use_llm)
-    logger.info("Tryb generowania: %s", summarizer.mode)
-
     report = fetch_all_articles_with_report(sources, lookback_hours=args.lookback_hours)
     if not report.articles:
         raise RuntimeError(
@@ -736,11 +858,11 @@ def main() -> None:
 
     edition, stats = build_edition_with_stats(
         articles=report.articles,
-        summarizer=summarizer,
         threshold=args.threshold,
-        min_cards=args.min_cards,
         max_cards=args.max_cards,
+        min_per_category=args.min_per_category,
         max_per_category=args.max_per_category,
+        max_analyses=args.max_analyses,
         total_feeds=report.total_feeds,
         ok_feeds=report.ok_feeds,
     )

@@ -1,208 +1,290 @@
 # Lista 40 zweryfikowanych polskich kanałów RSS monitorowanych przez Sedno.
 # Dozwolone kategorie: Polska, Świat, Gospodarka, Tech
 # Dozwolone profile: agencja, centrum, liberalne, konserwatywne, branzowe
+# Dozwolone rodzaje (kind): news, analysis
+# Dozwolone poziomy jakości (tier): 1 (agencje/jakościowe/eksperckie), 2 (duże portale/branżowe), 3 (tabloidowe/clickbaitowe)
 
 sources:
   # --- Polska (13) ---
   - name: "PAP — Mediaroom"
     category: "Polska"
     profile: "agencja"
+    kind: "news"
+    tier: 1
     rss_url: "https://pap-mediaroom.pl/rss.xml"
 
   - name: "Rzeczpospolita"
     category: "Polska"
     profile: "centrum"
+    kind: "news"
+    tier: 1
     rss_url: "https://www.rp.pl/rss_main"
 
   - name: "RMF24 — Fakty"
     category: "Polska"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://www.rmf24.pl/fakty/polska/feed"
 
   - name: "Polsat News — Polska"
     category: "Polska"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://www.polsatnews.pl/rss/polska.xml"
 
   - name: "Onet — Wiadomości"
     category: "Polska"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://wiadomosci.onet.pl/.feed"
 
   - name: "WP Wiadomości"
     category: "Polska"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://wiadomosci.wp.pl/rss.xml"
 
   - name: "Interia — Kraj"
     category: "Polska"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://wydarzenia.interia.pl/kraj/feed"
 
   - name: "Gazeta.pl — Wiadomości"
     category: "Polska"
     profile: "liberalne"
+    kind: "news"
+    tier: 2
     rss_url: "https://rss.gazeta.pl/pub/rss/wiadomosci.xml"
 
   - name: "TVN24 — Polska"
     category: "Polska"
     profile: "liberalne"
+    kind: "news"
+    tier: 2
     rss_url: "https://tvn24.pl/polska.xml"
 
   - name: "OKO.press"
     category: "Polska"
     profile: "liberalne"
+    kind: "analysis"
+    tier: 1
     rss_url: "https://oko.press/feed"
 
   - name: "Niezależna.pl"
     category: "Polska"
     profile: "konserwatywne"
+    kind: "news"
+    tier: 3
     rss_url: "https://niezalezna.pl/feed"
 
   - name: "Do Rzeczy"
     category: "Polska"
     profile: "konserwatywne"
+    kind: "news"
+    tier: 3
     rss_url: "https://dorzeczy.pl/feed/"
 
   - name: "Klub Jagielloński"
     category: "Polska"
     profile: "konserwatywne"
+    kind: "analysis"
+    tier: 1
     rss_url: "https://klubjagiellonski.pl/feed/"
 
   # --- Świat (10) ---
   - name: "Deutsche Welle"
     category: "Świat"
     profile: "agencja"
+    kind: "news"
+    tier: 1
     rss_url: "https://rss.dw.com/rdf/rss-pol-all"
 
   - name: "Wprost — Świat"
     category: "Świat"
     profile: "centrum"
+    kind: "news"
+    tier: 3
     rss_url: "https://www.wprost.pl/rss/swiat"
 
   - name: "RMF24 — Świat"
     category: "Świat"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://www.rmf24.pl/fakty/swiat/feed"
 
   - name: "Polsat News — Świat"
     category: "Świat"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://www.polsatnews.pl/rss/swiat.xml"
 
   - name: "Onet — Świat"
     category: "Świat"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://wiadomosci.onet.pl/swiat.feed"
 
   - name: "Interia — Świat"
     category: "Świat"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://wydarzenia.interia.pl/zagranica/feed"
 
   - name: "TVN24 — Świat"
     category: "Świat"
     profile: "liberalne"
+    kind: "news"
+    tier: 2
     rss_url: "https://tvn24.pl/swiat.xml"
 
   - name: "Defence24"
     category: "Świat"
     profile: "branzowe"
+    kind: "news"
+    tier: 1
     rss_url: "https://defence24.pl/rss"
 
   - name: "OSW"
     category: "Świat"
     profile: "branzowe"
+    kind: "analysis"
+    tier: 1
     rss_url: "https://www.osw.waw.pl/pl/rss.xml"
 
   - name: "PISM"
     category: "Świat"
     profile: "branzowe"
+    kind: "analysis"
+    tier: 1
     rss_url: "https://pism.pl/rss"
 
   # --- Gospodarka (9) ---
   - name: "Bankier.pl"
     category: "Gospodarka"
     profile: "branzowe"
+    kind: "news"
+    tier: 2
     rss_url: "https://www.bankier.pl/rss/wiadomosci.xml"
 
   - name: "Money.pl"
     category: "Gospodarka"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://www.money.pl/rss/rss.xml"
 
   - name: "Puls Biznesu"
     category: "Gospodarka"
     profile: "branzowe"
+    kind: "news"
+    tier: 1
     rss_url: "https://www.pb.pl/rss/najnowsze.xml"
 
   - name: "Business Insider Polska"
     category: "Gospodarka"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://businessinsider.com.pl/.feed"
 
   - name: "Energetyka24"
     category: "Gospodarka"
     profile: "branzowe"
+    kind: "news"
+    tier: 1
     rss_url: "https://energetyka24.com/rss"
 
   - name: "300Gospodarka"
     category: "Gospodarka"
     profile: "branzowe"
+    kind: "analysis"
+    tier: 1
     rss_url: "https://300gospodarka.pl/feed"
 
   - name: "Parkiet"
     category: "Gospodarka"
     profile: "branzowe"
+    kind: "news"
+    tier: 1
     rss_url: "https://www.parkiet.com/rss_main"
 
   - name: "Interia — Biznes"
     category: "Gospodarka"
     profile: "centrum"
+    kind: "news"
+    tier: 2
     rss_url: "https://biznes.interia.pl/feed"
 
   - name: "TVN24 — Biznes"
     category: "Gospodarka"
     profile: "liberalne"
+    kind: "news"
+    tier: 2
     rss_url: "https://tvn24.pl/biznes.xml"
 
   # --- Tech (8) ---
   - name: "Niebezpiecznik"
     category: "Tech"
     profile: "branzowe"
+    kind: "analysis"
+    tier: 1
     rss_url: "https://niebezpiecznik.pl/feed/"
 
   - name: "Sekurak"
     category: "Tech"
     profile: "branzowe"
+    kind: "analysis"
+    tier: 1
     rss_url: "https://sekurak.pl/feed/"
 
   - name: "Zaufana Trzecia Strona"
     category: "Tech"
     profile: "branzowe"
+    kind: "analysis"
+    tier: 1
     rss_url: "https://zaufanatrzeciastrona.pl/feed/"
 
   - name: "CyberDefence24"
     category: "Tech"
     profile: "branzowe"
+    kind: "news"
+    tier: 1
     rss_url: "https://cyberdefence24.pl/rss"
 
   - name: "Spider's Web"
     category: "Tech"
     profile: "branzowe"
+    kind: "news"
+    tier: 2
     rss_url: "https://spidersweb.pl/feed"
 
   - name: "PurePC"
     category: "Tech"
     profile: "branzowe"
+    kind: "news"
+    tier: 2
     rss_url: "https://www.purepc.pl/rss.xml"
 
   - name: "Antyweb"
     category: "Tech"
     profile: "branzowe"
+    kind: "news"
+    tier: 2
     rss_url: "https://antyweb.pl/feed"
 
   - name: "Chip.pl"
     category: "Tech"
     profile: "branzowe"
+    kind: "news"
+    tier: 2
     rss_url: "https://www.chip.pl/feed"

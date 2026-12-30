@@ -18,9 +18,6 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
 
   const numberLabel = String(index + 1).padStart(2, '0');
   const totalLabel = String(total).padStart(2, '0');
-  const hasWhyItMatters =
-    typeof card.why_it_matters === 'string' &&
-    card.why_it_matters.trim().length > 0;
 
   return (
     <article className="animate-card-fade py-2 lg:py-0">
@@ -46,17 +43,6 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
       <p className="mt-5 lg:mt-6 text-[17px] lg:text-[18px] leading-[1.7] text-[#2C2A26] dark:text-[#D4D0C8] max-w-[65ch]">
         {card.what_happened}
       </p>
-
-      {hasWhyItMatters && (
-        <div className="mt-6 pl-4 border-l-2 border-paper-accent/70 dark:border-night-accent/70 max-w-[65ch]">
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-accent dark:text-night-accent">
-            Dlaczego to ważne
-          </p>
-          <p className="mt-1.5 text-[15.5px] leading-[1.65] text-paper-muted dark:text-night-muted">
-            {card.why_it_matters}
-          </p>
-        </div>
-      )}
 
       <div className="mt-8 lg:mt-10 pt-6 border-t border-[#DDD8CE] dark:border-[#2A2926]">
         <SourceProfileBar sources={card.sources} />

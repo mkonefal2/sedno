@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { SOURCES_REGISTRY } from '../data/sourcesRegistry';
-import { Category, EditionMode, PROFILE_META } from '../types';
+import { Category, PROFILE_META } from '../types';
 import { formatEditionDate } from '../utils/formatDate';
 
 interface AboutModalProps {
   isOpen: boolean;
   editionDate: string;
-  mode: EditionMode;
   onClose: () => void;
 }
 
@@ -16,7 +15,6 @@ const CATEGORY_LIST: Category[] = ['Polska', 'Świat', 'Gospodarka', 'Tech'];
 export function AboutModal({
   isOpen,
   editionDate,
-  mode,
   onClose,
 }: AboutModalProps) {
   useEffect(() => {
@@ -89,12 +87,7 @@ export function AboutModal({
 
         <div className="mt-5 py-3 border-t border-b border-[#DDD8CE] dark:border-[#2A2926] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-paper-muted dark:text-night-muted">
           <span>Wydanie: {formatEditionDate(editionDate)}</span>
-          <span>
-            Tryb:{' '}
-            {mode === 'deterministic'
-              ? 'deterministyczny (bez AI)'
-              : 'wspomagany LLM'}
-          </span>
+          <span>Tryb: deterministyczny (bez AI)</span>
         </div>
 
         <div className="mt-6">

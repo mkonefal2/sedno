@@ -9,19 +9,22 @@ TIMEZONE = "Europe/Warsaw"
 LOOKBACK_HOURS = 24
 # Próg podobieństwa kosinusowego skalibrowany dla n-gramów znakowych char_wb (3, 5).
 SIMILARITY_THRESHOLD = float(os.getenv("SEDNO_SIMILARITY_THRESHOLD", "0.32"))
-MIN_CARDS = 6
 MAX_CARDS = 12
+NEWS_MAX_CARDS = 12
+MIN_CARDS_PER_CATEGORY = 2
 MAX_CARDS_PER_CATEGORY = 4
+MAX_ANALYSES = 4
+MAX_SINGLE_SOURCE_TIER = 2
 NEXT_EDITION_HOUR = 7
+
+TIER_WEIGHTS: dict[int, float] = {
+    1: 1.5,
+    2: 1.0,
+    3: 0.6,
+}
 
 HTTP_TIMEOUT_SECONDS = 10.0
 USER_AGENT = "Mozilla/5.0 (compatible; SednoBot/1.1; +https://sedno-2t1.pages.dev)"
-
-LLM_TIMEOUT_SECONDS = 30.0
-LLM_TEMPERATURE = 0.2
-LLM_DEFAULT_DELAY_SECONDS = 5.0
-LLM_RETRY_DELAY_SECONDS = 15.0
-LLM_MIN_SUMMARY_CHARS = 30
 
 BASE_DIR = Path(__file__).resolve().parent
 SOURCES_PATH = BASE_DIR / "sources.yaml"

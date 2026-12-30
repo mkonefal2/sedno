@@ -1,5 +1,6 @@
 import { TouchEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutModal } from './components/AboutModal';
+import { AnalysesSection } from './components/AnalysesSection';
 import { BottomNav } from './components/BottomNav';
 import { CompletionScreen } from './components/CompletionScreen';
 import { EditionIndex } from './components/EditionIndex';
@@ -395,6 +396,7 @@ export function App() {
             </div>
           </div>
         )}
+        <AnalysesSection analyses={edition.analyses ?? []} />
       </main>
 
       {!isCompleted && totalCards > 0 && (
@@ -409,7 +411,6 @@ export function App() {
       <AboutModal
         isOpen={isAboutOpen}
         editionDate={edition.edition_date}
-        mode={edition.mode}
         onClose={() => setIsAboutOpen(false)}
       />
     </div>

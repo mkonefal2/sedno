@@ -3,16 +3,19 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Literal, Optional
+from typing import Literal
 from urllib.parse import urlparse
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from config import TIER_WEIGHTS
 
 Category = Literal["Polska", "Świat", "Gospodarka", "Tech"]
 EditorialProfile = Literal[
     "agencja", "centrum", "liberalne", "konserwatywne", "branzowe"
 ]
-EditionMode = Literal["deterministic", "llm"]
+SourceKind = Literal["news", "analysis"]
+SourceTier = Literal[1, 2, 3]
 
 _MULTI_PART_TLDS = frozenset(
     {
@@ -55,6 +58,8 @@ class SourceConfig(BaseModel):
     name: str = Field(min_length=1)
     category: Category
     profile: EditorialProfile
+    kind: SourceKind
+    tier: SourceTier
     rss_url: str = Field(min_length=1)
 
     @field_validator("rss_url")
@@ -73,6 +78,8 @@ class RawArticle(BaseModel):
     source_name: str
     category: Category
     profile: EditorialProfile
+    kind: SourceKind = "news"
+    tier: SourceTier = 2
     original_title: str
     cleaned_title: str
     cleaned_lead: str
@@ -96,6 +103,25 @@ class ArticleCluster(BaseModel):
         return len({article.outlet_domain for article in self.articles})
 
     @property
+    def weighted_score(self) -> float:
+        """Suma wag unikalnych domen w klastrze (tier 1=1.5, 2=1.0, 3=0.6)."""
+        best_tier_by_domain: dict[str, int] = {}
+        for article in self.articles:
+            domain = article.outlet_domain
+            if (
+                domain not in best_tier_by_domain
+                or article.tier < best_tier_by_domain[domain]
+            ):
+                best_tier_by_domain[domain] = article.tier
+        return sum(
+            TIER_WEIGHTS.get(tier, 1.0) for tier in best_tier_by_domain.values()
+        )
+
+    @property
+    def best_tier(self) -> int:
+        return min(article.tier for article in self.articles)
+
+    @property
     def profile_diversity(self) -> int:
         return len({article.profile for article in self.articles})
 
@@ -105,12 +131,10 @@ class ArticleCluster(BaseModel):
 
 
 class CardContent(BaseModel):
-    """Treść wygenerowana przez strategię podsumowania (bez linków źródłowych)."""
+    """Deterministyczna treść karty (bez linków źródłowych)."""
 
     title: str = Field(min_length=1)
     what_happened: str = Field(min_length=1)
-    why_it_matters: Optional[str] = None
-    generated_by: EditionMode = "deterministic"
 
 
 class SourceItem(BaseModel):
@@ -130,13 +154,12 @@ class SourceItem(BaseModel):
 
 
 class Card(BaseModel):
-    """Pojedyncza karta informacyjna w dziennym wydaniu."""
+    """Pojedyncza karta informacyjna w Torze 1 (Najważniejsze wydarzenia)."""
 
     id: str = Field(min_length=1)
     category: Category
     title: str = Field(min_length=1)
     what_happened: str = Field(min_length=1)
-    why_it_matters: Optional[str] = None
     source_count: int = Field(ge=1)
     sources: list[SourceItem] = Field(min_length=1)
 
@@ -149,14 +172,42 @@ class Card(BaseModel):
         return self
 
 
+class AnalysisItem(BaseModel):
+    """Pojedyncza analiza lub raport w Torze 2 (kind == 'analysis')."""
+
+    id: str = Field(min_length=1)
+    category: Category
+    title: str = Field(min_length=1)
+    what_happened: str = Field(min_length=1)
+    source_name: str = Field(min_length=1)
+    profile: EditorialProfile
+    tier: SourceTier
+    url: str = Field(min_length=1)
+    published_at: str
+
+    @field_validator("url")
+    @classmethod
+    def validate_url(cls, value: str) -> str:
+        if not value.startswith(("http://", "https://")):
+            raise ValueError("url musi zaczynać się od http:// lub https://")
+        return value
+
+    @field_validator("published_at")
+    @classmethod
+    def validate_published_at(cls, value: str) -> str:
+        datetime.fromisoformat(value)
+        return value
+
+
 class Edition(BaseModel):
     """Pełny kontrakt danych zapisywany do web/public/data/latest.json."""
 
     edition_date: str
     generated_at: str
     next_edition_at: str
-    mode: EditionMode
+    mode: Literal["deterministic"] = "deterministic"
     cards: list[Card] = Field(max_length=12)
+    analyses: list[AnalysisItem] = Field(default_factory=list, max_length=4)
 
     @field_validator("edition_date")
     @classmethod

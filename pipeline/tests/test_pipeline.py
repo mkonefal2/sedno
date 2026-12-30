@@ -1,4 +1,4 @@
-"""Testy jednostkowe pipeline'u Sedno."""
+"""Testy jednostkowe deterministycznego, dwutorowego pipeline'u Sedno."""
 
 from __future__ import annotations
 
@@ -23,7 +23,8 @@ from build_edition import (  # noqa: E402
     fetch_all_articles,
     filter_noise_articles,
     load_sources,
-    select_top_clusters,
+    select_analyses,
+    select_news_clusters,
 )
 from config import DEFAULT_OUTPUT_PATH, SOURCES_PATH  # noqa: E402
 from models import (  # noqa: E402
@@ -33,12 +34,7 @@ from models import (  # noqa: E402
     SourceConfig,
     extract_outlet_domain,
 )
-from summarizer import (  # noqa: E402
-    DeterministicSummarizer,
-    OpenAICompatibleSummarizer,
-    get_summarizer,
-    truncate_sentences,
-)
+from summarizer import DeterministicSummarizer, truncate_sentences  # noqa: E402
 
 
 def _make_article(
@@ -49,11 +45,15 @@ def _make_article(
     lead: str,
     url: str,
     hours_ago: int = 1,
+    kind: str = "news",
+    tier: int = 2,
 ) -> RawArticle:
     return RawArticle(
         source_name=source,
         category=category,  # type: ignore[arg-type]
         profile=profile,  # type: ignore[arg-type]
+        kind=kind,  # type: ignore[arg-type]
+        tier=tier,  # type: ignore[arg-type]
         original_title=title,
         cleaned_title=clean_text(title, is_title=True),
         cleaned_lead=clean_text(lead, is_title=False),
@@ -105,6 +105,7 @@ def test_cluster_articles_handles_polish_inflection_with_char_ngrams() -> None:
             "Sejm uchwalił budżet na 2027 rok. Ustawa trafi do prezydenta",
             "Projekt budżetu państwa został przyjęty przez posłów i czeka na decyzję prezydenta.",
             "https://www.pap.pl/budzet",
+            tier=1,
         ),
         _make_article(
             "RMF24",
@@ -113,14 +114,16 @@ def test_cluster_articles_handles_polish_inflection_with_char_ngrams() -> None:
             "Ustawa budżetowa na 2027 rok czeka na podpis prezydenta",
             "Posłowie zakończyli prace nad budżetem państwa na 2027 rok.",
             "https://www.rmf24.pl/budzet",
+            tier=2,
         ),
         _make_article(
-            "Niebezpiecznik",
+            "CyberDefence24",
             "Tech",
             "branzowe",
             "Krytyczna podatność w routerach biurowych wymaga aktualizacji firmware",
             "CERT Polska ostrzega przed luką umożliwiającą zdalne przejęcie urządzeń sieciowych.",
-            "https://niebezpiecznik.pl/luka-router",
+            "https://cyberdefence24.pl/luka-router",
+            tier=1,
         ),
     ]
 
@@ -129,7 +132,7 @@ def test_cluster_articles_handles_polish_inflection_with_char_ngrams() -> None:
 
     budget_cluster = next(c for c in clusters if c.category == "Polska")
     assert budget_cluster.unique_source_count == 2
-    assert len(budget_cluster.articles) == 2
+    assert budget_cluster.weighted_score == pytest.approx(2.5)  # 1.5 + 1.0
 
 
 def test_cluster_articles_deduplicates_same_outlet_domain() -> None:
@@ -141,6 +144,7 @@ def test_cluster_articles_deduplicates_same_outlet_domain() -> None:
             "Nowy program mieszkaniowy rządu trafił do konsultacji",
             "Ministerstwo przedstawiło szczegóły programu dopłat do kredytów i budownictwa.",
             "https://wiadomosci.onet.pl/program-1",
+            tier=2,
         ),
         _make_article(
             "Onet — Biznes",
@@ -150,6 +154,7 @@ def test_cluster_articles_deduplicates_same_outlet_domain() -> None:
             "Krótki opis.",
             "https://biznes.onet.pl/program-2",
             hours_ago=2,
+            tier=2,
         ),
         _make_article(
             "Rzeczpospolita",
@@ -158,39 +163,103 @@ def test_cluster_articles_deduplicates_same_outlet_domain() -> None:
             "Rządowy program mieszkaniowy skierowany do konsultacji",
             "Projekt nowego programu mieszkaniowego opublikowano w Rządowym Centrum Legislacji.",
             "https://www.rp.pl/program-3",
+            tier=1,
         ),
     ]
 
     clusters = cluster_articles(articles, threshold=0.32)
     assert len(clusters) == 1
     cluster = clusters[0]
-    # Dwa artykuły z różnych subdomen onet.pl liczą się jako jedno źródło.
     assert cluster.unique_source_count == 2
     assert len(cluster.articles) == 2
+    assert cluster.weighted_score == pytest.approx(2.5)  # rp.pl (1.5) + onet.pl (1.0)
     onet = next(a for a in cluster.articles if a.outlet_domain == "onet.pl")
     assert onet.url == "https://wiadomosci.onet.pl/program-1"
 
 
+def test_tier_weights_rank_quality_sources_higher() -> None:
+    two_tier1 = ArticleCluster(
+        cluster_id="quality",
+        category="Polska",
+        articles=[
+            _make_article("PAP", "Polska", "agencja", "A", "Lead A.", "https://pap.pl/1", tier=1),
+            _make_article("Rp", "Polska", "centrum", "A", "Lead A.", "https://rp.pl/1", tier=1),
+        ],
+    )
+    three_tier3 = ArticleCluster(
+        cluster_id="tabloid",
+        category="Polska",
+        articles=[
+            _make_article("T1", "Polska", "konserwatywne", "B", "Lead B.", "https://t1.pl/1", tier=3),
+            _make_article("T2", "Polska", "konserwatywne", "B", "Lead B.", "https://t2.pl/1", tier=3),
+            _make_article("T3", "Polska", "konserwatywne", "B", "Lead B.", "https://t3.pl/1", tier=3),
+        ],
+    )
+
+    assert two_tier1.weighted_score == pytest.approx(3.0)  # 1.5 + 1.5
+    assert three_tier3.weighted_score == pytest.approx(1.8)  # 0.6 * 3
+
+    selected = select_news_clusters(
+        [three_tier3, two_tier1],
+        max_cards=2,
+        min_per_category=2,
+        max_per_category=4,
+    )
+    assert [c.cluster_id for c in selected] == ["quality", "tabloid"]
+
+
+def test_deterministic_summarizer_picks_representative_by_tier_then_lead_length() -> None:
+    cluster = ArticleCluster(
+        cluster_id="rep-test",
+        category="Gospodarka",
+        articles=[
+            _make_article(
+                "Tabloid",
+                "Gospodarka",
+                "konserwatywne",
+                "PILNE: Szokująca decyzja w sprawie stóp!!!",
+                "Bardzo długi lead z portalu tier 3, który nie powinien wygrać z tier 1.",
+                "https://tabloid.pl/1",
+                tier=3,
+            ),
+            _make_article(
+                "Puls Biznesu",
+                "Gospodarka",
+                "branzowe",
+                "RPP pozostawiła stopy procentowe bez zmian",
+                "Krótki lead z tier 1.",
+                "https://pb.pl/1",
+                tier=1,
+            ),
+            _make_article(
+                "Rzeczpospolita",
+                "Gospodarka",
+                "centrum",
+                "Decyzja RPP: stopy procentowe bez zmian w grudniu",
+                "Rada Polityki Pieniężnej utrzymała główną stopę referencyjną NBP na dotychczasowym poziomie. Decyzja była zgodna z prognozami ekonomistów.",
+                "https://rp.pl/1",
+                tier=1,
+            ),
+        ],
+    )
+
+    summarizer = DeterministicSummarizer()
+    rep = summarizer.select_representative(cluster)
+    assert rep.source_name == "Rzeczpospolita"
+
+    content = summarizer.summarize_cluster(cluster)
+    assert content.title == "Decyzja RPP: stopy procentowe bez zmian w grudniu"
+    assert "Rada Polityki Pieniężnej utrzymała" in content.what_happened
+
+
 def test_filter_noise_articles_drops_trash_and_keeps_news() -> None:
     noisy = [
-        _make_article(
-            "A", "Polska", "centrum", "Horoskop dzienny dla wszystkich znaków zodiaku", "Co czeka Cię dziś?", "https://a.pl/1"
-        ),
-        _make_article(
-            "A", "Polska", "centrum", "Prognoza pogody na weekend. Gdzie przejdą burze?", "Lokalne opady.", "https://a.pl/2"
-        ),
-        _make_article(
-            "A", "Polska", "centrum", "Promocje w Biedronce i Lidlu. Gazetka pełna okazji za grosze", "Taniej w dyskoncie.", "https://a.pl/3"
-        ),
-        _make_article(
-            "A", "Polska", "centrum", "Quiz: czy rozpoznasz te filmy z PRL?", "Sprawdź swoją wiedzę.", "https://a.pl/4"
-        ),
-        _make_article(
-            "A", "Polska", "centrum", "Aktorka na ściance nie do poznania. Internauci komentują", "Zobacz zdjęcia.", "https://a.pl/5"
-        ),
-        _make_article(
-            "A", "Polska", "centrum", "Wynik meczu w III lidze. Gdzie obejrzeć transmisję?", "Mecz już dziś.", "https://a.pl/6"
-        ),
+        _make_article("A", "Polska", "centrum", "Horoskop dzienny dla wszystkich znaków zodiaku", "Co czeka Cię dziś?", "https://a.pl/1"),
+        _make_article("A", "Polska", "centrum", "Prognoza pogody na weekend. Gdzie przejdą burze?", "Lokalne opady.", "https://a.pl/2"),
+        _make_article("A", "Polska", "centrum", "Promocje w Biedronce i Lidlu. Gazetka pełna okazji za grosze", "Taniej w dyskoncie.", "https://a.pl/3"),
+        _make_article("A", "Polska", "centrum", "Quiz: czy rozpoznasz te filmy z PRL?", "Sprawdź swoją wiedzę.", "https://a.pl/4"),
+        _make_article("A", "Polska", "centrum", "Aktorka na ściance nie do poznania. Internauci komentują", "Zobacz zdjęcia.", "https://a.pl/5"),
+        _make_article("A", "Polska", "centrum", "Wynik meczu w III lidze. Gdzie obejrzeć transmisję?", "Mecz już dziś.", "https://a.pl/6"),
     ]
     real_news = [
         _make_article(
@@ -217,424 +286,90 @@ def test_filter_noise_articles_drops_trash_and_keeps_news() -> None:
     assert {a.url for a in kept} == {a.url for a in real_news}
 
 
-def test_select_top_clusters_enforces_category_cap_and_no_padding_above_min() -> None:
-    def _multi(idx: int, category: str, sources_count: int = 2) -> ArticleCluster:
+def test_select_news_clusters_guarantees_category_quotas_including_tech_and_caps_at_4() -> None:
+    def _multi(idx: int, category: str, tier: int = 1) -> ArticleCluster:
         return ArticleCluster(
             cluster_id=f"m-{category}-{idx}",
             category=category,  # type: ignore[arg-type]
             articles=[
                 _make_article(
-                    f"Redakcja {s}",
+                    f"Red {s}",
                     category,
                     "centrum",
-                    f"Wydarzenie {category} {idx}",
+                    f"News {category} {idx}",
                     f"Opis {idx}.",
-                    f"https://redakcja{s}.pl/{idx}",
+                    f"https://red{s}.pl/{idx}",
                     hours_ago=idx,
+                    tier=tier,
                 )
-                for s in range(sources_count)
+                for s in range(3)
             ],
         )
 
-    def _single(idx: int, category: str) -> ArticleCluster:
+    def _single(idx: int, category: str, tier: int) -> ArticleCluster:
         return ArticleCluster(
-            cluster_id=f"s-{category}-{idx}",
+            cluster_id=f"s-{category}-{idx}-t{tier}",
             category=category,  # type: ignore[arg-type]
             articles=[
                 _make_article(
-                    f"Single {idx}",
+                    f"Solo {idx}",
                     category,
                     "branzowe",
-                    f"Solo {idx}",
+                    f"Solo {category} {idx}",
                     f"Opis solo {idx}.",
-                    f"https://solo{idx}.pl/1",
+                    f"https://solo{idx}{tier}.pl/1",
+                    hours_ago=idx,
+                    tier=tier,
                 )
             ],
         )
 
-    # 7 klastrów z Polska (limit = 4) + po 2 z Świat i Gospodarka = 8 wybranych wieloźródłowych (>= min_cards=6).
-    polska_clusters = [_multi(i, "Polska", sources_count=5) for i in range(7)]
-    swiat_clusters = [_multi(i, "Świat", sources_count=3) for i in range(2)]
-    gosp_clusters = [_multi(i, "Gospodarka", sources_count=2) for i in range(2)]
-    solo_clusters = [_single(i, "Tech") for i in range(3)]
-
-    selected = select_top_clusters(
-        [*polska_clusters, *swiat_clusters, *gosp_clusters, *solo_clusters],
-        min_cards=6,
-        max_cards=12,
-        max_per_category=4,
-    )
-    assert len(selected) == 8
-    assert sum(1 for c in selected if c.category == "Polska") == 4
-    # Brak dopychania 1-źródłowymi, bo wieloźródłowych jest >= 6.
-    assert all(c.unique_source_count >= 2 for c in selected)
-
-
-def test_select_top_clusters_uses_single_source_fallback_below_min() -> None:
-    multi = ArticleCluster(
-        cluster_id="multi-1",
-        category="Polska",
-        articles=[
-            _make_article("PAP", "Polska", "agencja", "Temat A", "Lead A", "https://a.pl/1"),
-            _make_article("RMF24", "Polska", "centrum", "Temat A", "Lead A", "https://b.pl/1"),
-        ],
-    )
-    singles = [
-        ArticleCluster(
-            cluster_id=f"single-{i}",
-            category=cat,  # type: ignore[arg-type]
-            articles=[
-                _make_article(
-                    f"Źródło {i}",
-                    cat,
-                    "centrum",
-                    f"Wydarzenie {i}",
-                    f"Opis {i}.",
-                    f"https://example{i}.pl/{i}",
-                    hours_ago=i,
-                )
-            ],
-        )
-        for i, cat in enumerate(["Świat", "Gospodarka", "Tech", "Polska", "Świat"], start=1)
+    clusters = [
+        *[_multi(i, "Polska", tier=1) for i in range(6)],
+        *[_multi(i, "Świat", tier=1) for i in range(5)],
+        *[_multi(i, "Gospodarka", tier=1) for i in range(5)],
+        # W Tech tylko 1 klaster wieloźródłowy + 1 jakościowy tier=2 + 1 tabloidowy tier=3.
+        _multi(0, "Tech", tier=2),
+        _single(1, "Tech", tier=2),
+        _single(2, "Tech", tier=3),
     ]
 
-    selected = select_top_clusters([multi, *singles], min_cards=6, max_cards=4)
-    assert len(selected) == 4
-    assert selected[0].cluster_id == "multi-1"
-    assert {c.category for c in selected} == {"Polska", "Świat", "Gospodarka", "Tech"}
-
-
-def test_deterministic_summarizer_prefers_agency_and_fullest_lead() -> None:
-    cluster = ArticleCluster(
-        cluster_id="budzet",
-        category="Polska",
-        articles=[
-            _make_article(
-                "Portal X",
-                "Polska",
-                "liberalne",
-                "PILNE: Awantura o budżet 2027!!! Czy prezydent zawetuje?",
-                "Krótki opis.",
-                "https://portalx.pl/1",
-            ),
-            _make_article(
-                "PAP",
-                "Polska",
-                "agencja",
-                "Sejm przyjął ustawę budżetową na 2027 rok",
-                "Posłowie uchwalili budżet na kolejny rok. Dokument trafi teraz do Senatu, gdzie odbędzie się debata nad poprawkami.",
-                "https://pap.pl/1",
-            ),
-        ],
+    selected = select_news_clusters(
+        clusters, max_cards=12, min_per_category=2, max_per_category=4
     )
+    assert len(selected) == 12
 
-    summarizer = DeterministicSummarizer()
-    content = summarizer.summarize_cluster(cluster)
-    assert content.title == "Sejm przyjął ustawę budżetową na 2027 rok"
-    assert "Posłowie uchwalili budżet" in content.what_happened
-    assert content.why_it_matters is None
-
-
-def test_get_summarizer_activation_rules(monkeypatch: pytest.MonkeyPatch) -> None:
-    for var in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"):
-        monkeypatch.delenv(var, raising=False)
-
-    # Bez --use-llm zawsze tryb deterministyczny, nawet gdy zmienne LLM_* istnieją.
-    assert isinstance(get_summarizer(use_llm=False), DeterministicSummarizer)
-
-    # Z --use-llm bez klucza API i konfiguracji — bezpieczny fallback bez crashu.
-    assert isinstance(get_summarizer(use_llm=True), DeterministicSummarizer)
-
-    # Brak LLM_API_KEY dla chmurowego endpointu — nadal bezpieczny fallback.
-    monkeypatch.setenv("LLM_BASE_URL", "https://api.example.com/v1")
-    monkeypatch.setenv("LLM_MODEL", "test-model")
-    assert isinstance(get_summarizer(use_llm=True), DeterministicSummarizer)
-
-    # Komplet zmiennych z --use-llm aktywuje OpenAICompatibleSummarizer.
-    monkeypatch.setenv("LLM_API_KEY", "test-key")
-    assert isinstance(get_summarizer(use_llm=False), DeterministicSummarizer)
-    assert isinstance(get_summarizer(use_llm=True), OpenAICompatibleSummarizer)
-
-    # Lokalna Ollama (localhost) działa z --use-llm również bez LLM_API_KEY.
-    monkeypatch.delenv("LLM_API_KEY", raising=False)
-    monkeypatch.setenv("LLM_BASE_URL", "http://localhost:11434/v1")
-    assert isinstance(get_summarizer(use_llm=True), OpenAICompatibleSummarizer)
+    counts = {cat: sum(1 for c in selected if c.category == cat) for cat in ("Polska", "Świat", "Gospodarka", "Tech")}
+    assert counts["Tech"] == 2
+    assert all(2 <= cnt <= 4 for cnt in counts.values())
+    # Jednoźródłowy tier=3 w Tech nie może wejść.
+    assert "s-Tech-2-t3" not in {c.cluster_id for c in selected}
+    assert "s-Tech-1-t2" in {c.cluster_id for c in selected}
 
 
-def test_llm_summarizer_parses_json_with_code_fence_and_why_it_matters() -> None:
-    def handler(request: httpx.Request) -> httpx.Response:
-        assert str(request.url) == "https://api.example.com/v1/chat/completions"
-        assert request.headers.get("Authorization") == "Bearer test-key"
-        body = json.loads(request.content.decode("utf-8"))
-        assert body["response_format"] == {"type": "json_object"}
-        assert body["temperature"] == 0.2
-        raw_json = json.dumps(
-            {
-                "headline": "Sejm przyjął ustawę o rynku energii",
-                "summary": "Posłowie uchwalili nowelizację ustawy regulującej taryfy energii elektrycznej. Przepisy trafią teraz do rozpatrzenia przez Senat.",
-                "why_it_matters": "Zmiana wpływa na sposób wyliczania rachunków za prąd dla gospodarstw domowych.",
-            },
-            ensure_ascii=False,
-        )
-        return httpx.Response(
-            200,
-            json={"choices": [{"message": {"content": f"```json\n{raw_json}\n```"}}]},
-        )
-
-    cluster = ArticleCluster(
-        cluster_id="energia",
-        category="Gospodarka",
-        articles=[
-            _make_article(
-                "PAP",
-                "Gospodarka",
-                "agencja",
-                "Sejm przyjął nowelizację ustawy o energii",
-                "Nowelizacja ustawy regulującej taryfy energii trafi do Senatu.",
-                "https://pap.pl/energia",
-            )
-        ],
-    )
-    summarizer = OpenAICompatibleSummarizer(
-        api_key="test-key",
-        base_url="https://api.example.com/v1",
-        model="test-model",
-        delay_seconds=0.0,
-        retry_delay_seconds=0.0,
-        transport=httpx.MockTransport(handler),
-    )
-
-    content = summarizer.summarize_cluster(cluster)
-    assert content.generated_by == "llm"
-    assert content.title == "Sejm przyjął ustawę o rynku energii"
-    assert "Posłowie uchwalili nowelizację" in content.what_happened
-    assert (
-        content.why_it_matters
-        == "Zmiana wpływa na sposób wyliczania rachunków za prąd dla gospodarstw domowych."
-    )
-
-
-def test_llm_summarizer_parses_null_why_it_matters() -> None:
-    def handler(request: httpx.Request) -> httpx.Response:
-        raw_json = json.dumps(
-            {
-                "headline": "Dwa myśliwce F-16 zderzyły się na lotnisku w Arizonie",
-                "summary": "Do kolizji dwóch samolotów F-16 doszło na płycie lotniska w Tucson w stanie Arizona. Obaj piloci bezpiecznie opuścili maszyny przed pożarem.",
-                "why_it_matters": None,
-            },
-            ensure_ascii=False,
-        )
-        return httpx.Response(
-            200, json={"choices": [{"message": {"content": raw_json}}]}
-        )
-
-    cluster = ArticleCluster(
-        cluster_id="f16",
-        category="Świat",
-        articles=[
-            _make_article(
-                "RMF24",
-                "Świat",
-                "centrum",
-                "Zderzenie F-16 w Arizonie",
-                "Dwa myśliwce zderzyły się na płycie lotniska w Tucson.",
-                "https://rmf24.pl/f16",
-            )
-        ],
-    )
-    summarizer = OpenAICompatibleSummarizer(
-        api_key="test-key",
-        base_url="https://api.example.com/v1",
-        model="test-model",
-        delay_seconds=0.0,
-        retry_delay_seconds=0.0,
-        transport=httpx.MockTransport(handler),
-    )
-
-    content = summarizer.summarize_cluster(cluster)
-    assert content.generated_by == "llm"
-    assert content.why_it_matters is None
-
-
-def test_llm_summarizer_retries_once_on_429_and_succeeds(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    import summarizer as summarizer_mod
-
-    sleep_calls: list[float] = []
-    monkeypatch.setattr(summarizer_mod.time, "sleep", sleep_calls.append)
-
-    attempts = {"count": 0}
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        attempts["count"] += 1
-        if attempts["count"] == 1:
-            return httpx.Response(429, json={"error": "rate_limit"})
-        raw_json = json.dumps(
-            {
-                "headline": "GUS podał wstępny odczyt inflacji za grudzień",
-                "summary": "Według szybkiego szacunku GUS ceny towarów i usług wzrosły w grudniu. Pełne dane zostaną opublikowane w połowie stycznia.",
-                "why_it_matters": None,
-            },
-            ensure_ascii=False,
-        )
-        return httpx.Response(
-            200, json={"choices": [{"message": {"content": raw_json}}]}
-        )
-
-    cluster = ArticleCluster(
-        cluster_id="inflacja",
-        category="Gospodarka",
-        articles=[
-            _make_article(
-                "Bankier.pl",
-                "Gospodarka",
-                "branzowe",
-                "Wstępny odczyt inflacji GUS",
-                "GUS opublikował wstępny odczyt inflacji CPI za grudzień.",
-                "https://bankier.pl/inflacja",
-            )
-        ],
-    )
-    summarizer = OpenAICompatibleSummarizer(
-        api_key="test-key",
-        base_url="https://api.example.com/v1",
-        model="test-model",
-        delay_seconds=0.0,
-        retry_delay_seconds=15.0,
-        transport=httpx.MockTransport(handler),
-    )
-
-    content = summarizer.summarize_cluster(cluster)
-    assert attempts["count"] == 2
-    assert sleep_calls == [15.0]
-    assert content.generated_by == "llm"
-
-
-@pytest.mark.parametrize(
-    "case",
-    ["rate_limit_429", "timeout", "broken_json", "short_summary"],
-)
-def test_llm_summarizer_fallback_on_errors(
-    case: str, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    import summarizer as summarizer_mod
-
-    monkeypatch.setattr(summarizer_mod.time, "sleep", lambda _: None)
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        if case == "rate_limit_429":
-            return httpx.Response(429, json={"error": "rate_limit"})
-        if case == "timeout":
-            raise httpx.ReadTimeout("timeout")
-        if case == "broken_json":
-            return httpx.Response(
-                200, json={"choices": [{"message": {"content": "{not valid json"}}]}
-            )
-        raw_json = json.dumps(
-            {"headline": "Testowy nagłówek", "summary": "Za krótkie.", "why_it_matters": None}
-        )
-        return httpx.Response(
-            200, json={"choices": [{"message": {"content": raw_json}}]}
-        )
-
-    cluster = ArticleCluster(
-        cluster_id="fallback-case",
-        category="Polska",
-        articles=[
-            _make_article(
-                "PAP",
-                "Polska",
-                "agencja",
-                "Rząd przyjął projekt ustawy o bezpieczeństwie sieci",
-                "Dokument wprowadza nowe wymogi raportowania incydentów przez operatorów infrastruktury krytycznej.",
-                "https://pap.pl/cyber",
-            )
-        ],
-    )
-    summarizer = OpenAICompatibleSummarizer(
-        api_key="test-key",
-        base_url="https://api.example.com/v1",
-        model="test-model",
-        delay_seconds=0.0,
-        retry_delay_seconds=0.0,
-        transport=httpx.MockTransport(handler),
-    )
-
-    content = summarizer.summarize_cluster(cluster)
-    assert content.generated_by == "deterministic"
-    assert content.title == "Rząd przyjął projekt ustawy o bezpieczeństwie sieci"
-    assert content.why_it_matters is None
-
-
-def test_build_edition_with_stats_tracks_llm_and_fallback_and_sleeps_between_cards(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    sleep_calls: list[float] = []
-    monkeypatch.setattr(build_edition.time, "sleep", sleep_calls.append)
-
-    class _MixedSummarizer:
-        mode = "llm"
-
-        @property
-        def request_delay_seconds(self) -> float:
-            return 5.0
-
-        def __init__(self) -> None:
-            self.calls = 0
-
-        def summarize_cluster(self, cluster: ArticleCluster):
-            from models import CardContent
-
-            self.calls += 1
-            if self.calls == 1:
-                return CardContent(
-                    title="Nagłówek LLM",
-                    what_happened="Pierwsza karta została poprawnie opracowana przez model językowy z faktów źródłowych.",
-                    why_it_matters="Znaczenie praktyczne pierwszej karty.",
-                    generated_by="llm",
-                )
-            return CardContent(
-                title="Nagłówek fallback",
-                what_happened="Druga karta powstała w trybie deterministycznym po błędzie API.",
-                why_it_matters=None,
-                generated_by="deterministic",
-            )
-
+def test_select_analyses_sorts_by_tier_then_recency_and_limits_one_per_source() -> None:
     articles = [
-        _make_article(
-            "PAP",
-            "Polska",
-            "agencja",
-            "Pierwsze zupełnie odrębne wydarzenie polityczne w Warszawie",
-            "Opis pierwszego wydarzenia dotyczącego posiedzenia rządu w Warszawie.",
-            "https://pap.pl/1",
-        ),
-        _make_article(
-            "Bankier.pl",
-            "Gospodarka",
-            "branzowe",
-            "Drugie odrębne wydarzenie gospodarcze na GPW w grudniu",
-            "Notowania indeksów giełdowych i komentarz spółek surowcowych.",
-            "https://bankier.pl/2",
-        ),
+        _make_article("OSW", "Świat", "branzowe", "OSW starsza", "Lead.", "https://www.osw.waw.pl/1", hours_ago=4, kind="analysis", tier=1),
+        _make_article("OSW", "Świat", "branzowe", "OSW nowsza", "Lead.", "https://www.osw.waw.pl/2", hours_ago=1, kind="analysis", tier=1),
+        _make_article("PISM", "Świat", "branzowe", "PISM", "Lead.", "https://pism.pl/1", hours_ago=2, kind="analysis", tier=1),
+        _make_article("Sekurak", "Tech", "branzowe", "Sekurak", "Lead.", "https://sekurak.pl/1", hours_ago=3, kind="analysis", tier=1),
+        _make_article("OKO.press", "Polska", "liberalne", "OKO", "Lead.", "https://oko.press/1", hours_ago=5, kind="analysis", tier=1),
+        _make_article("300Gospodarka", "Gospodarka", "branzowe", "300G", "Lead.", "https://300gospodarka.pl/1", hours_ago=6, kind="analysis", tier=1),
+        _make_article("Blog T2", "Tech", "branzowe", "T2 najnowszy", "Lead.", "https://blogt2.pl/1", hours_ago=0, kind="analysis", tier=2),
     ]
 
-    edition, stats = build_edition_with_stats(
-        articles=articles,
-        summarizer=_MixedSummarizer(),  # type: ignore[arg-type]
-        threshold=0.32,
-        min_cards=2,
-        max_cards=12,
-    )
-    assert edition.mode == "llm"
-    assert stats.llm_cards == 1
-    assert stats.deterministic_fallback_cards == 1
-    # Pauza wyłącznie między kartami (N - 1 = 1), nigdy po ostatniej karcie.
-    assert sleep_calls == [5.0]
+    selected = select_analyses(articles, max_items=4)
+    assert len(selected) == 4
+    # Najpierw tier 1 po świeżości; OSW pojawia się tylko raz (nowszy wpis).
+    assert [a.url for a in selected] == [
+        "https://www.osw.waw.pl/2",
+        "https://pism.pl/1",
+        "https://sekurak.pl/1",
+        "https://oko.press/1",
+    ]
 
 
-def test_build_edition_from_articles_validates_pydantic_contract() -> None:
+def test_build_edition_with_stats_produces_two_tracks_without_why_it_matters() -> None:
     articles = [
         _make_article(
             "PAP",
@@ -643,6 +378,8 @@ def test_build_edition_from_articles_validates_pydantic_contract() -> None:
             "GUS podał wstępny odczyt inflacji za grudzień 2026 roku",
             "Według szybkiego szacunku GUS ceny w grudniu wzrosły o 2,6 proc. rok do roku.",
             "https://www.pap.pl/inflacja",
+            kind="news",
+            tier=1,
         ),
         _make_article(
             "Bankier.pl",
@@ -651,29 +388,53 @@ def test_build_edition_from_articles_validates_pydantic_contract() -> None:
             "Szybki odczyt inflacji GUS za grudzień 2026 roku",
             "Główny Urząd Statystyczny opublikował wstępny odczyt inflacji CPI za grudzień.",
             "https://www.bankier.pl/inflacja",
+            kind="news",
+            tier=2,
+        ),
+        _make_article(
+            "OSW",
+            "Świat",
+            "branzowe",
+            "Analiza sytuacji energetycznej w regionie",
+            "Ośrodek Studiów Wschodnich podsumowuje zmiany na rynku przesyłu gazu.",
+            "https://www.osw.waw.pl/analiza-1",
+            kind="analysis",
+            tier=1,
         ),
     ]
 
-    edition = build_edition_from_articles(
+    edition, stats = build_edition_with_stats(
         articles=articles,
-        summarizer=DeterministicSummarizer(),
         threshold=0.32,
-        min_cards=6,
         max_cards=12,
+        min_per_category=2,
+        max_per_category=4,
+        max_analyses=4,
         now=datetime(2026, 12, 30, 6, 0, tzinfo=timezone(timedelta(hours=1))),
+        total_feeds=2,
+        ok_feeds=2,
     )
 
     assert edition.edition_date == "2026-12-30"
     assert edition.next_edition_at.startswith("2026-12-31T07:00:00")
     assert edition.mode == "deterministic"
     assert len(edition.cards) == 1
-    card = edition.cards[0]
-    assert card.source_count == 2
-    assert card.why_it_matters is None
-    assert {s.url for s in card.sources} == {
-        "https://www.pap.pl/inflacja",
-        "https://www.bankier.pl/inflacja",
-    }
+    assert len(edition.analyses) == 1
+    assert stats.news_articles == 2
+    assert stats.analysis_articles == 1
+    assert stats.selected_cards == 1
+    assert stats.selected_analyses == 1
+
+    dumped = edition.model_dump()
+    assert "why_it_matters" not in dumped["cards"][0]
+    assert edition.cards[0].title == "GUS podał wstępny odczyt inflacji za grudzień 2026 roku"
+    assert edition.cards[0].source_count == 2
+    assert edition.analyses[0].source_name == "OSW"
+
+    # Kompatybilny wrapper
+    edition2 = build_edition_from_articles(articles=articles, threshold=0.32)
+    assert len(edition2.cards) == 1
+    assert len(edition2.analyses) == 1
 
 
 def test_sources_yaml_and_latest_json_are_valid() -> None:
@@ -687,16 +448,16 @@ def test_sources_yaml_and_latest_json_are_valid() -> None:
         "konserwatywne",
         "branzowe",
     }
+    assert {s.kind for s in sources} == {"news", "analysis"}
+    assert {s.tier for s in sources} == {1, 2, 3}
 
     mock_data = json.loads(DEFAULT_OUTPUT_PATH.read_text(encoding="utf-8"))
     edition = Edition.model_validate(mock_data)
-    assert edition.mode in ("deterministic", "llm")
+    assert edition.mode == "deterministic"
     assert 1 <= len(edition.cards) <= 12
-    assert all(
-        card.why_it_matters is None or isinstance(card.why_it_matters, str)
-        for card in edition.cards
-    )
+    assert len(edition.analyses) <= 4
     assert all(card.source_count == len(card.sources) for card in edition.cards)
+    assert all("why_it_matters" not in c for c in mock_data["cards"])
 
 
 def test_fetch_all_articles_continues_when_single_feed_fails(
@@ -706,12 +467,16 @@ def test_fetch_all_articles_continues_when_single_feed_fails(
         name="Niedostępne źródło",
         category="Polska",
         profile="centrum",
+        kind="news",
+        tier=2,
         rss_url="https://broken.example.com/rss.xml",
     )
     working_source = SourceConfig(
         name="Działające źródło",
         category="Tech",
         profile="branzowe",
+        kind="analysis",
+        tier=1,
         rss_url="https://working.example.com/rss.xml",
     )
     expected_article = _make_article(
@@ -721,6 +486,8 @@ def test_fetch_all_articles_continues_when_single_feed_fails(
         "Nowa wersja biblioteki Python wydana",
         "Wydano stabilną wersję poprawiającą wydajność parsera.",
         "https://working.example.com/article-1",
+        kind="analysis",
+        tier=1,
     )
 
     def fake_fetch(source: SourceConfig, cutoff_utc, client, now_utc=None):
@@ -733,4 +500,5 @@ def test_fetch_all_articles_continues_when_single_feed_fails(
     result = fetch_all_articles([failing_source, working_source], lookback_hours=24)
     assert len(result) == 1
     assert result[0].source_name == "Działające źródło"
-    assert result[0].url == "https://working.example.com/article-1"
+    assert result[0].kind == "analysis"
+    assert result[0].tier == 1

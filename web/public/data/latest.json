@@ -1,46 +1,21 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T13:00:39+01:00",
+  "generated_at": "2026-12-30T13:20:10+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
-  "mode": "llm",
+  "mode": "deterministic",
   "cards": [
     {
-      "id": "polska-dymisja-po-wyroku-sadu-zdymisjonowany-taki-majatek-ma-wad",
+      "id": "polska-jest-wyrok-sadu-w-sprawie-wadysawa-teofila-bartoszewskieg",
       "category": "Polska",
-      "title": "Władysław Teofil Bartoszewski odwołany z funkcji wiceszefa MSZ po wyroku sądu",
-      "what_happened": "Premier Donald Tusk przyjął dymisję Władysława Teofila Bartoszewskiego ze stanowiska sekretarza stanu w Ministerstwie Spraw Zagranicznych. Decyzja ma związek z prawomocnym wyrokiem Sądu Apelacyjnego w Warszawie, który podtrzymał wyrok zobowiązujący polityka do zwrotu kilkunastu milionów złotych na rzecz Fundacji Zbiorów im. Ciechanowieckich. Informację tę przekazał rzecznik rządu Adam Szłapka.",
-      "why_it_matters": "Zmiana na stanowisku wiceministra spraw zagranicznych następuje w wyniku prawomocnego rozstrzygnięcia sądowego dotyczącego wielomilionowych roszczeń finansowych.",
-      "source_count": 10,
+      "title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+      "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie. W związku z wyrokiem premier tego samego dnia przyjął dymisję Bartoszewskiego z funkcji wiceministra spraw zagranicznych.",
+      "source_count": 12,
       "sources": [
         {
-          "name": "Business Insider Polska",
-          "profile": "centrum",
-          "original_title": "Dymisja po wyroku sądu zdymisjonowany. Taki majątek ma Władysław T. Bartoszewski",
-          "url": "https://businessinsider.com.pl/wiadomosci/wladyslaw-bartoszewski-odchodzi-z-rzadu-co-ma-w-majatku/64tr51p"
-        },
-        {
-          "name": "Interia — Kraj",
-          "profile": "centrum",
-          "original_title": "Władysław Teofil Bartoszewski traci stanowisko. Premier przyjął dymisję",
-          "url": "https://wydarzenia.interia.pl/kraj/news-wladyslaw-teofil-bartoszewski-traci-stanowisko-premier-przyj,nId,23594439"
-        },
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "centrum",
-          "original_title": "Zapadła decyzja. Dymisja w rządzie po wyroku sądu",
-          "url": "https://wiadomosci.onet.pl/kraj/zapadla-decyzja-dymisja-w-rzadzie-po-wyroku-sadu/l446xxl"
-        },
-        {
-          "name": "Polsat News — Polska",
-          "profile": "centrum",
-          "original_title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/wladyslaw-teofil-bartoszewski-zdymisjonowany-poklosie-wyroku-sadu/"
-        },
-        {
-          "name": "WP Wiadomości",
-          "profile": "centrum",
-          "original_title": "Wyrok ws. Bartoszewskiego. Złożył rezygnację",
-          "url": "https://wiadomosci.wp.pl/wyrok-ws-bartoszewskiego-zlozyl-rezygnacje-7367176638802336a"
+          "name": "Puls Biznesu",
+          "profile": "branzowe",
+          "original_title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
         },
         {
           "name": "Bankier.pl",
@@ -49,10 +24,22 @@
           "url": "https://www.bankier.pl/wiadomosc/apelacja-bartoszewskiego-odrzucona-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-9244532.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
-          "name": "Puls Biznesu",
-          "profile": "branzowe",
-          "original_title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
-          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
+          "name": "Interia — Biznes",
+          "profile": "centrum",
+          "original_title": "Małe oszczędności i drogi zegarek. Oświadczenie majątkowe Bartoszewskiego",
+          "url": "https://biznes.interia.pl/polityka/news-skromne-oszczednosci-i-drogi-zegarek-oto-majatek-bartoszewsk,nId,23594475"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "centrum",
+          "original_title": "Wyrok ws. Bartoszewskiego. Złożył rezygnację",
+          "url": "https://wiadomosci.wp.pl/wyrok-ws-bartoszewskiego-zlozyl-rezygnacje-7367176638802336a"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "centrum",
+          "original_title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/wladyslaw-teofil-bartoszewski-zdymisjonowany-poklosie-wyroku-sadu/"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
@@ -61,56 +48,61 @@
           "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198298,sad-apelacyjny-podtrzymal-wyrok-bartoszewski-musi-oddac-kilkanascie.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
-          "name": "OKO.press",
+          "name": "Business Insider Polska",
+          "profile": "centrum",
+          "original_title": "Dymisja po wyroku sądu. Taki majątek ma Władysław T. Bartoszewski",
+          "url": "https://businessinsider.com.pl/wiadomosci/wladyslaw-bartoszewski-odchodzi-z-rzadu-co-ma-w-majatku/64tr51p"
+        },
+        {
+          "name": "Onet — Wiadomości",
+          "profile": "centrum",
+          "original_title": "Zapadła decyzja. Dymisja w rządzie po wyroku sądu",
+          "url": "https://wiadomosci.onet.pl/kraj/zapadla-decyzja-dymisja-w-rzadzie-po-wyroku-sadu/l446xxl"
+        },
+        {
+          "name": "TVN24 — Polska",
           "profile": "liberalne",
-          "original_title": "Dymisja wiceszefa MSZ Teofila Bartoszewskiego. Sąd orzekł, że przywłaszczył miliony złotych",
-          "url": "https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych"
+          "original_title": "Sąd zdecydował w sprawie Bartoszewskiego",
+          "url": "https://tvn24.pl/polska/dymisja-wiceszefa-msz-przyjeta-przez-premiera-donalda-tuska-st9410512"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "centrum",
+          "original_title": "Premier Tusk zdecydował w sprawie Bartoszewskiego",
+          "url": "https://www.rmf24.pl/fakty/polityka/news-premier-tusk-zdecydowal-w-sprawie-bartoszewskiego,nIdn,1032246"
         },
         {
           "name": "Niezależna.pl",
           "profile": "konserwatywne",
           "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
           "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Premier przyjął dymisję. Bartoszewski traci stanowisko w MSZ",
+          "url": "https://dorzeczy.pl/kraj/994062/afera-w-rzadzie-bartoszewski-traci-stanowisko-w-msz.html"
         }
       ]
     },
     {
-      "id": "polska-konfederacja-traci-posa-konrad-berkowicz-ogasza-powrot-do",
+      "id": "polska-konrad-berkowicz-doacza-do-janusza-korwin-mikkego-i-grzeg",
       "category": "Polska",
-      "title": "Poseł Konrad Berkowicz dołączył do partii Janusza Korwin-Mikkego",
-      "what_happened": "Poseł Konrad Berkowicz poinformował o dołączeniu do nowej formacji Radykalna Prawica, na której czele stoi Janusz Korwin-Mikke. Jednocześnie polityk zadeklarował, że nie zrezygnował z członkostwa w klubie parlamentarnym oraz we władzach Konfederacji i Nowej Nadziei.",
-      "why_it_matters": "Zmiany te oznaczają przetasowania personalne wewnątrz środowiska skrajnej prawicy i relacji między jej liderami.",
-      "source_count": 10,
+      "title": "Konrad Berkowicz dołącza do Janusza Korwin-Mikkego i Grzegorza Brauna",
+      "what_happened": "Poseł Konrad Berkowicz odszedł z Konfederacji i dołącza do formacji Radykalna Prawica Janusza Korwin-Mikkego, będącej w sojuszu z Konfederacją Korony Polskiej Grzegorza Brauna. „Wracam do domu” – powiedział polityk.",
+      "source_count": 9,
       "sources": [
         {
-          "name": "Interia — Kraj",
+          "name": "Rzeczpospolita",
           "profile": "centrum",
-          "original_title": "Konfederacja traci posła, Konrad Berkowicz ogłasza. \"Powrót do domu\"",
-          "url": "https://wydarzenia.interia.pl/kraj/news-konfederacja-traci-posla-konrad-berkowicz-oglasza-powrot-do,nId,23594394"
-        },
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "centrum",
-          "original_title": "Konfederacja traci posła. Konrad Berkowicz dołącza do Janusza Korwin-Mikkego",
-          "url": "https://wiadomosci.onet.pl/kraj/konrad-berkowicz-opuszcza-konfederacje-znalazl-nowe-ugrupowanie/mltcj8b"
+          "original_title": "Konrad Berkowicz dołącza do Janusza Korwin-Mikkego i Grzegorza Brauna",
+          "url": "https://www.rp.pl/polityka/art45698921-konrad-berkowicz-dolacza-do-janusza-korwin-mikkego-i-grzegorza-brauna"
         },
         {
           "name": "Polsat News — Polska",
           "profile": "centrum",
           "original_title": "Konrad Berkowicz dołącza do nowego ugrupowania. \"W domu najlepiej\"",
           "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/konrad-berkowicz-odchodzi-z-konfederacji-wracam-do-domu/"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "centrum",
-          "original_title": "Berkowicz „opuścił Konfederację” i dołączył do Korwin-Mikkego. „Wraca do rodziny”",
-          "url": "https://www.rmf24.pl/fakty/polityka/news-berkowicz-opuscil-konfederacje-i-dolaczyl-do-korwin-mikkego-,nIdn,1032255"
-        },
-        {
-          "name": "Rzeczpospolita",
-          "profile": "centrum",
-          "original_title": "Konrad Berkowicz dołącza do Janusza Korwin-Mikkego i Grzegorza Brauna",
-          "url": "https://www.rp.pl/polityka/art45698921-konrad-berkowicz-dolacza-do-janusza-korwin-mikkego-i-grzegorza-brauna"
         },
         {
           "name": "WP Wiadomości",
@@ -131,10 +123,22 @@
           "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198364,konrad-berkowicz-odchodzi-z-konfederacji-i-zaczyna-wspolprce.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
-          "name": "OKO.press",
-          "profile": "liberalne",
-          "original_title": "Konrad Berkowicz w partii Korwina-Mikkego. „Powrót do domu”",
-          "url": "https://oko.press/na-zywo/na-zywo-relacja/konrad-berkowicz-w-partii-korwina-mikkego-powrot-do-domu"
+          "name": "RMF24 — Fakty",
+          "profile": "centrum",
+          "original_title": "Berkowicz „opuścił Konfederację” i dołączył do Korwin-Mikkego. „Wraca do rodziny”",
+          "url": "https://www.rmf24.pl/fakty/polityka/news-berkowicz-opuscil-konfederacje-i-dolaczyl-do-korwin-mikkego-,nIdn,1032255"
+        },
+        {
+          "name": "Interia — Kraj",
+          "profile": "centrum",
+          "original_title": "Konfederacja traci posła, Konrad Berkowicz ogłasza. \"Powrót do domu\"",
+          "url": "https://wydarzenia.interia.pl/kraj/news-konfederacja-traci-posla-konrad-berkowicz-oglasza-powrot-do,nId,23594394"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Konfederacja traci posła. Berkowicz ogłasza \"powrót do domu\"",
+          "url": "https://dorzeczy.pl/kraj/994020/konrad-berkowicz-dolacza-do-radykalnej-prawicy-korwin-mikkego.html"
         },
         {
           "name": "Niezależna.pl",
@@ -145,121 +149,57 @@
       ]
     },
     {
-      "id": "polska-makabryczne-odkrycie-na-zapleczu-sklepu-w-zamosciu-sa-pie",
-      "category": "Polska",
-      "title": "Zabójstwo 47-letniej kobiety w Zamościu. Policja zatrzymała podejrzanego",
-      "what_happened": "Na zapleczu sklepu w Zamościu znaleziono zwłoki 47-letniej kobiety z ranami kłutymi. Prokuratura Okręgowa wszczęła śledztwo w kierunku zabójstwa w związku z rozbojem. Policja zatrzymała w tej sprawie 46-letniego mężczyznę.",
-      "why_it_matters": null,
+      "id": "gospodarka-kradziez-kodu-modeli-gemini-atakujacy-wamali-sie-do-c",
+      "category": "Gospodarka",
+      "title": "Kradzież kodu modeli Gemini. Atakujący włamali się do chmury Google'a",
+      "what_happened": "Wykradziono kod dwóch modeli Gemini. Atakujący znaleźli podatność związaną z danymi jednego z pracowników, dzięki czemu dostali się do środowiska testowego w chmurze i przechwycili kod do dwóch „powszechnie dostępnych modeli”. Według CISO oraz Google Cloud, nie jest to jedyny tego rodzaju incydent – odnotowano szereg prób mających na celu uzyskanie dostępu do kodu AI Google’a oraz innych firm technologicznych.",
       "source_count": 5,
       "sources": [
         {
-          "name": "Polsat News — Polska",
-          "profile": "centrum",
-          "original_title": "Makabryczne odkrycie na zapleczu sklepu w Zamościu. Są pierwsze ustalenia",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/zbrodnia-na-zapleczu-sklepu-policja-zatrzymala-46-latka/"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "centrum",
-          "original_title": "W sklepie w Zamościu znaleziono ciało kobiety z ranami kłutymi",
-          "url": "https://www.rmf24.pl/regiony/lublin/news-w-sklepie-w-zamosciu-znaleziono-cialo-kobiety-z-ranami-kluty,nIdn,1032172"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Zabójstwo kobiety w Zamościu. Zwłoki znaleziono w sklepie komputerowym",
-          "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33198274,zabojstwo-kobiety-w-zamosciu-zwloki-znaleziono-w-sklepie-komputerowym.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "liberalne",
-          "original_title": "Zwłoki kobiety w sklepie, policja zatrzymała 46-latka",
-          "url": "https://tvn24.pl/lublin/zamosc-w-sklepie-znaleziono-zwloki-kobiety-st9410342"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Zwłoki kobiety znaleziono w sklepie. Rusza śledztwo ws. zabójstwa",
-          "url": "https://niezalezna.pl/polska/zwloki-kobiety-znaleziono-w-sklepie-rusza-sledztwo-ws-zabojstwa/587473"
-        }
-      ]
-    },
-    {
-      "id": "swiat-zmasowany-atak-rosji-na-ukraine-wielu-gornikow-byo-uwiezio",
-      "category": "Świat",
-      "title": "Rosyjski atak na Ukrainę: blackout w Krzywym Rogu i ewakuacja górników",
-      "what_happened": "Rosja przeprowadziła zmasowany atak rakietami i dronami na ukraińskie miasta, powodując przerwę w dostawie prądu w Krzywym Rogu. W wyniku awarii zasilania pod ziemią utknęło 223 górników. Wszystkie te osoby zostały bezpiecznie wyprowadzone na powierzchnię.",
-      "why_it_matters": "Ataki na infrastrukturę energetyczną Ukrainy bezpośrednio zagrażają życiu ludności cywilnej oraz paraliżują kluczowe sektory gospodarki, w tym górnictwo.",
-      "source_count": 4,
-      "sources": [
-        {
-          "name": "Onet — Świat",
-          "profile": "centrum",
-          "original_title": "Zmasowany atak Rosji na Ukrainę. Wielu górników było uwięzionych pod ziemią",
-          "url": "https://wiadomosci.onet.pl/swiat/nocny-atak-rosji-na-ukraine-wielu-gornikow-uwiezionych-pod-ziemia/p4r7eqs"
-        },
-        {
-          "name": "RMF24 — Świat",
-          "profile": "centrum",
-          "original_title": "Ewakuowano 223 górników uwięzionych pod ziemią po rosyjskich atakach",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-ewakuowano-223-gornikow-uwiezionych-pod-ziemia-po-rosyjskich,nIdn,1032214"
-        },
-        {
-          "name": "Bankier.pl",
+          "name": "CyberDefence24",
           "profile": "branzowe",
-          "original_title": "Ponad 200 górników utknęło pod ziemią. Efekt zmasowanego ataku na sieć",
-          "url": "https://www.bankier.pl/wiadomosc/ponad-200-gornikow-utknelo-pod-ziemia-efekt-zmasowanego-ataku-na-siec-9244569.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+          "original_title": "Kradzież kodu modeli Gemini. Atakujący włamali się do chmury Google'a",
+          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/kradziez-kodu-modeli-gemini-atakujacy-wlamali-sie-do-chmury-googlea"
         },
         {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Blackout po rosyjskim ataku! 223 górników uwięzionych pod ziemią",
-          "url": "https://niezalezna.pl/swiat/blackout-po-rosyjskim-ataku-223-gornikow-uwiezionych-pod-ziemia/587484"
-        }
-      ]
-    },
-    {
-      "id": "swiat-trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu",
-      "category": "Świat",
-      "title": "Rosyjski atak na Ukrainę: są ofiary i przerwane dostawy prądu",
-      "what_happened": "W wyniku rosyjskich ostrzałów infrastruktury krytycznej zginęła jedna osoba, a pięć zostało rannych w Kijowie i obwodzie kijowskim. Ataki doprowadziły do przerw w dostawach prądu w dziewięciu regionach kraju, w tym w Charkowie, Odessie i Krzywym Rogu. Wydarzenia miały miejsce przed planowanym noworocznym zawieszeniem broni.",
-      "why_it_matters": "Ataki na ukraińską infrastrukturę krytyczną pogłębiają kryzys energetyczny w kraju w okresie zimowym.",
-      "source_count": 4,
-      "sources": [
-        {
-          "name": "Polsat News — Świat",
-          "profile": "centrum",
-          "original_title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu/"
-        },
-        {
-          "name": "Defence24",
+          "name": "Puls Biznesu",
           "profile": "branzowe",
-          "original_title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
-          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-pradu"
+          "original_title": "Google wykryło kradzież kodu związanego z modelami Gemini",
+          "url": "https://www.pb.pl/google-poinformowalo-o-kradziezy-kodu-sztucznej-inteligencji-gemini-1272853"
         },
         {
-          "name": "Gazeta.pl — Wiadomości",
+          "name": "TVN24 — Biznes",
           "profile": "liberalne",
-          "original_title": "Atak Rosji na Ukrainę w przeddzień zawieszenia broni. Rakiety spadły też na Kijów",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198200,atak-rosji-na-ukraine-w-przeddzien-zawieszenia-broni-rakiety.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+          "original_title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
+          "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekly-kody-wiodacych-modeli-ai-gemini-4-hydrogen-i-gemini-4-carbon-st9410018"
         },
         {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Rosyjski atak tuż przed rozejmem. Są ofiary",
-          "url": "https://tvn24.pl/swiat/ukraina-nocny-atak-na-kijow-tuz-przed-kolejnym-rozejmem-sa-ofiary-st9410254"
+          "name": "Business Insider Polska",
+          "profile": "centrum",
+          "original_title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
+          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/cyberatak-na-google-hakerzy-ukradli-wazny-kod/34ks783"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Cyberatak na Google. Skradziono kod dwóch modeli Al",
+          "url": "https://dorzeczy.pl/swiat/993807/cyberatak-na-google-hakerzy-wykradli-kod-dwoch-modeli-al.html"
         }
       ]
     },
     {
-      "id": "polska-sedzia-kieruje-pytania-do-anny-korwin-piotrowskiej-zada-t",
+      "id": "polska-sad-pyta-anne-korwin-piotrowska-o-status-sedziego-tk-ma-w",
       "category": "Polska",
-      "title": "Sąd Okręgowy w Warszawie pyta Annę Korwin-Piotrowską o status w TK",
-      "what_happened": "Warszawski sąd skierował pismo do Trybunału Konstytucyjnego z żądaniem wyjaśnień od Anny Korwin-Piotrowskiej. Sąd żąda wykazania, czy jest ona sędzią TK oraz na jakiej podstawie zastępuje prezesa i kieruje pracami Trybunału. Adresatka ma 7 dni na udzielenie odpowiedzi na postawione pytania.",
-      "why_it_matters": "Sprawa dotyczy legalności kierowania pracami Trybunału Konstytucyjnego i uprawnień osób zasiadających w jego władzach.",
-      "source_count": 4,
+      "title": "Sąd pyta Annę Korwin-Piotrowską o status sędziego TK. Ma wyjaśnić, na jakiej podstawie kieruje Trybunałem",
+      "what_happened": "Sąd Okręgowy w Warszawie zwrócił się do kierującej Trybunałem Konstytucyjnym sędzi Anny Korwin-Piotrowskiej o wyjaśnienie, czy jest sędzią TK i na jakiej podstawie zastępuje prezesa Bogdana Święczkowskiego – informuje RMF FM.",
+      "source_count": 5,
       "sources": [
+        {
+          "name": "Rzeczpospolita",
+          "profile": "centrum",
+          "original_title": "Sąd pyta Annę Korwin-Piotrowską o status sędziego TK. Ma wyjaśnić, na jakiej podstawie kieruje Trybunałem",
+          "url": "https://www.rp.pl/sady-i-trybunaly/art45699361-sad-pyta-anne-korwin-piotrowska-o-status-sedziego-tk-ma-wyjasnic-na-jakiej-podstawie-kieruje-trybunalem"
+        },
         {
           "name": "Onet — Wiadomości",
           "profile": "centrum",
@@ -273,10 +213,10 @@
           "url": "https://www.rmf24.pl/fakty/polska/news-sad-pisze-do-trybunalu-zada-informacji-od-korwin-piotrowskie,nIdn,1032237"
         },
         {
-          "name": "Rzeczpospolita",
-          "profile": "centrum",
-          "original_title": "Sąd pyta Annę Korwin-Piotrowską o status sędziego TK. Ma wyjaśnić, na jakiej podstawie kieruje Trybunałem",
-          "url": "https://www.rp.pl/sady-i-trybunaly/art45699361-sad-pyta-anne-korwin-piotrowska-o-status-sedziego-tk-ma-wyjasnic-na-jakiej-podstawie-kieruje-trybunalem"
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Warszawski sąd żąda wyjaśnień od Korwin-Piotrowskiej. Chodzi o kierowanie TK",
+          "url": "https://dorzeczy.pl/kraj/994065/sad-chce-dowodow-na-uprawnienia-korwin-piotrowskiej-wyznaczono-termin.html"
         },
         {
           "name": "Niezależna.pl",
@@ -287,19 +227,84 @@
       ]
     },
     {
-      "id": "gospodarka-maksymalne-ceny-paliw-na-srode-30-grudnia-tyle-zapaci",
-      "category": "Gospodarka",
-      "title": "Maksymalne ceny paliw na środę 30 grudnia",
-      "what_happened": "W środę 30 grudnia na stacjach paliw obowiązują maksymalne ceny na dotychczasowym poziomie. Litr benzyny 95 kosztuje 5,92 zł, benzyny 98 wynosi 6,55 zł, a oleju napędowego 6,91 zł. Od stycznia program Ceny Paliw Niżej ma obowiązywać na nowych zasadach.",
-      "why_it_matters": "Zmiany w programie Ceny Paliw Niżej od stycznia wpłyną na koszty tankowania kierowców w całym kraju.",
+      "id": "polska-makabryczne-odkrycie-na-zapleczu-sklepu-w-zamosciu-sa-pie",
+      "category": "Polska",
+      "title": "Makabryczne odkrycie na zapleczu sklepu w Zamościu. Są pierwsze ustalenia",
+      "what_happened": "Ofiara i sprawca prawdopodobnie nie znali się, a do zabójstwa miało dojść na tle rabunkowym - to nieoficjalne ustalenia Polsat News w sprawie tragedii w sklepie w Zamościu, gdzie we wtorek znalezione zostały zwłoki kobiety. Jeszcze tego samego dnia policja zatrzymała mężczyznę, który jest podejrzewany w sprawie. Prokuratura prowadzi śledztwo w kierunku zabójstwa w związku z rozbojem.",
+      "source_count": 5,
+      "sources": [
+        {
+          "name": "Polsat News — Polska",
+          "profile": "centrum",
+          "original_title": "Makabryczne odkrycie na zapleczu sklepu w Zamościu. Są pierwsze ustalenia",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/zbrodnia-na-zapleczu-sklepu-policja-zatrzymala-46-latka/"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "liberalne",
+          "original_title": "Zwłoki kobiety w sklepie, policja zatrzymała 46-latka",
+          "url": "https://tvn24.pl/lublin/zamosc-w-sklepie-znaleziono-zwloki-kobiety-st9410342"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "liberalne",
+          "original_title": "Zabójstwo kobiety w Zamościu. Zwłoki znaleziono w sklepie komputerowym",
+          "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33198274,zabojstwo-kobiety-w-zamosciu-zwloki-znaleziono-w-sklepie-komputerowym.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "centrum",
+          "original_title": "W sklepie w Zamościu znaleziono ciało kobiety z ranami kłutymi",
+          "url": "https://www.rmf24.pl/regiony/lublin/news-w-sklepie-w-zamosciu-znaleziono-cialo-kobiety-z-ranami-kluty,nIdn,1032172"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "konserwatywne",
+          "original_title": "Zwłoki kobiety znaleziono w sklepie. Rusza śledztwo ws. zabójstwa",
+          "url": "https://niezalezna.pl/polska/zwloki-kobiety-znaleziono-w-sklepie-rusza-sledztwo-ws-zabojstwa/587473"
+        }
+      ]
+    },
+    {
+      "id": "swiat-rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-prad",
+      "category": "Świat",
+      "title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
+      "what_happened": "Na kilka godzin przed rozpoczęciem noworocznego zawieszenia broni Rosja przeprowadziła kolejną falę ataków na Ukrainę. W wyniku nocnych uderzeń na Kijów i obwód kijowski zginęła jedna osoba, a pięć zostało rannych. Ataki na infrastrukturę krytyczną doprowadziły również do rozległych przerw w dostawach energii elektrycznej, obejmujących m.in.",
       "source_count": 4,
       "sources": [
         {
-          "name": "Interia — Biznes",
-          "profile": "centrum",
-          "original_title": "Maksymalne ceny paliw na środę 30 grudnia. Tyle zapłacimy na stacjach",
-          "url": "https://biznes.interia.pl/gospodarka/news-maksymalne-ceny-paliw-na-srode-30-grudnia-tyle-zaplacimy-za,nId,23593846"
+          "name": "Defence24",
+          "profile": "branzowe",
+          "original_title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
+          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-pradu"
         },
+        {
+          "name": "Polsat News — Świat",
+          "profile": "centrum",
+          "original_title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu/"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "liberalne",
+          "original_title": "Rosyjski atak tuż przed rozejmem. Są ofiary",
+          "url": "https://tvn24.pl/swiat/ukraina-nocny-atak-na-kijow-tuz-przed-kolejnym-rozejmem-sa-ofiary-st9410254"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "liberalne",
+          "original_title": "Atak Rosji na Ukrainę w przeddzień zawieszenia broni. Rakiety spadły też na Kijów",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198200,atak-rosji-na-ukraine-w-przeddzien-zawieszenia-broni-rakiety.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-maksymalne-ceny-paliw-w-srode-ile-zapacimy-na-stacjac",
+      "category": "Gospodarka",
+      "title": "Maksymalne ceny paliw w środę. Ile zapłacimy na stacjach?",
+      "what_happened": "W środę litr benzyny 95 kosztować będzie nie więcej niż 5,92 zł, benzyny 98 – 6,55 zł, a diesla – 6,91 zł – wynika z wtorkowego obwieszczenia ministra energii. Ceny maksymalne nie zmienią się w środę w porównaniu z wtorkiem.",
+      "source_count": 4,
+      "sources": [
         {
           "name": "Energetyka24",
           "profile": "branzowe",
@@ -313,6 +318,12 @@
           "url": "https://tvn24.pl/biznes/pieniadze/ceny-paliw-w-srode-30-grudnia-2026-ile-zaplacimy-za-pb95-pb98-i-on-st9408820"
         },
         {
+          "name": "Interia — Biznes",
+          "profile": "centrum",
+          "original_title": "Maksymalne ceny paliw na środę 30 grudnia. Tyle zapłacimy na stacjach",
+          "url": "https://biznes.interia.pl/gospodarka/news-maksymalne-ceny-paliw-na-srode-30-grudnia-tyle-zaplacimy-za,nId,23593846"
+        },
+        {
           "name": "Niezależna.pl",
           "profile": "konserwatywne",
           "original_title": "Ile dziś zapłacimy za paliwo? Nowe ceny maksymalne",
@@ -321,108 +332,56 @@
       ]
     },
     {
-      "id": "swiat-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosa-li",
+      "id": "swiat-zmasowany-atak-rosji-na-ukraine-wielu-gornikow-byo-uwiezio",
       "category": "Świat",
-      "title": "Katastrofa budowlana w Leverkusen w Niemczech: osiem osób nie żyje",
-      "what_happened": "Do ośmiu wzrosła liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen w zachodnich Niemczech. Służby ratunkowe kontynuują działania na miejscu zdarzenia. Według policji i prokuratury eksplozja, która doprowadziła do katastrofy, mogła zostać wywołana celowo.",
-      "why_it_matters": null,
-      "source_count": 3,
+      "title": "Zmasowany atak Rosji na Ukrainę. Wielu górników było uwięzionych pod ziemią",
+      "what_happened": "Na kilka godzin przed planowanym rozpoczęciem noworocznego rozejmu Rosja przeprowadziła ataki rakietami balistycznymi i dronami na Kijów oraz inne ukraińskie miasta. W efekcie Krzywy Róg został całkowicie pozbawiony prądu, a z powodu blackoutu pod ziemią utknęło 223 górników. Wszyscy zostali już wyprowadzeni na powierzchnię.",
+      "source_count": 4,
       "sources": [
-        {
-          "name": "Interia — Świat",
-          "profile": "centrum",
-          "original_title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
-          "url": "https://wydarzenia.interia.pl/zagranica/news-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosla-lic,nId,23594436"
-        },
         {
           "name": "Onet — Świat",
           "profile": "centrum",
-          "original_title": "Rośnie liczba ofiar po katastrofie budowlanej w Niemczech. Służby wciąż są na miejscu",
-          "url": "https://wiadomosci.onet.pl/swiat/katastrofa-budowlana-w-leverkusen-rosnie-liczba-ofiar/tsf9zx5"
+          "original_title": "Zmasowany atak Rosji na Ukrainę. Wielu górników było uwięzionych pod ziemią",
+          "url": "https://wiadomosci.onet.pl/swiat/nocny-atak-rosji-na-ukraine-wielu-gornikow-uwiezionych-pod-ziemia/p4r7eqs"
         },
         {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
-          "url": "https://tvn24.pl/swiat/niemcy-wybuch-w-leverkusen-mogl-zostac-wywolany-celowo-st9409969"
-        }
-      ]
-    },
-    {
-      "id": "swiat-wamanie-do-googlea-wykradziono-kody-najnowszych-modeli-ai",
-      "category": "Świat",
-      "title": "Cyberatak na Google: wykradziono kody modeli AI",
-      "what_happened": "Firma Google poinformowała o włamaniu hakerskim, w wyniku którego skradziono kody dwóch modeli sztucznej inteligencji: Gemini 4 Hydrogen i Gemini 4 Carbon. Przedsiębiorstwo zapewniło, że zdarzenie nie objęło danych klientów. Sprawę bada Federalne Biuro Śledcze.",
-      "why_it_matters": "To pierwszy ujawniony przypadek kradzieży kodu wiodących modeli sztucznej inteligencji z czołowej firmy technologicznej.",
-      "source_count": 3,
-      "sources": [
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "original_title": "Ponad 200 górników utknęło pod ziemią. Efekt zmasowanego ataku na sieć",
+          "url": "https://www.bankier.pl/wiadomosc/ponad-200-gornikow-utknelo-pod-ziemia-efekt-zmasowanego-ataku-na-siec-9244569.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
         {
           "name": "RMF24 — Świat",
           "profile": "centrum",
-          "original_title": "Włamanie do Google’a. Wykradziono kody najnowszych modeli AI",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-wlamanie-do-googlea-wykradziono-kody-najnowszych-modeli-ai,nIdn,1032213"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "liberalne",
-          "original_title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
-          "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekly-kody-wiodacych-modeli-ai-gemini-4-hydrogen-i-gemini-4-carbon-st9410018"
+          "original_title": "Ewakuowano 223 górników uwięzionych pod ziemią po rosyjskich atakach",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-ewakuowano-223-gornikow-uwiezionych-pod-ziemia-po-rosyjskich,nIdn,1032214"
         },
         {
           "name": "Niezależna.pl",
           "profile": "konserwatywne",
-          "original_title": "Poważny cyberatak na Google’a. Sprawą zajęło się FBI",
-          "url": "https://niezalezna.pl/swiat/powazny-cyberatak-na-google-a-sprawa-zajelo-sie-fbi/587439"
+          "original_title": "Blackout po rosyjskim ataku! 223 górników uwięzionych pod ziemią",
+          "url": "https://niezalezna.pl/swiat/blackout-po-rosyjskim-ataku-223-gornikow-uwiezionych-pod-ziemia/587484"
         }
       ]
     },
     {
-      "id": "gospodarka-haker-wama-sie-do-systemow-google-wykrad-kod-modeli-s",
+      "id": "gospodarka-rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-ce",
       "category": "Gospodarka",
-      "title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
-      "what_happened": "Alphabet jest we wtorek najmocniej taniejącym technologicznym blue chipem z tzw. wspaniałej siódemki. To reakcja na ogłoszenie przez należące do tej spółki Google, że ​​haker wykradł kopie kodu modeli sztucznej inteligencji Gemini, informuje Bloomberg.",
-      "why_it_matters": null,
+      "title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
+      "what_happened": "Polskie farmy wiatrowe osiągnęły rekordową moc produkcji energii, co pozwoliło pokryć około 62 proc. krajowego zapotrzebowania na moc. Według ministry klimatu Pauliny Hennig-Kloski rosnąca produkcja energii z wiatru i słońca pozwoli utrzymać ceny prądu dla odbiorców w 2027 roku na niezmienionym poziomie, mimo wysokich cen gazu i napięć na rynkach surowców energetycznych.",
       "source_count": 3,
       "sources": [
-        {
-          "name": "Business Insider Polska",
-          "profile": "centrum",
-          "original_title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
-          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/cyberatak-na-google-hakerzy-ukradli-wazny-kod/34ks783"
-        },
-        {
-          "name": "Puls Biznesu",
-          "profile": "branzowe",
-          "original_title": "Google wykryło kradzież kodu związanego z modelami Gemini",
-          "url": "https://www.pb.pl/google-poinformowalo-o-kradziezy-kodu-sztucznej-inteligencji-gemini-1272853"
-        },
-        {
-          "name": "Spider's Web",
-          "profile": "branzowe",
-          "original_title": "Ktoś włamał się do Google'a. Ukradł kod Gemini 4",
-          "url": "https://spidersweb.pl/2026/12/ukradl-kod-gemini-4-google.html"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-nowy-rekord-w-polskiej-energetyce-takiego-wyniku-jesz",
-      "category": "Gospodarka",
-      "title": "Nowy rekord produkcji energii z farm wiatrowych w Polsce",
-      "what_happened": "Polskie farmy wiatrowe ustanowiły nowy rekord generacji energii elektrycznej, przekraczając we wtorek nad ranem 9,3 GW mocy. Wiatr pokrył około 62 procent krajowego zapotrzebowania na moc, co zdaniem resortu klimatu przyczyniło się do spadku cen energii. W ciągu roku moc zainstalowana źródeł wiatrowych w Polsce wzrosła o blisko 10 procent.",
-      "why_it_matters": "Wzrost produkcji energii z odnawialnych źródeł ma kluczowe znaczenie dla stabilizacji cen prądu dla odbiorców w kolejnych latach.",
-      "source_count": 3,
-      "sources": [
-        {
-          "name": "Interia — Biznes",
-          "profile": "centrum",
-          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
-          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
-        },
         {
           "name": "Puls Biznesu",
           "profile": "branzowe",
           "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
           "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "centrum",
+          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
+          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
         },
         {
           "name": "TVN24 — Biznes",
@@ -433,26 +392,119 @@
       ]
     },
     {
-      "id": "gospodarka-rzad-przeduza-pakiet-cpn-ministerstwo-finansow-ujawni",
-      "category": "Gospodarka",
-      "title": "Rząd przedłuża pakiet Ceny Paliwa Niżej do stycznia 2027 roku",
-      "what_happened": "Ministerstwo Finansów szacuje, że koszt przedłużenia pakietu Ceny Paliwa Niżej do 31 stycznia 2027 roku wyniesie ponad 1,2 mld zł. W styczniu ma obowiązywać cena maksymalna oraz obniżony VAT na paliwa przy jednoczesnym wzroście akcyzy.",
-      "why_it_matters": "Decyzja ta bezpośrednio wpływa na wydatki budżetu państwa oraz ceny paliw płatne przez konsumentów.",
+      "id": "swiat-rosnie-liczba-ofiar-wybuchu-w-niemczech-suzby-mog-zostac-w",
+      "category": "Świat",
+      "title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
+      "what_happened": "Do ośmiu wzrosła liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen w zachodnich Niemczech - podaje Reuters, powołując się na niemiecką straż pożarną. Możliwe, że kolejne osoby znajdują się jeszcze pod gruzami. Ratownicy kontynuują działania.",
+      "source_count": 3,
+      "sources": [
+        {
+          "name": "TVN24 — Świat",
+          "profile": "liberalne",
+          "original_title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
+          "url": "https://tvn24.pl/swiat/niemcy-wybuch-w-leverkusen-mogl-zostac-wywolany-celowo-st9409969"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "centrum",
+          "original_title": "Rośnie liczba ofiar po katastrofie budowlanej w Niemczech. Służby wciąż są na miejscu",
+          "url": "https://wiadomosci.onet.pl/swiat/katastrofa-budowlana-w-leverkusen-rosnie-liczba-ofiar/tsf9zx5"
+        },
+        {
+          "name": "Interia — Świat",
+          "profile": "centrum",
+          "original_title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
+          "url": "https://wydarzenia.interia.pl/zagranica/news-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosla-lic,nId,23594436"
+        }
+      ]
+    },
+    {
+      "id": "tech-stan-wyjatkowy-w-wyoming-powodem-seria-cyberatakow",
+      "category": "Tech",
+      "title": "Stan wyjątkowy w Wyoming. Powodem seria cyberataków",
+      "what_happened": "Władze amerykańskiego stanu Wyoming wprowadziły stan wyjątkowy w związku z serią cyberataków na infrastrukturę informatyczną administracji publicznej. Część usług elektronicznych pozostaje niedostępna, a hakerzy wykradli dane osobowe. W działania na rzecz usunięcia skutków incydentów zaangażowano Gwardię Narodową.",
       "source_count": 2,
       "sources": [
         {
-          "name": "Bankier.pl",
+          "name": "CyberDefence24",
           "profile": "branzowe",
-          "original_title": "Rząd przedłuża pakiet CPN. Ministerstwo Finansów ujawnia koszt dla budżetu",
-          "url": "https://www.bankier.pl/wiadomosc/rzad-przedluza-pakiet-cpn-ministerstwo-finansow-ujawnia-koszt-dla-budzetu-9244576.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+          "original_title": "Stan wyjątkowy w Wyoming. Powodem seria cyberataków",
+          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/stan-wyjatkowy-w-wyoming-powodem-seria-cyberatakow"
         },
         {
-          "name": "Energetyka24",
-          "profile": "branzowe",
-          "original_title": "Ponad miliard na stół. Ile kosztuje przedłużenie CPN?",
-          "url": "https://energetyka24.com/polityka/prawo/ponad-miliard-na-stol-ile-kosztuje-przedluzenie-cpn"
+          "name": "TVN24 — Biznes",
+          "profile": "liberalne",
+          "original_title": "Stan wyjątkowy i gwardia narodowa. Reakcja amerykańskiego gubernatora na cyberatak",
+          "url": "https://tvn24.pl/biznes/tech/usa-cyberataki-na-agencje-rzadowe-gubernator-wyoming-mark-gordon-wprowadza-stan-wyjatkowy-st9410095"
         }
       ]
+    },
+    {
+      "id": "tech-google-potwierdza-kradziez-kodu-gemini-4-hydrogen-i-carbon",
+      "category": "Tech",
+      "title": "Google potwierdza kradzież kodu Gemini 4 Hydrogen i Carbon. Włamywacz wykorzystał lukę związaną z danymi pracownika",
+      "what_happened": "Gdy większość z nas zajmowała się świątecznymi przygotowaniami, w tym samym czasie ktoś włamał się do chmurowego środowiska testowego Google, w którym przechowywano modele Gemini. Koncern ujawnił incydent 29 grudnia, a jego spółka matka, Alphabet, zgłosiła go amerykańskiej Komisji Papierów Wartościowych i Giełd (SEC) jako istotne zdarzenie z zakresu cyberbezpieczeństwa.",
+      "source_count": 2,
+      "sources": [
+        {
+          "name": "PurePC",
+          "profile": "branzowe",
+          "original_title": "Google potwierdza kradzież kodu Gemini 4 Hydrogen i Carbon. Włamywacz wykorzystał lukę związaną z danymi pracownika",
+          "url": "https://www.purepc.pl/google-kradziez-kodu-gemini-4-hydrogen-gemini-4-carbon-wlamanie"
+        },
+        {
+          "name": "Antyweb",
+          "profile": "branzowe",
+          "original_title": "Ktoś postanowił sprawić sobie nietypowy prezent na święta. Google potwierdza włamanie",
+          "url": "https://antyweb.pl/haker-wykradl-kod-modeli-gemini"
+        }
+      ]
+    }
+  ],
+  "analyses": [
+    {
+      "id": "analiza-polska-dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad",
+      "category": "Polska",
+      "title": "Dymisja wiceszefa MSZ Teofila Bartoszewskiego. Sąd orzekł, że przywłaszczył miliony złotych",
+      "what_happened": "Niekorzystny dla Teofila Bartoszewskiego prawomocny wyrok wydał Sąd Apelacyjny w Warszawie. Od tego wyroku premier Donald Tusk uzależniał jego dymisję i właśnie go odwołał. Wcześniej wiceszefowi MSZ i jego żonie zarzuty karne postawiła Prokuratura Krajowa.",
+      "source_name": "OKO.press",
+      "profile": "liberalne",
+      "tier": 1,
+      "url": "https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych",
+      "published_at": "2026-12-30T12:50:06+01:00"
+    },
+    {
+      "id": "analiza-polska-amerykanska-trauma-i-koniec-marchewki-dlaczego-wa",
+      "category": "Polska",
+      "title": "Amerykańska trauma i koniec marchewki. Dlaczego Waszyngton wraca na Kubę?",
+      "what_happened": "Uderzenie w Kubę to próba wykorzystania historycznej słabości reżimu w Hawanie a łamanie dawnych zasad prawa międzynarodowego nie jest dla Polski korzystne. Cierń w boku Ameryki Amerykańskie uderzenie na Kubę wpisuje się w logikę Donalda Trumpa wobec najbliższych peryferii Stanów Zjednoczonych.",
+      "source_name": "Klub Jagielloński",
+      "profile": "konserwatywne",
+      "tier": 1,
+      "url": "https://klubjagiellonski.pl/2026/12/30/amerykanska-trauma-i-koniec-marchewki-dlaczego-waszyngton-wraca-na-kube/",
+      "published_at": "2026-12-30T12:29:30+01:00"
+    },
+    {
+      "id": "analiza-swiat-ukraina-demonstruje-mozliwosci-produkcji-wasnych-s",
+      "category": "Świat",
+      "title": "Ukraina demonstruje możliwości produkcji własnych systemów rakietowych",
+      "what_happened": "27 grudnia 2026 r. Ukraina zaatakowała zakład w Karaczewie w obwodzie briańskim, wykorzystując wyłącznie własne systemy rakietowe. Wskazuje to na jej rosnący potencjał w zakresie ich produkcji, jednak nie oznacza pełniej niezależności od państw partnerskich.",
+      "source_name": "PISM",
+      "profile": "branzowe",
+      "tier": 1,
+      "url": "https://pism.pl/publikacje/ukraina-demonstruje-mozliwosci-produkcji-wlasnych-systemow-rakietowych",
+      "published_at": "2026-12-30T11:39:18+01:00"
+    },
+    {
+      "id": "analiza-tech-wyciek-danych-uzytkownikow-parkingow-w-wieluniu",
+      "category": "Tech",
+      "title": "Wyciek danych użytkowników parkingów w Wieluniu",
+      "what_happened": "18 grudnia 2026 Gmina Wieluń poinformowała (a ściślej: opublikowała komunikat w Biuletynie Informacji Publicznej) o naruszeniu ochrony danych osobowych użytkowników gminnych parkingów. Wskazano, że 24 listopada 2026 r. doszło do ataku na systemy firmy Paymove Sp.",
+      "source_name": "Sekurak",
+      "profile": "branzowe",
+      "tier": 1,
+      "url": "https://sekurak.pl/wyciek-danych-uzytkownikow-parkingow-w-wieluniu/",
+      "published_at": "2026-12-30T10:27:44+01:00"
     }
   ]
 }

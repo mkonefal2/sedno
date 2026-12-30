@@ -7,7 +7,7 @@ export type EditorialProfile =
   | 'konserwatywne'
   | 'branzowe';
 
-export type EditionMode = 'deterministic' | 'llm';
+export type SourceTier = 1 | 2 | 3;
 
 export interface SourceItem {
   name: string;
@@ -21,17 +21,29 @@ export interface Card {
   category: Category;
   title: string;
   what_happened: string;
-  why_it_matters: string | null;
   source_count: number;
   sources: SourceItem[];
+}
+
+export interface AnalysisItem {
+  id: string;
+  category: Category;
+  title: string;
+  what_happened: string;
+  source_name: string;
+  profile: EditorialProfile;
+  tier: SourceTier;
+  url: string;
+  published_at: string;
 }
 
 export interface Edition {
   edition_date: string;
   generated_at: string;
   next_edition_at: string;
-  mode: EditionMode;
+  mode?: 'deterministic';
   cards: Card[];
+  analyses?: AnalysisItem[];
 }
 
 export const PROFILE_META: Record<
