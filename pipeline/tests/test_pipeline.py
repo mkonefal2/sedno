@@ -16,28 +16,36 @@ if str(PIPELINE_DIR) not in sys.path:
 
 import build_edition  # noqa: E402
 from build_edition import (  # noqa: E402
+    _evaluate_warnings,
     _parse_entry_timestamp,
     build_edition_from_articles,
     build_edition_with_stats,
     classify_noise_reason,
     clean_text,
     cluster_articles,
+    compute_cluster_hash,
     fetch_all_articles,
     fetch_all_articles_with_report,
     filter_noise_articles,
     load_sources,
+    load_state,
+    save_state,
     select_analyses,
     select_news_clusters,
+    write_archive_with_retention,
 )
 from config import DEFAULT_OUTPUT_PATH, SOURCES_PATH  # noqa: E402
 from models import (  # noqa: E402
     ArticleCluster,
     Edition,
+    EditionState,
     RawArticle,
     SourceConfig,
+    canonicalize_url,
     extract_outlet_domain,
 )
 from summarizer import DeterministicSummarizer, truncate_sentences  # noqa: E402
+from validate_edition import validate_edition_data, validate_edition_file  # noqa: E402
 
 
 def _make_article(
@@ -451,7 +459,7 @@ def test_build_edition_enforces_freshness_window() -> None:
         "PISM", "Świat", "branzowe", "Stara analiza PISM", "Lead.", "https://pism.pl/stale", hours_ago=96, kind="analysis", tier=1
     )
 
-    edition, stats = build_edition_with_stats(
+    edition, stats, _ = build_edition_with_stats(
         articles=[
             fresh_news.model_copy(update={"published_at": now - timedelta(hours=10)}),
             stale_news.model_copy(update={"published_at": now - timedelta(hours=80)}),
@@ -585,7 +593,7 @@ def test_build_edition_with_stats_produces_two_tracks_without_why_it_matters() -
         ),
     ]
 
-    edition, stats = build_edition_with_stats(
+    edition, stats, _ = build_edition_with_stats(
         articles=articles,
         threshold=0.32,
         max_cards=12,
@@ -684,3 +692,193 @@ def test_fetch_all_articles_continues_when_single_feed_fails(
     assert result[0].source_name == "Działające źródło"
     assert result[0].kind == "analysis"
     assert result[0].tier == 1
+
+
+def test_state_persistence_and_repeat_penalty(tmp_path: Path) -> None:
+    assert (
+        canonicalize_url("https://www.RP.pl/kraj/art?utm_source=rss&fbclid=123#top")
+        == "https://rp.pl/kraj/art"
+    )
+
+    repeated_cluster = ArticleCluster(
+        cluster_id="powtorka",
+        category="Polska",
+        articles=[
+            _make_article("PAP", "Polska", "agencja", "Stary temat", "Lead.", "https://pap.pl/old?utm_source=rss", tier=1),
+            _make_article("Rp", "Polska", "centrum", "Stary temat", "Lead.", "https://rp.pl/old", tier=1),
+        ],
+    )
+    fresh_cluster = ArticleCluster(
+        cluster_id="swiezy",
+        category="Polska",
+        articles=[
+            _make_article("RMF24", "Polska", "centrum", "Nowy temat", "Lead.", "https://rmf24.pl/new", tier=2),
+            _make_article("TVN24", "Polska", "liberalne", "Nowy temat", "Lead.", "https://tvn24.pl/new", tier=2),
+        ],
+    )
+
+    # Zapis i odczyt state.json
+    state_path = tmp_path / "state.json"
+    edition = build_edition_from_articles(
+        articles=[
+            _make_article("OSW", "Świat", "branzowe", "Analiza dnia pierwsza", "Opis analizy energetycznej dla Europy.", "https://osw.waw.pl/a1", kind="analysis", tier=1),
+            *repeated_cluster.articles,
+        ],
+        threshold=0.32,
+    )
+    saved = save_state(state_path, edition, [repeated_cluster])
+    loaded = load_state(state_path)
+    assert loaded is not None
+    assert loaded.cluster_hashes == [compute_cluster_hash(repeated_cluster)]
+    assert "https://pap.pl/old" in loaded.canonical_urls
+    assert saved.analysis_urls == ["https://osw.waw.pl/a1"]
+
+    # Świeży klaster (2.0) wygrywa z powtórką (3.0 * 0.45 = 1.35)
+    selected = select_news_clusters(
+        [repeated_cluster, fresh_cluster],
+        max_cards=2,
+        min_per_category=2,
+        max_per_category=4,
+        prev_state=loaded,
+        repeat_penalty=0.45,
+    )
+    assert [c.cluster_id for c in selected] == ["swiezy", "powtorka"]
+
+    # W analizach świeży artykuł wyprzedza powtórkę nawet z tego samego tieru.
+    old_analysis = _make_article("OSW", "Świat", "branzowe", "Stara analiza", "Lead.", "https://osw.waw.pl/a1", hours_ago=0, kind="analysis", tier=1)
+    new_analysis = _make_article("PISM", "Świat", "branzowe", "Nowa analiza", "Lead.", "https://pism.pl/a2", hours_ago=5, kind="analysis", tier=1)
+    picked_analyses = select_analyses([old_analysis, new_analysis], max_items=2, prev_state=loaded)
+    assert [a.url for a in picked_analyses] == ["https://pism.pl/a2", "https://osw.waw.pl/a1"]
+
+
+def test_archive_retention_keeps_only_newest_n(tmp_path: Path) -> None:
+    archive_dir = tmp_path / "editions"
+    base_edition = Edition.model_validate(
+        {
+            "edition_date": "2026-12-28",
+            "generated_at": "2026-12-28T06:00:00+01:00",
+            "next_edition_at": "2026-12-29T07:00:00+01:00",
+            "mode": "deterministic",
+            "cards": [],
+            "analyses": [],
+        }
+    )
+
+    for day in ("2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30"):
+        ed = base_edition.model_copy(update={"edition_date": day})
+        _, removed = write_archive_with_retention(ed, archive_dir, retention=2)
+
+    remaining = sorted(p.name for p in archive_dir.glob("*.json"))
+    assert remaining == ["2026-12-29.json", "2026-12-30.json"]
+    assert len(removed) == 1
+    assert removed[0].name == "2026-12-28.json"
+
+
+def test_ci_mode_error_classification_and_fallback_url() -> None:
+    calls: list[str] = []
+    ok_rss = """<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0"><channel><title>OK</title>
+    <item>
+      <title>Komunikat z fallbacku</title>
+      <link>https://fb.example.pl/news</link>
+      <description>Treść komunikatu z kanału zapasowego.</description>
+    </item></channel></rss>"""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        calls.append(url)
+        if "timeout.example.pl" in url:
+            raise httpx.ReadTimeout("timeout")
+        if "403.example.pl" in url:
+            return httpx.Response(403)
+        if "503.example.pl" in url:
+            return httpx.Response(503)
+        if "empty.example.pl" in url:
+            return httpx.Response(200, text="<rss version='2.0'><channel><title>Empty</title></channel></rss>")
+        if "badxml.example.pl" in url:
+            return httpx.Response(200, text="<rss><broken")
+        if "primary.example.pl" in url:
+            return httpx.Response(500)
+        return httpx.Response(200, text=ok_rss)
+
+    sources = [
+        SourceConfig(name="CI Skip", category="Polska", profile="centrum", kind="news", tier=2, rss_url="https://skip.example.pl/rss", ci_enabled=False),
+        SourceConfig(name="Timeout", category="Polska", profile="centrum", kind="news", tier=1, rss_url="https://timeout.example.pl/rss"),
+        SourceConfig(name="E403", category="Polska", profile="centrum", kind="news", tier=2, rss_url="https://403.example.pl/rss"),
+        SourceConfig(name="E503", category="Świat", profile="centrum", kind="news", tier=2, rss_url="https://503.example.pl/rss"),
+        SourceConfig(name="Empty", category="Tech", profile="branzowe", kind="analysis", tier=1, rss_url="https://empty.example.pl/rss"),
+        SourceConfig(name="BadXML", category="Tech", profile="branzowe", kind="news", tier=2, rss_url="https://badxml.example.pl/rss"),
+        SourceConfig(
+            name="WithFallback",
+            category="Gospodarka",
+            profile="agencja",
+            kind="news",
+            tier=1,
+            rss_url="https://primary.example.pl/rss",
+            fallback_rss_url="https://fb.example.pl/rss",
+        ),
+    ]
+
+    report = fetch_all_articles_with_report(
+        sources, lookback_hours=48, transport=httpx.MockTransport(handler), ci_mode=True
+    )
+    assert "https://skip.example.pl/rss" not in calls
+    assert report.disabled_feeds == ["CI Skip"]
+    assert report.ok_feeds == 1
+    assert report.tier1_total == 3
+    assert report.tier1_ok == 1
+    assert report.failed_by_type["timeout"] == 1
+    assert report.failed_by_type["http_4xx"] == 1
+    assert report.failed_by_type["http_5xx"] == 1
+    assert report.failed_by_type["empty_feed"] == 1
+    assert report.failed_by_type["invalid_xml"] == 1
+    assert len(report.articles) == 1
+    assert report.articles[0].source_name == "WithFallback"
+
+
+def test_evaluate_warnings_flags_tier1_drop_and_empty_tracks() -> None:
+    warnings = _evaluate_warnings(
+        tier1_total=10, tier1_ok=6, selected_cards=0, selected_analyses=0
+    )
+    assert len(warnings) == 3
+    assert any("tier 1" in w.lower() for w in warnings)
+    assert any("tor 1" in w.lower() for w in warnings)
+    assert any("tor 2" in w.lower() for w in warnings)
+
+    assert _evaluate_warnings(tier1_total=10, tier1_ok=9, selected_cards=12, selected_analyses=4) == []
+
+
+def test_validate_edition_quality_gate() -> None:
+    assert validate_edition_file(DEFAULT_OUTPUT_PATH) == []
+
+    bad_data = {
+        "edition_date": "2026-12-30",
+        "generated_at": "2026-12-30T10:00:00+01:00",
+        "next_edition_at": "2026-12-31T07:00:00+01:00",
+        "mode": "deterministic",
+        "cards": [
+            {
+                "id": "card-1",
+                "category": "Polska",
+                "title": "Tytuł z encją &quot;test&quot;",
+                "what_happened": "Za krótki",
+                "why_it_matters": "Stare pole",
+                "source_count": 1,
+                "sources": [
+                    {
+                        "name": "PAP",
+                        "profile": "agencja",
+                        "original_title": "Nagłówek &#8222;cytat&#8221;",
+                        "url": "https://pap.pl/1",
+                    }
+                ],
+            }
+        ],
+        "analyses": [],
+    }
+    errors = validate_edition_data(bad_data, min_cards=6, min_analyses=1)
+    assert any("za mało kart" in e for e in errors)
+    assert any("za mało analiz" in e for e in errors)
+    assert any("why_it_matters" in e for e in errors)
+    assert any("encję HTML" in e for e in errors)
+    assert any("zbyt krótki" in e for e in errors)

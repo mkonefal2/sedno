@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Literal
-from urllib.parse import urlparse
+from typing import Literal, Optional
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -31,6 +31,40 @@ _MULTI_PART_TLDS = frozenset(
         "org.uk",
     }
 )
+
+
+_TRACKING_QUERY_PARAMS = frozenset(
+    {
+        "fbclid",
+        "gclid",
+        "dclid",
+        "msclkid",
+        "mc_cid",
+        "mc_eid",
+        "ref",
+        "ref_src",
+    }
+)
+
+
+def canonicalize_url(url: str) -> str:
+    """Usuwa parametry śledzące i fragmenty, aby wykrywać te same artykuły między wydaniami."""
+    raw = url.strip()
+    if not raw:
+        return ""
+    parsed = urlparse(raw)
+    scheme = (parsed.scheme or "https").lower()
+    host = (parsed.hostname or "").lower().strip(".")
+    if host.startswith("www."):
+        host = host[4:]
+    path = parsed.path.rstrip("/") or "/"
+    filtered_query = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=False)
+        if not k.lower().startswith("utm_") and k.lower() not in _TRACKING_QUERY_PARAMS
+    ]
+    query = urlencode(sorted(filtered_query))
+    return urlunparse((scheme, host, path, "", query, ""))
 
 
 def extract_outlet_domain(url: str) -> str:
@@ -62,12 +96,21 @@ class SourceConfig(BaseModel):
     tier: SourceTier
     rss_url: str = Field(min_length=1)
     enabled: bool = True
+    ci_enabled: bool = True
+    fallback_rss_url: Optional[str] = None
 
     @field_validator("rss_url")
     @classmethod
     def validate_rss_url(cls, value: str) -> str:
         if not value.startswith(("http://", "https://")):
             raise ValueError("rss_url musi zaczynać się od http:// lub https://")
+        return value
+
+    @field_validator("fallback_rss_url")
+    @classmethod
+    def validate_fallback_rss_url(cls, value: Optional[str]) -> Optional[str]:
+        if value is not None and not value.startswith(("http://", "https://")):
+            raise ValueError("fallback_rss_url musi zaczynać się od http:// lub https://")
         return value
 
 
@@ -219,5 +262,28 @@ class Edition(BaseModel):
     @field_validator("generated_at", "next_edition_at")
     @classmethod
     def validate_iso_datetime(cls, value: str) -> str:
+        datetime.fromisoformat(value)
+        return value
+
+
+class EditionState(BaseModel):
+    """Lekki stan zapisywany między kolejnymi wydaniami (deduplikacja / retencja topu)."""
+
+    updated_at: str
+    edition_date: str
+    cluster_hashes: list[str] = Field(default_factory=list)
+    canonical_urls: list[str] = Field(default_factory=list)
+    analysis_ids: list[str] = Field(default_factory=list)
+    analysis_urls: list[str] = Field(default_factory=list)
+
+    @field_validator("edition_date")
+    @classmethod
+    def validate_state_edition_date(cls, value: str) -> str:
+        date.fromisoformat(value)
+        return value
+
+    @field_validator("updated_at")
+    @classmethod
+    def validate_state_updated_at(cls, value: str) -> str:
         datetime.fromisoformat(value)
         return value

@@ -1,4 +1,4 @@
-name: Sedno — codzienne wydanie (Cloudflare Pages)
+name: Sedno — CI i codzienne wydanie
 
 on:
   push:
@@ -17,14 +17,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  edition-and-check:
+  verify-code:
+    name: Testy, walidacja i build /web
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Pobierz repozytorium
         uses: actions/checkout@v4
 
       - name: Skonfiguruj Python 3.11
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -32,29 +33,13 @@ jobs:
           cache-dependency-path: pipeline/requirements.txt
 
       - name: Zainstaluj zależności pipeline'u
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: pip install -r pipeline/requirements.txt
 
-      - name: Wygeneruj dzienne wydanie (deterministyczne)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: python pipeline/build_edition.py
-
-      - name: Zweryfikuj dane testami pytest
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+      - name: Uruchom testy pipeline'u
         run: python -m pytest -v pipeline/tests/test_pipeline.py
 
-      - name: Zapisz świeże wydanie latest.json (wyzwala deploy na Cloudflare Pages)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          if git diff --quiet web/public/data/latest.json; then
-            echo "Brak zmian w latest.json"
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add web/public/data/latest.json
-            git commit -m "chore(edition): aktualizacja wydania $(date -u +%Y-%m-%d)"
-            git push
-          fi
+      - name: Zweryfikuj bramkę jakości dla web/public/data/latest.json
+        run: python pipeline/validate_edition.py web/public/data/latest.json
 
       - name: Skonfiguruj Node.js 20
         uses: actions/setup-node@v4
@@ -72,3 +57,98 @@ jobs:
             npm install --no-audit --no-fund
           fi
           npm run build
+
+  publish-edition:
+    name: Generowanie i publikacja wydania (branch editions-data)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz kod z main
+        uses: actions/checkout@v4
+
+      - name: Pobierz istniejący stan z brancha editions-data (jeśli istnieje)
+        run: |
+          if git ls-remote --exit-code --heads origin editions-data >/dev/null 2>&1; then
+            git clone --depth 1 --branch editions-data --single-branch "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" _editions_data
+            echo "Pobrano istniejący branch editions-data."
+          else
+            mkdir -p _editions_data
+            echo "Brak brancha editions-data — zostanie utworzony przy publikacji."
+          fi
+
+      - name: Skonfiguruj Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Zainstaluj zależności pipeline'u
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Wygeneruj dzienne wydanie, stan i archiwum (retencja 30 dni)
+        run: |
+          python pipeline/build_edition.py \
+            --ci \
+            --output _editions_data/latest.json \
+            --state _editions_data/state.json \
+            --archive-dir _editions_data/editions \
+            --archive-retention 30
+
+      - name: Bramka jakości (sanity checks) przed publikacją
+        run: python pipeline/validate_edition.py _editions_data/latest.json
+
+      - name: Zweryfikuj testy jednostkowe pipeline'u
+        run: python -m pytest -v pipeline/tests/test_pipeline.py
+
+      - name: Zapisz artefakt wydania (retencja 14 dni)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sedno-edition-${{ github.run_id }}
+          path: |
+            _editions_data/latest.json
+            _editions_data/state.json
+          retention-days: 14
+
+      - name: Opublikuj dane na dedykowanym branchu editions-data (bez zmian w main)
+        run: |
+          cd _editions_data
+          if [ ! -d .git ]; then
+            git init -b editions-data
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json state.json editions/
+          if git diff --cached --quiet; then
+            echo "Brak zmian w danych wydania."
+          else
+            git commit -m "chore(data): wydanie $(date -u +%Y-%m-%d)"
+            git push origin editions-data
+          fi
+
+      - name: Skonfiguruj Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Zbuduj /web ze świeżym latest.json (bez commita do main)
+        run: |
+          cp _editions_data/latest.json web/public/data/latest.json
+          cd web
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+          npm run build
+
+      - name: Opcjonalny deploy na Cloudflare Pages (gdy ustawiono sekrety)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        working-directory: web
+        run: npx wrangler pages deploy dist --project-name=sedno-2t1 --branch=main

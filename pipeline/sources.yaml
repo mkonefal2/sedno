@@ -3,7 +3,10 @@
 # Dozwolone profile: agencja, centrum, liberalne, konserwatywne, branzowe
 # Dozwolone rodzaje (kind): news, analysis
 # Dozwolone poziomy jakości (tier): 1 (agencje/jakościowe/eksperckie), 2 (duże portale/branżowe), 3 (tabloidowe/clickbaitowe)
-# Opcjonalne pole: enabled: true/false (domyślnie true — ustaw false, aby pominąć problematyczny kanał)
+# Opcjonalne pola:
+#   enabled: true/false (domyślnie true — wyłącza kanał lokalnie i w CI)
+#   ci_enabled: true/false (domyślnie true — false pomija kanał wyłącznie na runnerze CI)
+#   fallback_rss_url: "https://..." (opcjonalny adres zapasowy używany przy błędzie głównego RSS)
 
 sources:
   # --- Polska (13) ---
