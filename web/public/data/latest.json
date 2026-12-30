@@ -1,6 +1,6 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T13:20:10+01:00",
+  "generated_at": "2026-12-30T13:26:13+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
@@ -9,7 +9,7 @@
       "category": "Polska",
       "title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
       "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie. W związku z wyrokiem premier tego samego dnia przyjął dymisję Bartoszewskiego z funkcji wiceministra spraw zagranicznych.",
-      "source_count": 12,
+      "source_count": 10,
       "sources": [
         {
           "name": "Puls Biznesu",
@@ -60,18 +60,6 @@
           "url": "https://wiadomosci.onet.pl/kraj/zapadla-decyzja-dymisja-w-rzadzie-po-wyroku-sadu/l446xxl"
         },
         {
-          "name": "TVN24 — Polska",
-          "profile": "liberalne",
-          "original_title": "Sąd zdecydował w sprawie Bartoszewskiego",
-          "url": "https://tvn24.pl/polska/dymisja-wiceszefa-msz-przyjeta-przez-premiera-donalda-tuska-st9410512"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "centrum",
-          "original_title": "Premier Tusk zdecydował w sprawie Bartoszewskiego",
-          "url": "https://www.rmf24.pl/fakty/polityka/news-premier-tusk-zdecydowal-w-sprawie-bartoszewskiego,nIdn,1032246"
-        },
-        {
           "name": "Niezależna.pl",
           "profile": "konserwatywne",
           "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
@@ -86,18 +74,12 @@
       ]
     },
     {
-      "id": "polska-konrad-berkowicz-doacza-do-janusza-korwin-mikkego-i-grzeg",
+      "id": "polska-konrad-berkowicz-doacza-do-nowego-ugrupowania-w-domu-najl",
       "category": "Polska",
-      "title": "Konrad Berkowicz dołącza do Janusza Korwin-Mikkego i Grzegorza Brauna",
-      "what_happened": "Poseł Konrad Berkowicz odszedł z Konfederacji i dołącza do formacji Radykalna Prawica Janusza Korwin-Mikkego, będącej w sojuszu z Konfederacją Korony Polskiej Grzegorza Brauna. „Wracam do domu” – powiedział polityk.",
+      "title": "Konrad Berkowicz dołącza do nowego ugrupowania. \"W domu najlepiej\"",
+      "what_happened": "Konrad Berkowicz dołączył do Radykalnej Prawicy Janusza Korwin-Mikkego. - Radykalna Prawica potrzebuje skrzydła umiarkowanego - mówił polityk na nagraniu opublikowanym w sieci. W rozmowie z PAP wskazał jednocześnie, że nie złożył rezygnacji ani z pełnienia funkcji wiceprezesa w Nowej Nadziei, ani z członkostwa w Radzie Liderów Konfederacji, ani z członkostwa w Klubie Konfederacji w Sejmie.",
       "source_count": 9,
       "sources": [
-        {
-          "name": "Rzeczpospolita",
-          "profile": "centrum",
-          "original_title": "Konrad Berkowicz dołącza do Janusza Korwin-Mikkego i Grzegorza Brauna",
-          "url": "https://www.rp.pl/polityka/art45698921-konrad-berkowicz-dolacza-do-janusza-korwin-mikkego-i-grzegorza-brauna"
-        },
         {
           "name": "Polsat News — Polska",
           "profile": "centrum",
@@ -123,6 +105,12 @@
           "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198364,konrad-berkowicz-odchodzi-z-konfederacji-i-zaczyna-wspolprce.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
+          "name": "TVN24 — Polska",
+          "profile": "liberalne",
+          "original_title": "Poseł dołącza do nowej partii i twierdzi, że z dotychczasowej nie rezygnuje",
+          "url": "https://tvn24.pl/polska/posel-konrad-berkowicz-zmienil-partie-dolaczyl-do-korwin-mikkego-i-brauna-st9410794"
+        },
+        {
           "name": "RMF24 — Fakty",
           "profile": "centrum",
           "original_title": "Berkowicz „opuścił Konfederację” i dołączył do Korwin-Mikkego. „Wraca do rodziny”",
@@ -145,6 +133,45 @@
           "profile": "konserwatywne",
           "original_title": "Transfer na politycznej scenie. Przeszedł od Mentzena do Brauna i Korwin-Mikke",
           "url": "https://niezalezna.pl/polityka/transfer-na-politycznej-scenie-przeszedl-od-mentzena-do-brauna-i-korwin-mikke/587475"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-maksymalne-ceny-paliw-w-srode-ile-zapacimy-na-stacjac",
+      "category": "Gospodarka",
+      "title": "Maksymalne ceny paliw w środę. Ile zapłacimy na stacjach?",
+      "what_happened": "W środę litr benzyny 95 kosztować będzie nie więcej niż 5,92 zł, benzyny 98 – 6,55 zł, a diesla – 6,91 zł – wynika z wtorkowego obwieszczenia ministra energii. Ceny maksymalne nie zmienią się w środę w porównaniu z wtorkiem.",
+      "source_count": 5,
+      "sources": [
+        {
+          "name": "Energetyka24",
+          "profile": "branzowe",
+          "original_title": "Maksymalne ceny paliw w środę. Ile zapłacimy na stacjach?",
+          "url": "https://energetyka24.com/surowce/ropa/maksymalne-ceny-paliw-w-srode-ile-zaplacimy-na-stacjach"
+        },
+        {
+          "name": "Rzeczpospolita",
+          "profile": "centrum",
+          "original_title": "Rząd podał ceny paliwa na ostatni dzień roku. Tanieje olej napędowy",
+          "url": "https://energia.rp.pl/paliwa/art45699701-rzad-podal-ceny-paliwa-na-ostatni-dzien-roku-tanieje-olej-napedowy"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "liberalne",
+          "original_title": "Ceny paliw na sylwestra. Ile zapłacimy za tankowanie?",
+          "url": "https://tvn24.pl/biznes/pieniadze/ceny-paliw-w-sylwestra-czwartek-31-grudnia-2026-ile-zaplacimy-za-pb95-pb98-i-on-st9410507"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "centrum",
+          "original_title": "Maksymalne ceny paliw na środę 30 grudnia. Tyle zapłacimy na stacjach",
+          "url": "https://biznes.interia.pl/gospodarka/news-maksymalne-ceny-paliw-na-srode-30-grudnia-tyle-zaplacimy-za,nId,23593846"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "konserwatywne",
+          "original_title": "Ile dziś zapłacimy za paliwo? Nowe ceny maksymalne",
+          "url": "https://niezalezna.pl/polska/ile-dzis-zaplacimy-za-paliwo-nowe-ceny-maksymalne/587444"
         }
       ]
     },
@@ -188,6 +215,84 @@
       ]
     },
     {
+      "id": "polska-makabryczne-odkrycie-na-zapleczu-sklepu-w-zamosciu-sa-pie",
+      "category": "Polska",
+      "title": "Makabryczne odkrycie na zapleczu sklepu w Zamościu. Są pierwsze ustalenia",
+      "what_happened": "Ofiara i sprawca prawdopodobnie nie znali się, a do zabójstwa miało dojść na tle rabunkowym - to nieoficjalne ustalenia Polsat News w sprawie tragedii w sklepie w Zamościu, gdzie we wtorek znalezione zostały zwłoki kobiety. Jeszcze tego samego dnia policja zatrzymała mężczyznę, który jest podejrzewany w sprawie. Prokuratura prowadzi śledztwo w kierunku zabójstwa w związku z rozbojem.",
+      "source_count": 6,
+      "sources": [
+        {
+          "name": "Polsat News — Polska",
+          "profile": "centrum",
+          "original_title": "Makabryczne odkrycie na zapleczu sklepu w Zamościu. Są pierwsze ustalenia",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/zbrodnia-na-zapleczu-sklepu-policja-zatrzymala-46-latka/"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "liberalne",
+          "original_title": "Zwłoki kobiety w sklepie, policja zatrzymała 46-latka",
+          "url": "https://tvn24.pl/lublin/zamosc-w-sklepie-znaleziono-zwloki-kobiety-st9410342"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "liberalne",
+          "original_title": "Zabójstwo kobiety w Zamościu. Zwłoki znaleziono w sklepie komputerowym",
+          "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33198274,zabojstwo-kobiety-w-zamosciu-zwloki-znaleziono-w-sklepie-komputerowym.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "centrum",
+          "original_title": "W sklepie w Zamościu znaleziono ciało kobiety z ranami kłutymi",
+          "url": "https://www.rmf24.pl/regiony/lublin/news-w-sklepie-w-zamosciu-znaleziono-cialo-kobiety-z-ranami-kluty,nIdn,1032172"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "konserwatywne",
+          "original_title": "Zwłoki kobiety znaleziono w sklepie. Rusza śledztwo ws. zabójstwa",
+          "url": "https://niezalezna.pl/polska/zwloki-kobiety-znaleziono-w-sklepie-rusza-sledztwo-ws-zabojstwa/587473"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Brutalne zabójstwo w Zamościu. Śledczy podejrzewają napad na tle rabunkowym",
+          "url": "https://dorzeczy.pl/opinie/994125/brutalne-zabojstwo-w-zamosciu-sledczy-napad-na-tle-rabunkowym.html"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-ce",
+      "category": "Gospodarka",
+      "title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
+      "what_happened": "Polskie farmy wiatrowe osiągnęły rekordową moc produkcji energii, co pozwoliło pokryć około 62 proc. krajowego zapotrzebowania na moc. Według ministry klimatu Pauliny Hennig-Kloski rosnąca produkcja energii z wiatru i słońca pozwoli utrzymać ceny prądu dla odbiorców w 2027 roku na niezmienionym poziomie, mimo wysokich cen gazu i napięć na rynkach surowców energetycznych.",
+      "source_count": 4,
+      "sources": [
+        {
+          "name": "Puls Biznesu",
+          "profile": "branzowe",
+          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
+          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
+        },
+        {
+          "name": "Energetyka24",
+          "profile": "branzowe",
+          "original_title": "Rekord w systemie elektroenergetycznym. Produkcja z farm wiatrowych z nowym wynikiem",
+          "url": "https://energetyka24.com/energetyka/oze/rekord-w-systemie-elektroenergetycznym-produkcja-z-farm-wiatrowych-z-nowym-wynikiem"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "centrum",
+          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
+          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "liberalne",
+          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
+          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
+        }
+      ]
+    },
+    {
       "id": "polska-sad-pyta-anne-korwin-piotrowska-o-status-sedziego-tk-ma-w",
       "category": "Polska",
       "title": "Sąd pyta Annę Korwin-Piotrowską o status sędziego TK. Ma wyjaśnić, na jakiej podstawie kieruje Trybunałem",
@@ -227,45 +332,6 @@
       ]
     },
     {
-      "id": "polska-makabryczne-odkrycie-na-zapleczu-sklepu-w-zamosciu-sa-pie",
-      "category": "Polska",
-      "title": "Makabryczne odkrycie na zapleczu sklepu w Zamościu. Są pierwsze ustalenia",
-      "what_happened": "Ofiara i sprawca prawdopodobnie nie znali się, a do zabójstwa miało dojść na tle rabunkowym - to nieoficjalne ustalenia Polsat News w sprawie tragedii w sklepie w Zamościu, gdzie we wtorek znalezione zostały zwłoki kobiety. Jeszcze tego samego dnia policja zatrzymała mężczyznę, który jest podejrzewany w sprawie. Prokuratura prowadzi śledztwo w kierunku zabójstwa w związku z rozbojem.",
-      "source_count": 5,
-      "sources": [
-        {
-          "name": "Polsat News — Polska",
-          "profile": "centrum",
-          "original_title": "Makabryczne odkrycie na zapleczu sklepu w Zamościu. Są pierwsze ustalenia",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/zbrodnia-na-zapleczu-sklepu-policja-zatrzymala-46-latka/"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "liberalne",
-          "original_title": "Zwłoki kobiety w sklepie, policja zatrzymała 46-latka",
-          "url": "https://tvn24.pl/lublin/zamosc-w-sklepie-znaleziono-zwloki-kobiety-st9410342"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Zabójstwo kobiety w Zamościu. Zwłoki znaleziono w sklepie komputerowym",
-          "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33198274,zabojstwo-kobiety-w-zamosciu-zwloki-znaleziono-w-sklepie-komputerowym.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "centrum",
-          "original_title": "W sklepie w Zamościu znaleziono ciało kobiety z ranami kłutymi",
-          "url": "https://www.rmf24.pl/regiony/lublin/news-w-sklepie-w-zamosciu-znaleziono-cialo-kobiety-z-ranami-kluty,nIdn,1032172"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Zwłoki kobiety znaleziono w sklepie. Rusza śledztwo ws. zabójstwa",
-          "url": "https://niezalezna.pl/polska/zwloki-kobiety-znaleziono-w-sklepie-rusza-sledztwo-ws-zabojstwa/587473"
-        }
-      ]
-    },
-    {
       "id": "swiat-rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-prad",
       "category": "Świat",
       "title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
@@ -299,35 +365,35 @@
       ]
     },
     {
-      "id": "gospodarka-maksymalne-ceny-paliw-w-srode-ile-zapacimy-na-stacjac",
+      "id": "gospodarka-uokik-ukara-wasciciela-rtv-euro-agd-10-mln-z-za-utrud",
       "category": "Gospodarka",
-      "title": "Maksymalne ceny paliw w środę. Ile zapłacimy na stacjach?",
-      "what_happened": "W środę litr benzyny 95 kosztować będzie nie więcej niż 5,92 zł, benzyny 98 – 6,55 zł, a diesla – 6,91 zł – wynika z wtorkowego obwieszczenia ministra energii. Ceny maksymalne nie zmienią się w środę w porównaniu z wtorkiem.",
+      "title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
+      "what_happened": "Prezes UOKiK nałożył 10 mln zł kary na spółkę Euro-net, która posiada sieć sklepów RTV Euro AGD, za utrudnianie przeszukania. Przeszukanie było prowadzone w biurze spółki w związku z podejrzeniem niedozwolonego ustalania cen produktów.",
       "source_count": 4,
       "sources": [
         {
-          "name": "Energetyka24",
+          "name": "Puls Biznesu",
           "profile": "branzowe",
-          "original_title": "Maksymalne ceny paliw w środę. Ile zapłacimy na stacjach?",
-          "url": "https://energetyka24.com/surowce/ropa/maksymalne-ceny-paliw-w-srode-ile-zaplacimy-na-stacjach"
+          "original_title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
+          "url": "https://www.pb.pl/uokik-ukaral-wlasciciela-rtv-euro-agd-10-mln-zl-za-utrudnianie-przeszukania-1272818"
         },
         {
           "name": "TVN24 — Biznes",
           "profile": "liberalne",
-          "original_title": "Ceny paliw w środę. Ile zapłacimy za tankowanie",
-          "url": "https://tvn24.pl/biznes/pieniadze/ceny-paliw-w-srode-30-grudnia-2026-ile-zaplacimy-za-pb95-pb98-i-on-st9408820"
+          "original_title": "Kara dla właściciela sklepów RTV Euro AGD. Jest decyzja UOKiK",
+          "url": "https://tvn24.pl/biznes/z-kraju/uokik-nalozyl-kare-w-wysokosci-10-milionow-zlotych-na-wlasciciela-sklepow-rtv-euro-agd-st9409086"
         },
         {
           "name": "Interia — Biznes",
           "profile": "centrum",
-          "original_title": "Maksymalne ceny paliw na środę 30 grudnia. Tyle zapłacimy na stacjach",
-          "url": "https://biznes.interia.pl/gospodarka/news-maksymalne-ceny-paliw-na-srode-30-grudnia-tyle-zaplacimy-za,nId,23593846"
+          "original_title": "UOKiK: 10 mln zł kary dla właściciela RTV Euro AGD za utrudnianie kontroli",
+          "url": "https://biznes.interia.pl/gospodarka/news-10-mln-zl-kary-uokik-na-wlasciciela-rtv-euro-agd-utrudnianie,nId,23594004"
         },
         {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Ile dziś zapłacimy za paliwo? Nowe ceny maksymalne",
-          "url": "https://niezalezna.pl/polska/ile-dzis-zaplacimy-za-paliwo-nowe-ceny-maksymalne/587444"
+          "name": "Antyweb",
+          "profile": "branzowe",
+          "original_title": "Poważne problemy właściciela RTV Euro AGD. UOKiK nałożył ogromną karę",
+          "url": "https://antyweb.pl/powazne-problemy-wlasciciela-rtv-euro-agd-uokik-nalozyl-ogromna-kare"
         }
       ]
     },
@@ -365,56 +431,23 @@
       ]
     },
     {
-      "id": "gospodarka-rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-ce",
-      "category": "Gospodarka",
-      "title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
-      "what_happened": "Polskie farmy wiatrowe osiągnęły rekordową moc produkcji energii, co pozwoliło pokryć około 62 proc. krajowego zapotrzebowania na moc. Według ministry klimatu Pauliny Hennig-Kloski rosnąca produkcja energii z wiatru i słońca pozwoli utrzymać ceny prądu dla odbiorców w 2027 roku na niezmienionym poziomie, mimo wysokich cen gazu i napięć na rynkach surowców energetycznych.",
-      "source_count": 3,
+      "id": "tech-korea-ponocna-bije-rekord-hakerzy-ukradli-niemal-7-mld-dola",
+      "category": "Tech",
+      "title": "Korea Północna bije rekord. Hakerzy ukradli niemal 7 mld dolarów",
+      "what_happened": "Korea Północna w 2026 roku ukradła aktywa wirtualne o wartości blisko 7 mld dolarów – wynika z ustaleń południowokoreańskiego wywiadu. To najwyższa odnotowana dotychczas kwota. Za zdecydowaną większość tej sumy odpowiada październikowy cyberatak na giełdę kryptowalut Binance.",
+      "source_count": 2,
       "sources": [
         {
-          "name": "Puls Biznesu",
+          "name": "CyberDefence24",
           "profile": "branzowe",
-          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
-          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
+          "original_title": "Korea Północna bije rekord. Hakerzy ukradli niemal 7 mld dolarów",
+          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/korea-polnocna-bije-rekord-hakerzy-ukradli-niemal-7-mld-dolarow"
         },
         {
-          "name": "Interia — Biznes",
+          "name": "Business Insider Polska",
           "profile": "centrum",
-          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
-          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "liberalne",
-          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
-          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
-        }
-      ]
-    },
-    {
-      "id": "swiat-rosnie-liczba-ofiar-wybuchu-w-niemczech-suzby-mog-zostac-w",
-      "category": "Świat",
-      "title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
-      "what_happened": "Do ośmiu wzrosła liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen w zachodnich Niemczech - podaje Reuters, powołując się na niemiecką straż pożarną. Możliwe, że kolejne osoby znajdują się jeszcze pod gruzami. Ratownicy kontynuują działania.",
-      "source_count": 3,
-      "sources": [
-        {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
-          "url": "https://tvn24.pl/swiat/niemcy-wybuch-w-leverkusen-mogl-zostac-wywolany-celowo-st9409969"
-        },
-        {
-          "name": "Onet — Świat",
-          "profile": "centrum",
-          "original_title": "Rośnie liczba ofiar po katastrofie budowlanej w Niemczech. Służby wciąż są na miejscu",
-          "url": "https://wiadomosci.onet.pl/swiat/katastrofa-budowlana-w-leverkusen-rosnie-liczba-ofiar/tsf9zx5"
-        },
-        {
-          "name": "Interia — Świat",
-          "profile": "centrum",
-          "original_title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
-          "url": "https://wydarzenia.interia.pl/zagranica/news-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosla-lic,nId,23594436"
+          "original_title": "Tak Korea Północna ukradła 6,5 mld euro. Są nowe dane",
+          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/tak-korea-polnocna-ukradla-65-mld-euro/k53wdc1"
         }
       ]
     },
@@ -436,27 +469,6 @@
           "profile": "liberalne",
           "original_title": "Stan wyjątkowy i gwardia narodowa. Reakcja amerykańskiego gubernatora na cyberatak",
           "url": "https://tvn24.pl/biznes/tech/usa-cyberataki-na-agencje-rzadowe-gubernator-wyoming-mark-gordon-wprowadza-stan-wyjatkowy-st9410095"
-        }
-      ]
-    },
-    {
-      "id": "tech-google-potwierdza-kradziez-kodu-gemini-4-hydrogen-i-carbon",
-      "category": "Tech",
-      "title": "Google potwierdza kradzież kodu Gemini 4 Hydrogen i Carbon. Włamywacz wykorzystał lukę związaną z danymi pracownika",
-      "what_happened": "Gdy większość z nas zajmowała się świątecznymi przygotowaniami, w tym samym czasie ktoś włamał się do chmurowego środowiska testowego Google, w którym przechowywano modele Gemini. Koncern ujawnił incydent 29 grudnia, a jego spółka matka, Alphabet, zgłosiła go amerykańskiej Komisji Papierów Wartościowych i Giełd (SEC) jako istotne zdarzenie z zakresu cyberbezpieczeństwa.",
-      "source_count": 2,
-      "sources": [
-        {
-          "name": "PurePC",
-          "profile": "branzowe",
-          "original_title": "Google potwierdza kradzież kodu Gemini 4 Hydrogen i Carbon. Włamywacz wykorzystał lukę związaną z danymi pracownika",
-          "url": "https://www.purepc.pl/google-kradziez-kodu-gemini-4-hydrogen-gemini-4-carbon-wlamanie"
-        },
-        {
-          "name": "Antyweb",
-          "profile": "branzowe",
-          "original_title": "Ktoś postanowił sprawić sobie nietypowy prezent na święta. Google potwierdza włamanie",
-          "url": "https://antyweb.pl/haker-wykradl-kod-modeli-gemini"
         }
       ]
     }

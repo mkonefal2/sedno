@@ -16,11 +16,14 @@ if str(PIPELINE_DIR) not in sys.path:
 
 import build_edition  # noqa: E402
 from build_edition import (  # noqa: E402
+    _parse_entry_timestamp,
     build_edition_from_articles,
     build_edition_with_stats,
+    classify_noise_reason,
     clean_text,
     cluster_articles,
     fetch_all_articles,
+    fetch_all_articles_with_report,
     filter_noise_articles,
     load_sources,
     select_analyses,
@@ -253,13 +256,26 @@ def test_deterministic_summarizer_picks_representative_by_tier_then_lead_length(
 
 
 def test_filter_noise_articles_drops_trash_and_keeps_news() -> None:
-    noisy = [
+    noisy_keywords = [
         _make_article("A", "Polska", "centrum", "Horoskop dzienny dla wszystkich znaków zodiaku", "Co czeka Cię dziś?", "https://a.pl/1"),
         _make_article("A", "Polska", "centrum", "Prognoza pogody na weekend. Gdzie przejdą burze?", "Lokalne opady.", "https://a.pl/2"),
         _make_article("A", "Polska", "centrum", "Promocje w Biedronce i Lidlu. Gazetka pełna okazji za grosze", "Taniej w dyskoncie.", "https://a.pl/3"),
         _make_article("A", "Polska", "centrum", "Quiz: czy rozpoznasz te filmy z PRL?", "Sprawdź swoją wiedzę.", "https://a.pl/4"),
         _make_article("A", "Polska", "centrum", "Aktorka na ściance nie do poznania. Internauci komentują", "Zobacz zdjęcia.", "https://a.pl/5"),
         _make_article("A", "Polska", "centrum", "Wynik meczu w III lidze. Gdzie obejrzeć transmisję?", "Mecz już dziś.", "https://a.pl/6"),
+        _make_article("A", "Gospodarka", "centrum", "Artykuł sponsorowany: nowa oferta lokat bankowych", "Materiał partnera.", "https://a.pl/7"),
+        _make_article("A", "Tech", "centrum", "Prosty trik na przyspieszenie telefonu. Nie uwierzysz!", "Sprawdź.", "https://a.pl/8"),
+    ]
+    noisy_urls = [
+        _make_article("A", "Polska", "centrum", "Nowa kolekcja jesienna w sklepie", "Opis.", "https://a.pl/sponsorowane/kolekcja"),
+        _make_article("A", "Gospodarka", "centrum", "Sprawdź ofertę na koniec roku", "Opis.", "https://a.pl/artykul-sponsorowany/oferta"),
+        _make_article("A", "Gospodarka", "centrum", "Oferta specjalna w sklepach", "Opis.", "https://a.pl/promocje/oferta"),
+        _make_article("A", "Polska", "centrum", "Jak urządzić małe mieszkanie", "Opis.", "https://a.pl/lifestyle/mieszkanie"),
+        _make_article("A", "Polska", "centrum", "Co czeka Barana w tym tygodniu", "Opis.", "https://a.pl/horoskop/baran"),
+        _make_article("A", "Polska", "centrum", "Temperatura spadnie w nocy", "Opis.", "https://a.pl/pogoda/warszawa"),
+    ]
+    empty_title = [
+        _make_article("A", "Polska", "centrum", "   ", "Lead bez tytułu.", "https://a.pl/empty"),
     ]
     real_news = [
         _make_article(
@@ -280,10 +296,176 @@ def test_filter_noise_articles_drops_trash_and_keeps_news() -> None:
         ),
     ]
 
-    kept, rejected = filter_noise_articles([*noisy, *real_news])
-    assert rejected == len(noisy)
+    kept, reasons = filter_noise_articles([*noisy_keywords, *noisy_urls, *empty_title, *real_news])
+    assert reasons["keyword"] == len(noisy_keywords)
+    assert reasons["url_pattern"] == len(noisy_urls)
+    assert reasons["empty_title"] == 1
     assert len(kept) == len(real_news)
     assert {a.url for a in kept} == {a.url for a in real_news}
+
+
+def test_filter_noise_articles_does_not_overfilter_analysis_leads() -> None:
+    analysis_ok = _make_article(
+        "OSW",
+        "Świat",
+        "branzowe",
+        "Raport o bezpieczeństwie energetycznym Europy Środkowej",
+        "Artykuł sponsorowany nie powinien tego odfiltrować, bo to tylko wzmianka w leadzie analizy.",
+        "https://www.osw.waw.pl/analiza-energetyka",
+        kind="analysis",
+        tier=1,
+    )
+    analysis_bad_url = _make_article(
+        "Portal",
+        "Gospodarka",
+        "branzowe",
+        "Neutralny tytuł analizy",
+        "Normalny lead.",
+        "https://portal.pl/sponsorowane/raport",
+        kind="analysis",
+        tier=1,
+    )
+    analysis_bad_title = _make_article(
+        "Portal",
+        "Gospodarka",
+        "branzowe",
+        "Materiał partnera: ranking funduszy",
+        "Normalny lead.",
+        "https://portal.pl/ranking",
+        kind="analysis",
+        tier=1,
+    )
+
+    assert classify_noise_reason(analysis_ok) is None
+    assert classify_noise_reason(analysis_bad_url) == "url_pattern"
+    assert classify_noise_reason(analysis_bad_title) == "keyword"
+
+
+def test_fetch_all_articles_skips_disabled_and_reports_403_and_bad_xml() -> None:
+    requested_urls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        requested_urls.append(url)
+        if "blocked.example.pl" in url:
+            return httpx.Response(403, text="Forbidden")
+        if "badxml.example.pl" in url:
+            return httpx.Response(
+                200,
+                headers={"content-type": "application/xml"},
+                text="<rss><channel><broken",
+            )
+        rss_xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel><title>OK</title>
+        <item>
+          <title>Nowe dane o eksporcie</title>
+          <link>https://ok.example.pl/eksport</link>
+          <description>Eksport wzrósł w IV kwartale.</description>
+        </item>
+        </channel></rss>"""
+        return httpx.Response(
+            200, headers={"content-type": "application/rss+xml"}, text=rss_xml
+        )
+
+    sources = [
+        SourceConfig(
+            name="Wyłączone",
+            category="Tech",
+            profile="branzowe",
+            kind="analysis",
+            tier=1,
+            rss_url="https://disabled.example.pl/rss.xml",
+            enabled=False,
+        ),
+        SourceConfig(
+            name="Zablokowane 403",
+            category="Gospodarka",
+            profile="branzowe",
+            kind="analysis",
+            tier=1,
+            rss_url="https://blocked.example.pl/rss.xml",
+        ),
+        SourceConfig(
+            name="Zepsuty XML",
+            category="Tech",
+            profile="branzowe",
+            kind="news",
+            tier=2,
+            rss_url="https://badxml.example.pl/rss.xml",
+        ),
+        SourceConfig(
+            name="Działające",
+            category="Gospodarka",
+            profile="centrum",
+            kind="news",
+            tier=1,
+            rss_url="https://ok.example.pl/rss.xml",
+        ),
+    ]
+
+    report = fetch_all_articles_with_report(
+        sources, lookback_hours=48, transport=httpx.MockTransport(handler)
+    )
+    assert "https://disabled.example.pl/rss.xml" not in requested_urls
+    assert report.disabled_feeds == ["Wyłączone"]
+    assert report.ok_feeds == 1
+    assert len(report.failed_feeds) == 2
+    assert any("HTTP 403" in reason for _, reason in report.failed_feeds)
+    assert any("XML" in reason for _, reason in report.failed_feeds)
+    assert len(report.articles) == 1
+    assert report.articles[0].source_name == "Działające"
+
+
+def test_parse_entry_timestamp_handles_iso_rfc2822_and_missing_date() -> None:
+    fallback = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+
+    dt_iso, used_fb = _parse_entry_timestamp(
+        {"published": "2026-12-29T18:30:00Z"}, fallback_utc=fallback
+    )
+    assert used_fb is False
+    assert dt_iso == datetime(2026, 12, 29, 18, 30, tzinfo=timezone.utc)
+
+    dt_rfc, used_fb2 = _parse_entry_timestamp(
+        {"published": "Mon, 28 Dec 2026 13:00:00 +0100"}, fallback_utc=fallback
+    )
+    assert used_fb2 is False
+    assert dt_rfc == datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
+
+    dt_missing, used_fb3 = _parse_entry_timestamp({}, fallback_utc=fallback)
+    assert used_fb3 is True
+    assert dt_missing == fallback
+
+
+def test_build_edition_enforces_freshness_window() -> None:
+    now = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+    fresh_news = _make_article(
+        "PAP", "Polska", "agencja", "Świeży komunikat rządu", "Lead.", "https://pap.pl/fresh", hours_ago=10, tier=1
+    )
+    stale_news = _make_article(
+        "Rp", "Polska", "centrum", "Stary artykuł sprzed trzech dni", "Lead.", "https://rp.pl/stale", hours_ago=80, tier=1
+    )
+    fresh_analysis = _make_article(
+        "OSW", "Świat", "branzowe", "Świeża analiza OSW", "Lead.", "https://www.osw.waw.pl/fresh", hours_ago=40, kind="analysis", tier=1
+    )
+    stale_analysis = _make_article(
+        "PISM", "Świat", "branzowe", "Stara analiza PISM", "Lead.", "https://pism.pl/stale", hours_ago=96, kind="analysis", tier=1
+    )
+
+    edition, stats = build_edition_with_stats(
+        articles=[
+            fresh_news.model_copy(update={"published_at": now - timedelta(hours=10)}),
+            stale_news.model_copy(update={"published_at": now - timedelta(hours=80)}),
+            fresh_analysis.model_copy(update={"published_at": now - timedelta(hours=40)}),
+            stale_analysis.model_copy(update={"published_at": now - timedelta(hours=96)}),
+        ],
+        lookback_hours=48,
+        now=now,
+    )
+    assert stats.filtered_stale == 2
+    assert len(edition.cards) == 1
+    assert edition.cards[0].title == "Świeży komunikat rządu"
+    assert len(edition.analyses) == 1
+    assert edition.analyses[0].title == "Świeża analiza OSW"
 
 
 def test_select_news_clusters_guarantees_category_quotas_including_tech_and_caps_at_4() -> None:

@@ -3,6 +3,7 @@
 # Dozwolone profile: agencja, centrum, liberalne, konserwatywne, branzowe
 # Dozwolone rodzaje (kind): news, analysis
 # Dozwolone poziomy jakości (tier): 1 (agencje/jakościowe/eksperckie), 2 (duże portale/branżowe), 3 (tabloidowe/clickbaitowe)
+# Opcjonalne pole: enabled: true/false (domyślnie true — ustaw false, aby pominąć problematyczny kanał)
 
 sources:
   # --- Polska (13) ---

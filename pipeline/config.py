@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 TIMEZONE = "Europe/Warsaw"
-LOOKBACK_HOURS = 24
+LOOKBACK_HOURS = int(os.getenv("SEDNO_LOOKBACK_HOURS", "48"))
 # Próg podobieństwa kosinusowego skalibrowany dla n-gramów znakowych char_wb (3, 5).
 SIMILARITY_THRESHOLD = float(os.getenv("SEDNO_SIMILARITY_THRESHOLD", "0.32"))
 MAX_CARDS = 12
@@ -24,7 +24,16 @@ TIER_WEIGHTS: dict[int, float] = {
 }
 
 HTTP_TIMEOUT_SECONDS = 10.0
+HTTP_MAX_REDIRECTS = 5
 USER_AGENT = "Mozilla/5.0 (compatible; SednoBot/1.1; +https://sedno-2t1.pages.dev)"
+HTTP_HEADERS: dict[str, str] = {
+    "User-Agent": USER_AGENT,
+    "Accept": (
+        "application/rss+xml, application/atom+xml, "
+        "application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5"
+    ),
+    "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.5",
+}
 
 BASE_DIR = Path(__file__).resolve().parent
 SOURCES_PATH = BASE_DIR / "sources.yaml"
@@ -41,8 +50,46 @@ PROFILE_PRIORITY: dict[str, int] = {
     "konserwatywne": 4,
 }
 
-# Wzorce wykluczające szum i klikbajt jeszcze przed klasteryzacją (case-insensitive).
+# Segmenty ścieżki URL oznaczające treści sponsorowane, lifestyle'owe lub reklamowe.
+NEGATIVE_URL_SEGMENTS: tuple[str, ...] = (
+    "/sponsorowane/",
+    "/sponsorowany/",
+    "/artykul-sponsorowany/",
+    "/material-sponsorowany/",
+    "/materialy-sponsorowane/",
+    "/reklama/",
+    "/promocje/",
+    "/promocja/",
+    "/okazje/",
+    "/zakupy/",
+    "/lifestyle/",
+    "/rozrywka/",
+    "/plotki/",
+    "/showbiz/",
+    "/gwiazdy/",
+    "/horoskop/",
+    "/horoskopy/",
+    "/astrologia/",
+    "/pogoda/",
+    "/quiz/",
+    "/quizy/",
+    "/galerie/",
+    "/galeria/",
+    "/kuchnia/",
+    "/przepisy/",
+    "/uroda/",
+    "/moda/",
+)
+
+# Wzorce wykluczające szum, reklamę i klikbajt jeszcze przed klasteryzacją (case-insensitive).
 NEGATIVE_TITLE_PATTERNS: tuple[str, ...] = (
+    # Materiały sponsorowane, reklamowe i autopromocyjne
+    r"\b(?:artykuł|materiał|tekst|treść)\s+sponsorowan\w*\b",
+    r"\bmateriał\s+partnera\b",
+    r"\bpartnerem\s+(?:artykułu|materiału|tekstu)\b",
+    r"\bautopromocj\w*\b",
+    r"\bkod(?:y|ów)?\s+rabatow\w*\b",
+    r"\bmega\s+wyprzedaż\w*\b",
     # Horoskopy, astrologia, imieniny
     r"\bhoroskop\w*\b",
     r"\bznak\w*\s+zodiaku\b",
@@ -70,7 +117,7 @@ NEGATIVE_TITLE_PATTERNS: tuple[str, ...] = (
     # Promocje w dyskontach i sieciach handlowych
     r"\b(?:biedronk\w*|lidl\w*|dino|kaufland\w*|netto|pepco|action|rossmann\w*|żabk\w*)\b.*\b(?:promocj\w*|wyprzedaż\w*|gazetk\w*|za\s+grosze|taniej|gratis\w*|hit\w*|okazj\w*|rozdaje|kupon\w*)\b",
     r"\b(?:promocj\w*|wyprzedaż\w*|gazetk\w*|hit\w*|okazj\w*|za\s+grosze|gratis\w*|kupon\w*)\b.*\b(?:biedronk\w*|lidl\w*|dino|kaufland\w*|netto|pepco|action|rossmann\w*|żabk\w*)\b",
-    # Quizy, zagadki, galerie i reakcje internetu
+    # Quizy, zagadki, galerie, reakcje internetu i typowy clickbait
     r"\bquiz\w*\b",
     r"\bzagadk\w*\s+(?:optyczn\w*|matematyczn\w*|logiczn\w*)\b",
     r"\bzobacz\s+zdjęci\w*\b",
@@ -78,6 +125,11 @@ NEGATIVE_TITLE_PATTERNS: tuple[str, ...] = (
     r"\binternauci\s+(?:komentuj\w*|nie\s+zostawili|w\s+szoku|grzmi\w*|oszalel\w*|zachwycen\w*)\b",
     r"\bsieć\s+(?:płonie|huczy|komentuje|oszal\w*)\b",
     r"\bnie\s+zgadniesz\b",
+    r"\bnie\s+uwierzysz\b",
+    r"\bmusisz\s+to\s+(?:zobaczyć|wiedzieć)\b",
+    r"\bprosty\s+trik\b",
+    r"\bdomowy\s+sposób\s+na\b",
+    r"\bwystarczy\s+(?:łyżk\w*|szczypt\w*)\b",
     r"\bmemy\s+(?:z|po|o)\b",
     # Wyniki i transmisje pojedynczych meczów / niższych lig
     r"\b(?:II|III|IV|V|[2-5]\.)\s*lig[aię]\b",
@@ -92,11 +144,12 @@ NEGATIVE_TITLE_PATTERNS: tuple[str, ...] = (
     r"\bo\s+której\s+godzinie\s+mecz\b",
 )
 
-# Wzorce sprawdzane również na początku leada (wyłącznie oczywisty szum).
+# Wzorce sprawdzane na początku leada wyłącznie dla kind == "news" (nie dla analiz).
 NEGATIVE_LEAD_PATTERNS: tuple[str, ...] = (
     r"\bhoroskop\s+(?:dzienny|na\s+dziś|na\s+jutro)\b",
     r"\bquiz\s+(?:sprawdź|z|o)\b",
     r"\b(?:zobacz\s+zdjęcia|galeria\s+zdjęć)\b",
+    r"\b(?:artykuł|materiał)\s+sponsorowan\w*\b",
 )
 
 # Podstawowa lista polskich stop-słów (zachowana dla kompatybilności).

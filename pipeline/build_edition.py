@@ -4,15 +4,17 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import email.utils
 import html
 import logging
 import re
 import unicodedata
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 import feedparser
@@ -26,6 +28,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 from config import (
     CATEGORIES_ORDER,
     DEFAULT_OUTPUT_PATH,
+    HTTP_HEADERS,
+    HTTP_MAX_REDIRECTS,
     HTTP_TIMEOUT_SECONDS,
     LOOKBACK_HOURS,
     MAX_ANALYSES,
@@ -34,13 +38,13 @@ from config import (
     MIN_CARDS_PER_CATEGORY,
     NEGATIVE_LEAD_PATTERNS,
     NEGATIVE_TITLE_PATTERNS,
+    NEGATIVE_URL_SEGMENTS,
     NEWS_MAX_CARDS,
     NEXT_EDITION_HOUR,
     PROFILE_PRIORITY,
     SIMILARITY_THRESHOLD,
     SOURCES_PATH,
     TIMEZONE,
-    USER_AGENT,
 )
 from models import (
     AnalysisItem,
@@ -85,6 +89,9 @@ _NEGATIVE_TITLE_RES = tuple(
 _NEGATIVE_LEAD_RES = tuple(
     re.compile(pattern, flags=re.IGNORECASE) for pattern in NEGATIVE_LEAD_PATTERNS
 )
+_NEGATIVE_URL_SEGMENTS_LOWER = tuple(seg.lower() for seg in NEGATIVE_URL_SEGMENTS)
+
+_NOISE_REASON_KEYS = ("url_pattern", "keyword", "empty_title")
 
 
 @dataclass(frozen=True)
@@ -95,6 +102,7 @@ class FetchReport:
     ok_feeds: int
     total_feeds: int
     failed_feeds: list[tuple[str, str]]
+    disabled_feeds: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -103,8 +111,13 @@ class BuildStats:
 
     total_feeds: int
     ok_feeds: int
+    disabled_feeds: int
+    failed_feeds: int
+    lookback_hours: int
     fetched_articles: int
+    filtered_stale: int
     filtered_noise: int
+    noise_by_reason: dict[str, int]
     news_articles: int
     analysis_articles: int
     total_clusters: int
@@ -141,30 +154,85 @@ def clean_text(text: str, is_title: bool = False) -> str:
     return value
 
 
-def is_noise_article(article: RawArticle) -> bool:
-    """Zwraca True, jeśli artykuł pasuje do filtra szumu / treści clickbaitowych."""
-    title_candidates = (article.cleaned_title, article.original_title)
-    for text in title_candidates:
+def classify_noise_reason(article: RawArticle) -> Optional[str]:
+    """Zwraca kategorię powodu odrzucenia ('empty_title', 'url_pattern', 'keyword') lub None.
+
+    Dla źródeł eksperckich (`kind == 'analysis'`) sprawdzamy wyłącznie tytuł i URL,
+    aby nie odrzucać wartościowych tekstów przez pojedynczą wzmiankę w leadzie.
+    """
+    if not article.cleaned_title.strip():
+        return "empty_title"
+
+    url_path = urlparse(article.url).path.lower()
+    if url_path and any(seg in url_path for seg in _NEGATIVE_URL_SEGMENTS_LOWER):
+        return "url_pattern"
+
+    for text in (article.cleaned_title, article.original_title):
         if any(regex.search(text) for regex in _NEGATIVE_TITLE_RES):
-            return True
+            return "keyword"
 
-    lead_prefix = article.cleaned_lead[:200]
-    if lead_prefix and any(regex.search(lead_prefix) for regex in _NEGATIVE_LEAD_RES):
-        return True
+    if article.kind != "analysis":
+        lead_prefix = article.cleaned_lead[:200]
+        if lead_prefix and any(regex.search(lead_prefix) for regex in _NEGATIVE_LEAD_RES):
+            return "keyword"
 
-    return False
+    return None
 
 
-def filter_noise_articles(articles: list[RawArticle]) -> tuple[list[RawArticle], int]:
-    """Odrzuca szum (horoskopy, pogodę lokalną, plotki, dyskonty, quizy, niższe ligi)."""
+def is_noise_article(article: RawArticle) -> bool:
+    """Zwraca True, jeśli artykuł pasuje do filtra szumu."""
+    return classify_noise_reason(article) is not None
+
+
+def filter_noise_articles(
+    articles: list[RawArticle],
+) -> tuple[list[RawArticle], dict[str, int]]:
+    """Odrzuca szum i zwraca `(pozostawione, liczniki_odrzucen_wg_powodu)`."""
     kept: list[RawArticle] = []
-    rejected = 0
+    reasons: dict[str, int] = {key: 0 for key in _NOISE_REASON_KEYS}
+
     for article in articles:
-        if is_noise_article(article):
-            rejected += 1
+        reason = classify_noise_reason(article)
+        if reason is not None:
+            reasons[reason] = reasons.get(reason, 0) + 1
         else:
             kept.append(article)
-    return kept, rejected
+
+    total_rejected = sum(reasons.values())
+    if total_rejected > 0:
+        logger.info(
+            "Filtr szumu odrzucił %d artykułów (url_pattern=%d, keyword=%d, empty_title=%d)",
+            total_rejected,
+            reasons["url_pattern"],
+            reasons["keyword"],
+            reasons["empty_title"],
+        )
+    return kept, reasons
+
+
+def filter_by_freshness(
+    articles: list[RawArticle],
+    now_utc: datetime,
+    lookback_hours: int = LOOKBACK_HOURS,
+) -> tuple[list[RawArticle], int]:
+    """Ogranicza listę artykułów do okna `lookback_hours` godzin względem `now_utc`."""
+    cutoff_utc = now_utc - timedelta(hours=lookback_hours)
+    kept: list[RawArticle] = []
+    stale_count = 0
+
+    for article in articles:
+        published = article.published_at
+        if published.tzinfo is None:
+            published = published.replace(tzinfo=timezone.utc)
+        else:
+            published = published.astimezone(timezone.utc)
+
+        if published < cutoff_utc:
+            stale_count += 1
+        else:
+            kept.append(article)
+
+    return kept, stale_count
 
 
 def _slugify(value: str, fallback: str) -> str:
@@ -180,22 +248,75 @@ def _slugify(value: str, fallback: str) -> str:
     return slug[:64].rstrip("-")
 
 
-def _parse_entry_timestamp(entry: object, fallback_utc: datetime) -> Optional[datetime]:
-    for attr in ("published_parsed", "updated_parsed"):
-        parsed = getattr(entry, attr, None) or (
-            entry.get(attr) if isinstance(entry, dict) else None
-        )
+def _parse_raw_date_string(raw_value: str) -> Optional[datetime]:
+    text = raw_value.strip()
+    if not text:
+        return None
+
+    # RFC 2822 (RSS 2.0, np. "Fri, 25 Dec 2026 13:35:27 GMT" lub "+0100")
+    try:
+        dt = email.utils.parsedate_to_datetime(text)
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except (TypeError, ValueError, IndexError):
+        pass
+
+    # ISO-8601 (Feedburner / Atom / RDF, np. "2026-12-30T09:20:53Z")
+    try:
+        iso_candidate = text[:-1] + "+00:00" if text.endswith("Z") else text
+        dt = datetime.fromisoformat(iso_candidate)
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def _entry_get(entry: object, key: str) -> object:
+    val = getattr(entry, key, None)
+    if val is not None:
+        return val
+    if isinstance(entry, dict):
+        return entry.get(key)
+    return None
+
+
+def _parse_entry_timestamp(
+    entry: object, fallback_utc: datetime
+) -> tuple[datetime, bool]:
+    """Parsuje datę wpisu RSS/Atom/Feedburner; zwraca `(datetime_utc, used_fallback)`."""
+    for attr in ("published_parsed", "updated_parsed", "created_parsed"):
+        parsed = _entry_get(entry, attr)
         if parsed:
             try:
                 ts = calendar.timegm(parsed)
-                return datetime.fromtimestamp(ts, tz=timezone.utc)
+                return datetime.fromtimestamp(ts, tz=timezone.utc), False
             except (OverflowError, ValueError, TypeError):
                 continue
-    return fallback_utc
+
+    for attr in ("published", "updated", "dc_date", "created"):
+        raw = _entry_get(entry, attr)
+        if isinstance(raw, str):
+            dt = _parse_raw_date_string(raw)
+            if dt is not None:
+                return dt, False
+
+    return fallback_utc, True
+
+
+def _format_http_error(exc: Exception) -> str:
+    if isinstance(exc, httpx.HTTPStatusError):
+        return f"HTTP {exc.response.status_code}"
+    if isinstance(exc, httpx.TooManyRedirects):
+        return f"zbyt wiele przekierowań (>{HTTP_MAX_REDIRECTS})"
+    if isinstance(exc, httpx.TimeoutException):
+        return f"timeout ({HTTP_TIMEOUT_SECONDS:.0f}s)"
+    return str(exc) or type(exc).__name__
 
 
 def load_sources(path: Path = SOURCES_PATH) -> list[SourceConfig]:
-    """Wczytuje i waliduje listę kanałów RSS z pliku YAML (w tym kind i tier)."""
+    """Wczytuje i waliduje listę kanałów RSS z pliku YAML (kind, tier, enabled)."""
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict) or "sources" not in raw:
         raise ValueError(f"Plik {path} musi zawierać główny klucz 'sources'.")
@@ -213,20 +334,35 @@ def fetch_feed_articles(
     response = client.get(source.rss_url)
     response.raise_for_status()
 
+    final_url = str(response.url)
+    if final_url.rstrip("/") != source.rss_url.rstrip("/"):
+        logger.debug("Przekierowanie %s -> %s", source.rss_url, final_url)
+
+    content_type = response.headers.get("content-type", "").lower()
     parsed = feedparser.parse(response.content)
-    if parsed.bozo and not parsed.entries:
-        raise ValueError(f"Nieprawidłowy XML RSS ({parsed.bozo_exception})")
+    if not parsed.entries:
+        if parsed.bozo:
+            raise ValueError(f"niepoprawny XML RSS ({parsed.bozo_exception})")
+        if "text/html" in content_type:
+            raise ValueError(f"zwrócono HTML zamiast XML (content-type={content_type})")
 
     articles: list[RawArticle] = []
     seen_urls: set[str] = set()
+    stale_entries = 0
+    missing_date_entries = 0
 
     for entry in parsed.entries:
         url = (entry.get("link") or "").strip()
         if not url or not url.startswith(("http://", "https://")) or url in seen_urls:
             continue
 
-        published_utc = _parse_entry_timestamp(entry, fallback_utc=current_utc)
-        if published_utc is None or published_utc < cutoff_utc:
+        published_utc, used_fallback = _parse_entry_timestamp(
+            entry, fallback_utc=current_utc
+        )
+        if used_fallback:
+            missing_date_entries += 1
+        if published_utc < cutoff_utc:
+            stale_entries += 1
             continue
 
         raw_title = (entry.get("title") or "").strip()
@@ -253,24 +389,50 @@ def fetch_feed_articles(
             )
         )
 
+    if not articles and parsed.entries:
+        logger.info(
+            "Źródło %-26s: 0 w oknie (starszych=%d, brak_daty=%d, url=%s)",
+            source.name,
+            stale_entries,
+            missing_date_entries,
+            final_url,
+        )
+    elif missing_date_entries > 0:
+        logger.debug(
+            "Źródło %s: %d wpisów bez daty (użyto bieżącego czasu UTC)",
+            source.name,
+            missing_date_entries,
+        )
+
     return articles
 
 
 def fetch_all_articles_with_report(
-    sources: list[SourceConfig], lookback_hours: int = LOOKBACK_HOURS
+    sources: list[SourceConfig],
+    lookback_hours: int = LOOKBACK_HOURS,
+    transport: Optional[httpx.BaseTransport] = None,
 ) -> FetchReport:
-    """Pobiera artykuły z ostatnich `lookback_hours` godzin i zwraca raport."""
+    """Pobiera artykuły z ostatnich `lookback_hours` godzin i zwraca raport diagnostyczny."""
     now_utc = datetime.now(timezone.utc)
     cutoff_utc = now_utc - timedelta(hours=lookback_hours)
     collected: list[RawArticle] = []
     ok_feeds = 0
     failed_feeds: list[tuple[str, str]] = []
+    disabled_feeds: list[str] = []
 
-    headers = {"User-Agent": USER_AGENT}
     with httpx.Client(
-        headers=headers, timeout=HTTP_TIMEOUT_SECONDS, follow_redirects=True
+        headers=HTTP_HEADERS,
+        timeout=HTTP_TIMEOUT_SECONDS,
+        follow_redirects=True,
+        max_redirects=HTTP_MAX_REDIRECTS,
+        transport=transport,
     ) as client:
         for source in sources:
+            if not source.enabled:
+                disabled_feeds.append(source.name)
+                logger.info("Pominięto wyłączone źródło %s (enabled=false)", source.name)
+                continue
+
             try:
                 items = fetch_feed_articles(source, cutoff_utc, client, now_utc=now_utc)
                 ok_feeds += 1
@@ -283,35 +445,53 @@ def fetch_all_articles_with_report(
                 )
                 collected.extend(items)
             except Exception as exc:
-                reason = str(exc) or type(exc).__name__
+                reason = _format_http_error(exc)
                 failed_feeds.append((source.name, reason))
-                logger.warning("Pominięto źródło %s (%s)", source.name, reason)
+                logger.warning(
+                    "Błąd źródła %s [%s]: %s", source.name, source.rss_url, reason
+                )
 
     return FetchReport(
         articles=collected,
         ok_feeds=ok_feeds,
         total_feeds=len(sources),
         failed_feeds=failed_feeds,
+        disabled_feeds=disabled_feeds,
     )
 
 
 def fetch_all_articles(
     sources: list[SourceConfig], lookback_hours: int = LOOKBACK_HOURS
 ) -> list[RawArticle]:
-    """Pobiera artykuły z ostatnich `lookback_hours` godzin ze wszystkich kanałów."""
+    """Pobiera artykuły z ostatnich `lookback_hours` godzin ze wszystkich aktywnych kanałów."""
     return fetch_all_articles_with_report(sources, lookback_hours=lookback_hours).articles
 
 
 def check_feeds(sources: list[SourceConfig]) -> int:
     """Sprawdza dostępność wszystkich kanałów RSS z sources.yaml."""
     ok_count = 0
+    skipped_count = 0
     failed: list[tuple[str, str, str]] = []
 
-    headers = {"User-Agent": USER_AGENT}
     with httpx.Client(
-        headers=headers, timeout=HTTP_TIMEOUT_SECONDS, follow_redirects=True
+        headers=HTTP_HEADERS,
+        timeout=HTTP_TIMEOUT_SECONDS,
+        follow_redirects=True,
+        max_redirects=HTTP_MAX_REDIRECTS,
     ) as client:
         for source in sources:
+            if not source.enabled:
+                skipped_count += 1
+                logger.info(
+                    "SKIP [%-10s | %-8s | T%d] %-26s (enabled=false) %s",
+                    source.category,
+                    source.kind,
+                    source.tier,
+                    source.name,
+                    source.rss_url,
+                )
+                continue
+
             try:
                 response = client.get(source.rss_url)
                 if response.status_code != 200:
@@ -320,7 +500,7 @@ def check_feeds(sources: list[SourceConfig]) -> int:
                 entry_count = len(parsed.entries)
                 if entry_count == 0:
                     detail = (
-                        f"0 wpisów ({parsed.bozo_exception})"
+                        f"niepoprawny XML ({parsed.bozo_exception})"
                         if parsed.bozo
                         else "0 wpisów"
                     )
@@ -333,10 +513,10 @@ def check_feeds(sources: list[SourceConfig]) -> int:
                     source.tier,
                     source.name,
                     entry_count,
-                    source.rss_url,
+                    str(response.url),
                 )
             except Exception as exc:
-                reason = str(exc) or type(exc).__name__
+                reason = _format_http_error(exc)
                 failed.append((source.name, source.rss_url, reason))
                 logger.warning(
                     "FAIL [%-10s | %-8s | T%d] %-26s (%s) %s",
@@ -349,8 +529,7 @@ def check_feeds(sources: list[SourceConfig]) -> int:
                 )
 
     print("\n=== Raport sprawdzania kanałów RSS ===")
-    print(f"Działające: {ok_count} / {len(sources)}")
-    print(f"Niedziałające: {len(failed)}")
+    print(f"Działające: {ok_count} | Wyłączone: {skipped_count} | Błędy: {len(failed)}")
     if failed:
         print("Lista problematycznych kanałów:")
         for name, url, reason in failed:
@@ -365,7 +544,6 @@ def _resolve_cluster_category(articles: list[RawArticle]) -> Category:
     if len(tied) == 1:
         return tied[0]
 
-    # Przy remisie decyduje najniższy tier, potem priorytet profilu neutralności.
     best_article = min(
         (a for a in articles if a.category in tied),
         key=lambda a: (a.tier, PROFILE_PRIORITY.get(a.profile, 99)),
@@ -423,7 +601,6 @@ def cluster_articles(
             )
         ]
 
-    # Tytuł ma większą wagę niż lead (powtórzony dwukrotnie w dokumencie).
     corpus = [
         f"{a.cleaned_title} {a.cleaned_title} {a.cleaned_lead}" for a in articles
     ]
@@ -488,14 +665,7 @@ def select_news_clusters(
     max_per_category: int = MAX_CARDS_PER_CATEGORY,
     max_single_source_tier: int = MAX_SINGLE_SOURCE_TIER,
 ) -> list[ArticleCluster]:
-    """Tor 1: wybiera do 12 kart z gwarantowanym min. 2 na kategorię i max 4 na kategorię.
-
-    Przebieg 1: dla każdej z 4 kategorii dobiera min. `min_per_category` kart
-    (najpierw klastry wieloźródłowe, a jeśli brakuje — jednoźródłowe z tier <= 2).
-    Przebieg 2: uzupełnia do `max_cards` najlepszymi pozostałymi klastrami
-    (najpierw wieloźródłowe wg `weighted_score`, potem ewentualnie jednoźródłowe tier <= 2)
-    z twardym limitem `max_per_category` na kategorię.
-    """
+    """Tor 1: wybiera do 12 kart z gwarantowanym min. 2 na kategorię i max 4 na kategorię."""
     selected: list[ArticleCluster] = []
     selected_ids: set[int] = set()
     cat_counts: Counter[Category] = Counter()
@@ -619,20 +789,28 @@ def build_edition_with_stats(
     min_per_category: int = MIN_CARDS_PER_CATEGORY,
     max_per_category: int = MAX_CARDS_PER_CATEGORY,
     max_analyses: int = MAX_ANALYSES,
+    lookback_hours: int = LOOKBACK_HOURS,
     now: Optional[datetime] = None,
     total_feeds: int = 0,
     ok_feeds: int = 0,
+    disabled_feeds: int = 0,
+    failed_feeds: int = 0,
 ) -> tuple[Edition, BuildStats]:
-    """Buduje zwalidowany obiekt `Edition` (Tor 1 + Tor 2) i statystyki."""
+    """Buduje zwalidowany obiekt `Edition` (Tor 1 + Tor 2) i statystyki diagnostyczne."""
     tz = ZoneInfo(TIMEZONE)
     current_local = (now or datetime.now(tz)).astimezone(tz)
+    current_utc = current_local.astimezone(timezone.utc)
     next_morning = (current_local + timedelta(days=1)).replace(
         hour=NEXT_EDITION_HOUR, minute=0, second=0, microsecond=0
     )
 
-    summarizer = DeterministicSummarizer()
-    clean_articles, rejected_noise = filter_noise_articles(articles)
+    fresh_articles, stale_count = filter_by_freshness(
+        articles, now_utc=current_utc, lookback_hours=lookback_hours
+    )
+    clean_articles, noise_reasons = filter_noise_articles(fresh_articles)
+    total_noise = sum(noise_reasons.values())
 
+    summarizer = DeterministicSummarizer()
     news_articles = [a for a in clean_articles if a.kind == "news"]
     analysis_articles = [a for a in clean_articles if a.kind == "analysis"]
 
@@ -723,8 +901,13 @@ def build_edition_with_stats(
     stats = BuildStats(
         total_feeds=total_feeds,
         ok_feeds=ok_feeds,
+        disabled_feeds=disabled_feeds,
+        failed_feeds=failed_feeds,
+        lookback_hours=lookback_hours,
         fetched_articles=len(articles),
-        filtered_noise=rejected_noise,
+        filtered_stale=stale_count,
+        filtered_noise=total_noise,
+        noise_by_reason=noise_reasons,
         news_articles=len(news_articles),
         analysis_articles=len(analysis_articles),
         total_clusters=len(clusters),
@@ -745,6 +928,7 @@ def build_edition_from_articles(
     min_per_category: int = MIN_CARDS_PER_CATEGORY,
     max_per_category: int = MAX_CARDS_PER_CATEGORY,
     max_analyses: int = MAX_ANALYSES,
+    lookback_hours: int = LOOKBACK_HOURS,
     now: Optional[datetime] = None,
 ) -> Edition:
     """Buduje zwalidowany obiekt `Edition` z gotowej listy artykułów."""
@@ -755,6 +939,7 @@ def build_edition_from_articles(
         min_per_category=min_per_category,
         max_per_category=max_per_category,
         max_analyses=max_analyses,
+        lookback_hours=lookback_hours,
         now=now,
     )
     return edition
@@ -822,10 +1007,20 @@ def parse_args() -> argparse.Namespace:
 
 def _print_summary(stats: BuildStats, threshold: float, output_path: Path) -> None:
     cats = ", ".join(f"{cat}: {cnt}" for cat, cnt in stats.cards_by_category.items())
+    noise_breakdown = ", ".join(
+        f"{reason}={cnt}" for reason, cnt in stats.noise_by_reason.items()
+    )
     print("\n=== Podsumowanie generowania wydania Sedno (100% deterministyczne) ===")
-    print(f"Kanały RSS (OK / wszystkie):  {stats.ok_feeds} / {stats.total_feeds}")
+    print(
+        f"Źródła RSS:                   OK={stats.ok_feeds} | wyłączone={stats.disabled_feeds} | błędy={stats.failed_feeds} (razem {stats.total_feeds})"
+    )
+    print(
+        f"Okno świeżości:               {stats.lookback_hours}h (odrzucone starsze={stats.filtered_stale})"
+    )
     print(f"Pobrane artykuły:             {stats.fetched_articles}")
-    print(f"Odrzucone filtrem śmieci:     {stats.filtered_noise}")
+    print(
+        f"Odrzucone filtrem szumu:      {stats.filtered_noise} [{noise_breakdown}]"
+    )
     print(
         f"Podział torów:                news={stats.news_articles} | analysis={stats.analysis_articles}"
     )
@@ -863,8 +1058,11 @@ def main() -> None:
         min_per_category=args.min_per_category,
         max_per_category=args.max_per_category,
         max_analyses=args.max_analyses,
+        lookback_hours=args.lookback_hours,
         total_feeds=report.total_feeds,
         ok_feeds=report.ok_feeds,
+        disabled_feeds=len(report.disabled_feeds),
+        failed_feeds=len(report.failed_feeds),
     )
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

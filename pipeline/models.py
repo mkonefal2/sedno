@@ -61,6 +61,7 @@ class SourceConfig(BaseModel):
     kind: SourceKind
     tier: SourceTier
     rss_url: str = Field(min_length=1)
+    enabled: bool = True
 
     @field_validator("rss_url")
     @classmethod
