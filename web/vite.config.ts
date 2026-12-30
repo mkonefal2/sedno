@@ -30,7 +30,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg}'],
+        globPatterns: ['**/*.{js,css,html}'],
+        cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
             urlPattern: /data\/latest\.json(\?.*)?$/i,
