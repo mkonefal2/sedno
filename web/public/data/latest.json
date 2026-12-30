@@ -1,6 +1,6 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T12:47:31+01:00",
+  "generated_at": "2026-12-30T12:50:48+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
@@ -144,7 +144,7 @@
       "title": "W sklepie w Zamościu znaleziono ciało kobiety z ranami kłutymi",
       "what_happened": "Ofiara i sprawca prawdopodobnie nie znali się, a do zabójstwa miało dojść na tle rabunkowym - to nieoficjalne ustalenia Polsat News w sprawie tragedii w sklepie w Zamościu, gdzie we wtorek znalezione zostały zwłoki kobiety. Jeszcze tego samego dnia policja zatrzymała mężczyznę, który jest podejrzewany w sprawie. Prokuratura prowadzi śledztwo w kierunku zabójstwa w związku z rozbojem.",
       "why_it_matters": null,
-      "source_count": 6,
+      "source_count": 5,
       "sources": [
         {
           "name": "Onet — Wiadomości",
@@ -169,12 +169,6 @@
           "profile": "liberalne",
           "original_title": "Zabójstwo kobiety w Zamościu. Zwłoki znaleziono w sklepie komputerowym",
           "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33198274,zabojstwo-kobiety-w-zamosciu-zwloki-znaleziono-w-sklepie-komputerowym.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "liberalne",
-          "original_title": "Zwłoki kobiety w sklepie, policja zatrzymała 46-latka",
-          "url": "https://tvn24.pl/lublin/zamosc-w-sklepie-znaleziono-zwloki-kobiety-st9410342"
         },
         {
           "name": "Niezależna.pl",
@@ -219,40 +213,6 @@
       ]
     },
     {
-      "id": "swiat-trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu",
-      "category": "Świat",
-      "title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
-      "what_happened": "Na kilka godzin przed rozpoczęciem noworocznego zawieszenia broni Rosja przeprowadziła kolejną falę ataków na Ukrainę. W wyniku nocnych uderzeń na Kijów i obwód kijowski zginęła jedna osoba, a pięć zostało rannych. Ataki na infrastrukturę krytyczną doprowadziły również do rozległych przerw w dostawach energii elektrycznej, obejmujących m.in.",
-      "why_it_matters": null,
-      "source_count": 4,
-      "sources": [
-        {
-          "name": "Polsat News — Świat",
-          "profile": "centrum",
-          "original_title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu/"
-        },
-        {
-          "name": "Defence24",
-          "profile": "branzowe",
-          "original_title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
-          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-pradu"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Atak Rosji na Ukrainę w przeddzień zawieszenia broni. Rakiety spadły też na Kijów",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198200,atak-rosji-na-ukraine-w-przeddzien-zawieszenia-broni-rakiety.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Rosyjski atak tuż przed rozejmem. Są ofiary",
-          "url": "https://tvn24.pl/swiat/ukraina-nocny-atak-na-kijow-tuz-przed-kolejnym-rozejmem-sa-ofiary-st9410254"
-        }
-      ]
-    },
-    {
       "id": "polska-rosja-wzmacnia-siy-w-krolewcu-genera-nato-mowi-o-konkretn",
       "category": "Polska",
       "title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
@@ -287,12 +247,46 @@
       ]
     },
     {
+      "id": "swiat-rosyjski-pocisk-nad-finlandia-byy-szef-wywiadu-mowi-o-mask",
+      "category": "Świat",
+      "title": "Prezydent Finlandii apeluje o zmianę. \"Trzeba rozmawiać z Putinem\"",
+      "what_happened": "Aby zakończyć wojnę Rosji z Ukrainą, trzeba rozmawiać z Władimirem Putinem – powiedział prezydent Finlandii w wywiadzie dla szwedzkiej telewizji publicznej SVT. Podczas rozmowy Alexander Stubb ocenił, że zachowanie rosyjskiego przywódcy, który przeprosił za incydent z pociskiem, który wleciał nad terytorium Finlandii, było nietypowe.",
+      "why_it_matters": null,
+      "source_count": 4,
+      "sources": [
+        {
+          "name": "Onet — Świat",
+          "profile": "centrum",
+          "original_title": "Rosyjski pocisk nad Finlandią. Były szef wywiadu mówi o \"maskirowce\"",
+          "url": "https://wiadomosci.onet.pl/swiat/wladimir-putin-nie-przeprosil-finlandii-za-rosyjski-pocisk-byly-szef-wywiadu-ujawnia/hdj87b3"
+        },
+        {
+          "name": "Polsat News — Świat",
+          "profile": "centrum",
+          "original_title": "Prezydent Finlandii apeluje o zmianę. \"Trzeba rozmawiać z Putinem\"",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-29/prezydent-finlandii-apeluje-o-zmiane-trzeba-rozmawiac-z-putinem/"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "original_title": "Putin próbował rozegrać Finlandię i Polskę? Były szef wywiadu ujawnia szczegóły",
+          "url": "https://www.bankier.pl/wiadomosc/putin-probowal-rozegrac-finlandie-i-polske-byly-szef-wywiadu-ujawnia-szczegoly-9244505.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "liberalne",
+          "original_title": "Były szef wywiadu wojskowego Finlandii: Putin nie przeprosił za incydent z rakietą",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198147,byly-szef-wywiadu-wojskowego-finlandii-putin-nie-przeprosil.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        }
+      ]
+    },
+    {
       "id": "gospodarka-maksymalne-ceny-paliw-na-srode-30-grudnia-tyle-zapaci",
       "category": "Gospodarka",
       "title": "Maksymalne ceny paliw na środę 30 grudnia. Tyle zapłacimy na stacjach",
-      "what_happened": "W środę na stacjach paliw będą obowiązywały nowe ceny maksymalne. Z opublikowanego obwieszczenia ministra energii wynika, że benzyna i olej napędowy będą kosztować tyle samo co we wtorek. To ostatnie dni \"starego\" programu Ceny Paliw Niżej.",
+      "what_happened": "W środę litr benzyny 95 kosztować będzie nie więcej niż 5,92 zł, benzyny 98 – 6,55 zł, a diesla – 6,91 zł – wynika z wtorkowego obwieszczenia ministra energii. Ceny maksymalne nie zmienią się w środę w porównaniu z wtorkiem.",
       "why_it_matters": null,
-      "source_count": 4,
+      "source_count": 3,
       "sources": [
         {
           "name": "Interia — Biznes",
@@ -305,12 +299,6 @@
           "profile": "branzowe",
           "original_title": "Maksymalne ceny paliw w środę. Ile zapłacimy na stacjach?",
           "url": "https://energetyka24.com/surowce/ropa/maksymalne-ceny-paliw-w-srode-ile-zaplacimy-na-stacjach"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "liberalne",
-          "original_title": "Ceny paliw w środę. Ile zapłacimy za tankowanie",
-          "url": "https://tvn24.pl/biznes/pieniadze/ceny-paliw-w-srode-30-grudnia-2026-ile-zaplacimy-za-pb95-pb98-i-on-st9408820"
         },
         {
           "name": "Niezależna.pl",
@@ -326,7 +314,7 @@
       "title": "Zderzenie myśliwców F-16 na lotnisku w USA. Maszyny stanęły w ogniu",
       "what_happened": "Na płycie lotniska Tucson w Arizonie zderzyły się, a następnie zapaliły dwa samoloty F-16 - przekazały amerykańskie siły zbrojne. Piloci bezpiecznie ewakuowali się z myśliwców. Do wypadku doszło w pobliżu bazy lotniczej Gwardii Narodowej.",
       "why_it_matters": null,
-      "source_count": 4,
+      "source_count": 3,
       "sources": [
         {
           "name": "Onet — Świat",
@@ -345,68 +333,6 @@
           "profile": "centrum",
           "original_title": "USA: Dwa myśliwce F-16 zderzyły się na lotnisku",
           "url": "https://www.rmf24.pl/fakty/swiat/news-usa-dwa-mysliwce-f-16-zderzyly-sie-na-lotnisku,nIdn,1032190"
-        },
-        {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Dwa amerykańskie myśliwce F-16 zderzyły się na płycie lotniska w Arizonie",
-          "url": "https://tvn24.pl/swiat/usa-dwa-f-16-zderzyly-sie-na-plycie-lotniska-w-arizonie-st9410213"
-        }
-      ]
-    },
-    {
-      "id": "swiat-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosa-li",
-      "category": "Świat",
-      "title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
-      "what_happened": "Do ośmiu wzrosła liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen w zachodnich Niemczech - podaje Reuters, powołując się na niemiecką straż pożarną. Możliwe, że kolejne osoby znajdują się jeszcze pod gruzami. Ratownicy kontynuują działania.",
-      "why_it_matters": null,
-      "source_count": 3,
-      "sources": [
-        {
-          "name": "Interia — Świat",
-          "profile": "centrum",
-          "original_title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
-          "url": "https://wydarzenia.interia.pl/zagranica/news-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosla-lic,nId,23594436"
-        },
-        {
-          "name": "Onet — Świat",
-          "profile": "centrum",
-          "original_title": "Rośnie liczba ofiar po katastrofie budowlanej w Niemczech. Służby wciąż są na miejscu",
-          "url": "https://wiadomosci.onet.pl/swiat/katastrofa-budowlana-w-leverkusen-rosnie-liczba-ofiar/tsf9zx5"
-        },
-        {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
-          "url": "https://tvn24.pl/swiat/niemcy-wybuch-w-leverkusen-mogl-zostac-wywolany-celowo-st9409969"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-nowy-rekord-w-polskiej-energetyce-takiego-wyniku-jesz",
-      "category": "Gospodarka",
-      "title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
-      "what_happened": "Polskie farmy wiatrowe osiągnęły rekordową moc produkcji energii, co pozwoliło pokryć około 62 proc. krajowego zapotrzebowania na moc. Według ministry klimatu Pauliny Hennig-Kloski rosnąca produkcja energii z wiatru i słońca pozwoli utrzymać ceny prądu dla odbiorców w 2027 roku na niezmienionym poziomie, mimo wysokich cen gazu i napięć na rynkach surowców energetycznych.",
-      "why_it_matters": null,
-      "source_count": 3,
-      "sources": [
-        {
-          "name": "Interia — Biznes",
-          "profile": "centrum",
-          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
-          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
-        },
-        {
-          "name": "Puls Biznesu",
-          "profile": "branzowe",
-          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
-          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "liberalne",
-          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
-          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
         }
       ]
     },
@@ -451,6 +377,50 @@
           "profile": "branzowe",
           "original_title": "Korea Północna bije rekord. Hakerzy ukradli niemal 7 mld dolarów",
           "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/korea-polnocna-bije-rekord-hakerzy-ukradli-niemal-7-mld-dolarow"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-38-z-za-papierowy-list-kurierzy-odpalaja-podwyzki-na",
+      "category": "Gospodarka",
+      "title": "38 zł za papierowy list. Kurierzy odpalają podwyżki na 2027",
+      "what_happened": "Na początku 2027 roku firmy kurierskie zaktualizują swoje cenniki. Nowe stawki wprowadzą m.in. DHL i FedEx, natomiast w drugiej połowie stycznia wzrosną ceny wybranych usług InPost obejmujących przesyłki z Allegro - podaje portal dlahandlu.pl.",
+      "why_it_matters": null,
+      "source_count": 2,
+      "sources": [
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "original_title": "38 zł za papierowy list. Kurierzy odpalają podwyżki na 2027",
+          "url": "https://www.bankier.pl/wiadomosc/nowy-rok-wyzsze-ceny-kurierzy-pokazuja-cenniki-na-2027-9244524.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Spider's Web",
+          "profile": "branzowe",
+          "original_title": "Uwaga. Od stycznia duże podwyżki usług kurierskich",
+          "url": "https://spidersweb.pl/2026/12/ceny-uslug-kurierskich-2027.html"
+        }
+      ]
+    },
+    {
+      "id": "swiat-nocny-atak-rosji-uderzya-tuz-przed-rozpoczeciem-zawieszeni",
+      "category": "Świat",
+      "title": "Nocny atak Rosji. Uderzyła tuż przed rozpoczęciem zawieszenia broni",
+      "what_happened": "Na kilka godzin przed rozpoczęciem noworocznego zawieszenia broni Rosja przeprowadziła kolejną falę ataków na Ukrainę. W wyniku nocnych uderzeń na Kijów i obwód kijowski zginęła jedna osoba, a pięć zostało rannych. Ataki na infrastrukturę krytyczną doprowadziły również do rozległych przerw w dostawach energii elektrycznej, obejmujących m.in.",
+      "why_it_matters": null,
+      "source_count": 2,
+      "sources": [
+        {
+          "name": "Onet — Świat",
+          "profile": "centrum",
+          "original_title": "Nocny atak Rosji. Uderzyła tuż przed rozpoczęciem zawieszenia broni",
+          "url": "https://wiadomosci.onet.pl/swiat/wolodymyr-zelenski-ostrzegal-przed-70-rakietami-w-nocy-rosja-zaatakowala/jycngbq"
+        },
+        {
+          "name": "Defence24",
+          "profile": "branzowe",
+          "original_title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
+          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-pradu"
         }
       ]
     }
