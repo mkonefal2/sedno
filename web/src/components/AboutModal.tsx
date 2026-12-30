@@ -47,7 +47,7 @@ export function AboutModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[520px] max-h-[85vh] overflow-y-auto rounded-2xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border shadow-xl p-6 sm:p-7"
+        className="w-full max-w-[520px] max-h-[85vh] overflow-y-auto rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border shadow-xl p-6 sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -73,23 +73,22 @@ export function AboutModal({
           </button>
         </div>
 
-        <div className="mt-5 space-y-3 text-sm leading-relaxed text-paper-ink/90 dark:text-night-ink/90">
+        <div className="mt-5 space-y-3 text-sm leading-[1.65] text-paper-ink/90 dark:text-night-ink/90">
           <p>
-            Sedno to aplikacja typu <em>finite news</em>. Dostarcza jedno
-            skończone wydanie dziennie (maksymalnie 10 kart), aby można było
-            spokojnie sprawdzić najważniejsze wydarzenia i zamknąć telefon.
+            Sedno to aplikacja typu finite news. Dostarcza jedno skończone
+            wydanie dziennie (maksymalnie 10 kart), aby można było spokojnie
+            sprawdzić najważniejsze wydarzenia i zamknąć telefon.
           </p>
           <p>
-            Nie ma tu nieskończonego scrollowania, algorytmów zaangażowania,
-            powiadomień push, kont użytkowników ani śledzenia czytania. Wydanie
+            Nie ma tu algorytmów zaangażowania, nieskończonego scrollowania,
+            powiadomień, kont użytkowników ani śledzenia czytania. Wydanie
             powstaje wyłącznie z publicznych nagłówków i krótkich leadów RSS
             grupowanych tematycznie według zbieżności treści.
           </p>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl bg-paper-bg/80 dark:bg-night-bg border border-paper-border/80 dark:border-night-border px-4 py-2.5 text-xs text-paper-muted dark:text-night-muted">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-paper-bg/80 dark:bg-night-bg border border-paper-border/80 dark:border-night-border px-4 py-2.5 text-xs text-paper-muted dark:text-night-muted">
           <span>Wydanie: {formatEditionDate(editionDate)}</span>
-          <span aria-hidden="true">·</span>
           <span>
             Tryb:{' '}
             {mode === 'deterministic'
@@ -99,7 +98,7 @@ export function AboutModal({
         </div>
 
         <div className="mt-6">
-          <h3 className="text-xs uppercase tracking-[0.08em] font-semibold text-paper-muted dark:text-night-muted">
+          <h3 className="text-xs font-medium text-paper-muted dark:text-night-muted">
             Monitorowane źródła RSS ({SOURCES_REGISTRY.length})
           </h3>
 
@@ -110,7 +109,7 @@ export function AboutModal({
               );
               return (
                 <div key={category}>
-                  <h4 className="text-xs font-semibold text-paper-ink dark:text-night-ink mb-2">
+                  <h4 className="text-xs font-medium text-paper-ink dark:text-night-ink mb-2">
                     {category}
                   </h4>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -130,7 +129,7 @@ export function AboutModal({
                             {src.name}
                           </a>
                           <span
-                            className={`shrink-0 text-[10px] font-medium px-1.5 py-0.5 rounded-full ${meta.badgeClass}`}
+                            className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded-full ${meta.badgeClass}`}
                           >
                             {meta.label}
                           </span>

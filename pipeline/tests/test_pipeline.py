@@ -17,11 +17,12 @@ from build_edition import (  # noqa: E402
     build_edition_from_articles,
     clean_text,
     cluster_articles,
+    fetch_all_articles,
     load_sources,
     select_top_clusters,
 )
 from config import DEFAULT_OUTPUT_PATH, SOURCES_PATH  # noqa: E402
-from models import ArticleCluster, Edition, RawArticle  # noqa: E402
+from models import ArticleCluster, Edition, RawArticle, SourceConfig  # noqa: E402
 from summarizer import (  # noqa: E402
     DeterministicSummarizer,
     OpenAICompatibleSummarizer,
@@ -260,3 +261,44 @@ def test_sources_yaml_and_mock_latest_json_are_valid() -> None:
     assert 1 <= len(edition.cards) <= 10
     assert all(card.why_it_matters is None for card in edition.cards)
     assert all(card.source_count == len(card.sources) for card in edition.cards)
+
+
+def test_fetch_all_articles_continues_when_single_feed_fails(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import httpx
+
+    import build_edition
+
+    failing_source = SourceConfig(
+        name="Niedostępne źródło",
+        category="Polska",
+        profile="centrum",
+        rss_url="https://broken.example.com/rss.xml",
+    )
+    working_source = SourceConfig(
+        name="Działające źródło",
+        category="Tech",
+        profile="branzowe",
+        rss_url="https://working.example.com/rss.xml",
+    )
+    expected_article = _make_article(
+        "Działające źródło",
+        "Tech",
+        "branzowe",
+        "Nowa wersja biblioteki Python wydana",
+        "Wydano stabilną wersję poprawiającą wydajność parsera.",
+        "https://working.example.com/article-1",
+    )
+
+    def fake_fetch(source: SourceConfig, cutoff_utc, client, now_utc=None):
+        if source.name == failing_source.name:
+            raise httpx.ConnectError("Connection refused")
+        return [expected_article]
+
+    monkeypatch.setattr(build_edition, "fetch_feed_articles", fake_fetch)
+
+    result = fetch_all_articles([failing_source, working_source], lookback_hours=24)
+    assert len(result) == 1
+    assert result[0].source_name == "Działające źródło"
+    assert result[0].url == "https://working.example.com/article-1"

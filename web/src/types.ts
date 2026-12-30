@@ -1,7 +1,5 @@
 export type Category = 'Polska' | 'Świat' | 'Gospodarka' | 'Tech';
 
-export type FilterCategory = 'Wszystkie' | Category;
-
 export type EditorialProfile =
   | 'agencja'
   | 'centrum'
@@ -35,14 +33,6 @@ export interface Edition {
   mode: EditionMode;
   cards: Card[];
 }
-
-export const CATEGORIES: FilterCategory[] = [
-  'Wszystkie',
-  'Polska',
-  'Świat',
-  'Gospodarka',
-  'Tech',
-];
 
 export const PROFILE_META: Record<
   EditorialProfile,

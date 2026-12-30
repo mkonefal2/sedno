@@ -33,13 +33,13 @@ export function SourceProfileBar({ sources }: SourceProfileBarProps) {
 
   return (
     <div aria-label="Rozkład profili redakcyjnych źródeł">
-      <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-paper-bg dark:bg-night-bg gap-[2px]">
+      <div className="flex h-[4px] w-full overflow-hidden rounded-full bg-paper-bg dark:bg-night-bg gap-[2px]">
         {activeProfiles.map((profile) => {
           const widthPct = (counts[profile] / total) * 100;
           return (
             <div
               key={profile}
-              className="h-full transition-all duration-300 first:rounded-l-full last:rounded-r-full"
+              className="h-full transition-all duration-200 first:rounded-l-full last:rounded-r-full"
               style={{
                 width: `${widthPct}%`,
                 backgroundColor: PROFILE_META[profile].color,
@@ -50,7 +50,7 @@ export function SourceProfileBar({ sources }: SourceProfileBarProps) {
         })}
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-paper-muted dark:text-night-muted">
+      <div className="mt-2.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-paper-muted dark:text-night-muted">
         {activeProfiles.map((profile) => (
           <span key={profile} className="inline-flex items-center gap-1.5">
             <span
