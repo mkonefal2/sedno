@@ -112,7 +112,7 @@ export function CompletionScreen({
           <Check className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
         </div>
 
-        <h1 className="font-serif text-3xl lg:text-[36px] leading-[1.15] tracking-[-0.02em] font-medium text-paper-ink dark:text-night-ink">
+        <h1 className="font-serif text-[28px] sm:text-3xl lg:text-[36px] leading-[1.15] tracking-[-0.02em] font-medium text-paper-ink dark:text-night-ink text-pretty">
           To wszystko na dziś. Jesteś na bieżąco.
         </h1>
 
@@ -138,7 +138,7 @@ export function CompletionScreen({
           <button
             type="button"
             onClick={onReviewAgain}
-            className="font-mono text-xs uppercase tracking-[0.12em] text-paper-ink dark:text-night-ink border-b border-paper-ink/40 dark:border-night-ink/40 pb-1 hover:border-paper-accent hover:text-paper-accent dark:hover:border-night-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+            className="font-mono text-xs uppercase tracking-[0.12em] text-paper-ink dark:text-night-ink border-b border-paper-ink/40 dark:border-night-ink/40 py-2.5 px-3 hover:border-paper-accent hover:text-paper-accent dark:hover:border-night-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
           >
             {isFilteredCategory ? '← Wróć do wszystkich faktów' : '← Przejrzyj ponownie'}
           </button>

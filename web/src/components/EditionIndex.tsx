@@ -142,36 +142,50 @@ export function MobileEditionIndex({
 
   if (!isOpen) return null;
 
+  const visitedCount = listProps.cards.filter((card) =>
+    listProps.visitedIds.has(card.id)
+  ).length;
+
   return (
     <div
-      className="lg:hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/45 animate-modal-in"
+      className="lg:hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/45 backdrop-blur-[2px] animate-modal-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="mobile-index-title"
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-[520px] max-h-[82dvh] overflow-y-auto bg-paper-bg dark:bg-night-bg border-t sm:border border-[#DDD8CE] dark:border-[#2A2926] px-5 py-6 safe-bottom"
+        className="w-full sm:max-w-[520px] max-h-[84dvh] flex flex-col overflow-hidden bg-paper-bg dark:bg-night-bg border-t sm:border border-[#DDD8CE] dark:border-[#2A2926] rounded-t-2xl sm:rounded-xl animate-sheet-up sm:animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#DDD8CE] dark:border-[#2A2926]">
-          <h2
-            id="mobile-index-title"
-            className="font-serif text-xl font-medium tracking-[-0.015em] text-paper-ink dark:text-night-ink"
-          >
-            Spis wydania
-          </h2>
+        <div
+          className="sm:hidden shrink-0 mx-auto mt-2.5 mb-1 w-9 h-1 rounded-full bg-[#CFC9BE] dark:bg-[#3A3834]"
+          aria-hidden="true"
+        />
+
+        <div className="shrink-0 flex items-center justify-between gap-4 px-5 pt-3 pb-3.5 border-b border-[#DDD8CE] dark:border-[#2A2926]">
+          <div className="min-w-0">
+            <h2
+              id="mobile-index-title"
+              className="font-serif text-xl font-medium tracking-[-0.015em] text-paper-ink dark:text-night-ink leading-tight"
+            >
+              Spis wydania
+            </h2>
+            <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.1em] tabular-nums text-paper-muted dark:text-night-muted">
+              Przeczytano {visitedCount} z {listProps.cards.length}
+            </p>
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 shrink-0 text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+            className="w-9 h-9 -mr-1.5 rounded-full inline-flex items-center justify-center shrink-0 text-paper-muted hover:text-paper-ink hover:bg-black/[0.04] dark:text-night-muted dark:hover:text-night-ink dark:hover:bg-white/[0.06] active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
             aria-label="Zamknij spis"
           >
             <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-2">
+        <div className="flex-1 overflow-y-auto px-5 pb-6 safe-bottom">
           <IndexList
             {...listProps}
             onSelectCard={(index) => {

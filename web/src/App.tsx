@@ -90,8 +90,15 @@ export function App() {
   const [visitedIds, setVisitedIds] = useState<Set<string>>(() => new Set());
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isIndexOpen, setIsIndexOpen] = useState(false);
+  const [navDirection, setNavDirection] = useState<'next' | 'prev' | 'jump'>('jump');
+  const [dragOffsetX, setDragOffsetX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const touchStateRef = useRef<{
+    startX: number;
+    startY: number;
+    axis: 'undecided' | 'horizontal' | 'vertical';
+  } | null>(null);
   const readingContentRef = useRef<HTMLDivElement | null>(null);
 
   const fetchEdition = useCallback(async () => {
@@ -107,6 +114,7 @@ export function App() {
       setVisitedIds(loadVisitedIds(data.edition_date));
       setIsIndexOpen(false);
       setSelectedCategory('Wszystkie');
+      setNavDirection('jump');
 
       const hashCardId = parseCardIdFromHash(window.location.hash);
       const matchedIdx = hashCardId
@@ -143,6 +151,7 @@ export function App() {
       const idx = edition.cards.findIndex((card) => card.id === hashCardId);
       if (idx >= 0) {
         setSelectedCategory('Wszystkie');
+        setNavDirection('jump');
         setCurrentIndex(idx);
         setReturnedCompleted(false);
         setIsIndexOpen(false);
@@ -247,6 +256,7 @@ export function App() {
   const handleSelectCategory = useCallback(
     (category: SelectedCategory) => {
       setSelectedCategory(category);
+      setNavDirection('jump');
       setCurrentIndex(0);
       setReturnedCompleted(false);
       setIsIndexOpen(false);
@@ -259,6 +269,7 @@ export function App() {
   const handleSelectCard = useCallback(
     (index: number) => {
       if (index < 0 || index >= totalCards) return;
+      setNavDirection('jump');
       setCurrentIndex(index);
       setReturnedCompleted(false);
       setIsIndexOpen(false);
@@ -270,12 +281,14 @@ export function App() {
 
   const goNext = useCallback(() => {
     if (totalCards === 0) return;
+    setNavDirection('next');
     setCurrentIndex((prev) => (prev >= totalCards ? prev : prev + 1));
     clearCardHash();
     scrollTopInstant();
   }, [totalCards, clearCardHash, scrollTopInstant]);
 
   const goPrev = useCallback(() => {
+    setNavDirection('prev');
     setCurrentIndex((prev) => (prev <= 0 || prev >= totalCards ? prev : prev - 1));
     clearCardHash();
     scrollTopInstant();
@@ -286,6 +299,7 @@ export function App() {
       saveCompleted(edition.edition_date, false);
     }
     setSelectedCategory('Wszystkie');
+    setNavDirection('jump');
     setCurrentIndex(0);
     setReturnedCompleted(false);
     setIsIndexOpen(false);
@@ -326,27 +340,73 @@ export function App() {
   const handleTouchStart = useCallback(
     (event: TouchEvent<HTMLElement>) => {
       if (isAboutOpen || isIndexOpen || isCompleted || event.touches.length !== 1) {
-        touchStartRef.current = null;
+        touchStateRef.current = null;
         return;
       }
       const touch = event.touches[0];
-      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+      if (touch.clientX < 18 || touch.clientX > window.innerWidth - 18) {
+        touchStateRef.current = null;
+        return;
+      }
+      touchStateRef.current = {
+        startX: touch.clientX,
+        startY: touch.clientY,
+        axis: 'undecided',
+      };
+      setIsDragging(false);
+      setDragOffsetX(0);
     },
     [isAboutOpen, isIndexOpen, isCompleted]
   );
 
-  const handleTouchMove = useCallback((event: TouchEvent<HTMLElement>) => {
-    if (event.touches.length !== 1) {
-      touchStartRef.current = null;
-    }
+  const handleTouchMove = useCallback(
+    (event: TouchEvent<HTMLElement>) => {
+      const state = touchStateRef.current;
+      if (!state || event.touches.length !== 1) {
+        touchStateRef.current = null;
+        setIsDragging(false);
+        setDragOffsetX(0);
+        return;
+      }
+      const touch = event.touches[0];
+      const dx = touch.clientX - state.startX;
+      const dy = touch.clientY - state.startY;
+
+      if (state.axis === 'undecided') {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+          return;
+        }
+        state.axis = Math.abs(dx) > Math.abs(dy) * 1.25 ? 'horizontal' : 'vertical';
+        if (state.axis === 'horizontal') {
+          setIsDragging(true);
+        }
+      }
+
+      if (state.axis === 'horizontal') {
+        const clamped =
+          dx > 0 && currentIndex === 0
+            ? Math.min(24, dx * 0.14)
+            : Math.max(-72, Math.min(72, dx * 0.36));
+        setDragOffsetX(clamped);
+      }
+    },
+    [currentIndex]
+  );
+
+  const handleTouchCancel = useCallback(() => {
+    touchStateRef.current = null;
+    setIsDragging(false);
+    setDragOffsetX(0);
   }, []);
 
   const handleTouchEnd = useCallback(
     (event: TouchEvent<HTMLElement>) => {
-      const start = touchStartRef.current;
-      touchStartRef.current = null;
+      const state = touchStateRef.current;
+      touchStateRef.current = null;
+      setIsDragging(false);
+      setDragOffsetX(0);
       if (
-        !start ||
+        !state ||
         isAboutOpen ||
         isIndexOpen ||
         isCompleted ||
@@ -356,13 +416,16 @@ export function App() {
       }
 
       const touch = event.changedTouches[0];
-      const dx = touch.clientX - start.x;
-      const dy = touch.clientY - start.y;
+      const dx = touch.clientX - state.startX;
+      const dy = touch.clientY - state.startY;
 
-      if (
-        Math.abs(dx) >= SWIPE_THRESHOLD_PX &&
-        Math.abs(dx) > Math.abs(dy) * SWIPE_AXIS_RATIO
-      ) {
+      const isHorizontalSwipe =
+        state.axis === 'horizontal'
+          ? Math.abs(dx) >= SWIPE_THRESHOLD_PX
+          : Math.abs(dx) >= SWIPE_THRESHOLD_PX &&
+            Math.abs(dx) > Math.abs(dy) * SWIPE_AXIS_RATIO;
+
+      if (isHorizontalSwipe) {
         if (dx < 0) {
           goNext();
         } else {
@@ -427,11 +490,10 @@ export function App() {
         onToggleTheme={toggleTheme}
         onToggleFontSize={toggleFontSize}
         onOpenAbout={() => setIsAboutOpen(true)}
-        onOpenIndex={totalCards > 0 ? () => setIsIndexOpen(true) : undefined}
         onBrandClick={handleReviewAgain}
       />
 
-      <main className="flex-1 w-full max-w-[1480px] mx-auto px-5 sm:px-6 lg:px-8 py-5 lg:py-8 flex flex-col">
+      <main className="flex-1 w-full max-w-[1480px] mx-auto px-5 sm:px-6 lg:px-8 pt-2 pb-6 sm:py-5 lg:py-8 flex flex-col">
         {isStaleEdition && (
           <div
             role="status"
@@ -463,14 +525,14 @@ export function App() {
             className={[
               'flex-1 flex flex-col transition-opacity duration-500 ease-out',
               isCompleted
-                ? 'max-h-[calc(100dvh-156px)] overflow-hidden pointer-events-none select-none opacity-45'
+                ? 'max-h-[calc(100dvh-136px)] lg:max-h-[calc(100dvh-156px)] overflow-hidden pointer-events-none select-none opacity-45'
                 : 'opacity-100',
             ].join(' ')}
           >
             {availableCategories.length > 1 && (
               <nav
                 aria-label="Filtr kategorii"
-                className="mb-6 lg:mb-8 flex items-center gap-6 sm:gap-8 overflow-x-auto border-b border-[#DDD8CE] dark:border-[#2A2926]"
+                className="mb-4 sm:mb-6 lg:mb-8 -mx-5 px-5 sm:mx-0 sm:px-0 flex items-center gap-4 sm:gap-7 overflow-x-auto overflow-y-hidden no-scrollbar shadow-[inset_0_-1px_0_0_#DDD8CE] dark:shadow-[inset_0_-1px_0_0_#2A2926]"
               >
                 {cardTabs.map((category) => {
                   const isActive = selectedCategory === category;
@@ -486,7 +548,7 @@ export function App() {
                       onClick={() => handleSelectCategory(category)}
                       aria-current={isActive ? 'true' : undefined}
                       className={[
-                        'shrink-0 pb-3 -mb-px text-[13px] transition-colors border-b-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent',
+                        'shrink-0 py-2.5 text-[13px] transition-colors border-b-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent',
                         isActive
                           ? 'border-paper-accent dark:border-night-accent font-medium text-paper-ink dark:text-night-ink'
                           : 'border-transparent text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink',
@@ -530,15 +592,33 @@ export function App() {
                   onTouchStart={handleTouchStart}
                   onTouchMove={handleTouchMove}
                   onTouchEnd={handleTouchEnd}
+                  onTouchCancel={handleTouchCancel}
                 >
                   {displayedCard && (
                     <>
-                      <NewsCard
-                        key={displayedCard.id}
-                        card={displayedCard}
-                        index={displayedIndex}
-                        total={totalCards}
-                      />
+                      <div
+                        className={
+                          isDragging
+                            ? 'will-change-transform'
+                            : 'transition-transform duration-200 ease-out'
+                        }
+                        style={
+                          dragOffsetX !== 0
+                            ? {
+                                transform: `translate3d(${dragOffsetX}px, 0, 0)`,
+                                opacity: Math.max(0.72, 1 - Math.abs(dragOffsetX) / 260),
+                              }
+                            : undefined
+                        }
+                      >
+                        <NewsCard
+                          key={displayedCard.id}
+                          card={displayedCard}
+                          index={displayedIndex}
+                          total={totalCards}
+                          direction={navDirection}
+                        />
+                      </div>
 
                       <div className="hidden lg:flex mt-10 pt-6 border-t border-[#DDD8CE] dark:border-[#2A2926] items-center justify-between gap-4">
                         <button
@@ -584,10 +664,13 @@ export function App() {
 
       {!isCompleted && totalCards > 0 && (
         <BottomNav
+          currentIndex={currentIndex}
+          totalCards={totalCards}
           canPrev={currentIndex > 0}
           isLastCard={isLastCard}
           onPrev={goPrev}
           onNext={goNext}
+          onOpenIndex={() => setIsIndexOpen(true)}
         />
       )}
 

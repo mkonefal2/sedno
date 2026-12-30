@@ -61,7 +61,7 @@ export function SourceProfileBar({
 
   return (
     <div aria-label="Rozkład typów źródeł">
-      <div className="flex h-[3px] w-full overflow-hidden bg-[#E6E2D8] dark:bg-[#2A2926] gap-[2px]">
+      <div className="flex h-[4px] w-full rounded-full overflow-hidden bg-[#E6E2D8] dark:bg-[#2A2926] gap-[2px]">
         {activeProfiles.map((profile) => {
           const widthPct = (counts[profile] / total) * 100;
           return (
@@ -78,11 +78,11 @@ export function SourceProfileBar({
         })}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.08em] tabular-nums text-paper-muted dark:text-night-muted">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] tabular-nums text-paper-muted dark:text-night-muted">
         {activeProfiles.map((profile) => (
           <span key={profile} className="inline-flex items-center gap-1.5">
             <span
-              className="w-1.5 h-1.5 shrink-0"
+              className="w-1.5 h-1.5 rounded-full shrink-0"
               style={{ backgroundColor: PROFILE_META[profile].color }}
               aria-hidden="true"
             />

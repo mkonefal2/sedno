@@ -1,7 +1,11 @@
-import { Info, List, Moon, Sun } from 'lucide-react';
+import { Info, Moon, Sun } from 'lucide-react';
 import { FontSize } from '../hooks/useFontSize';
 import { Theme } from '../hooks/useTheme';
-import { formatEditionDate, formatEditionTime } from '../utils/formatDate';
+import {
+  formatEditionDate,
+  formatEditionDateCompact,
+  formatEditionTime,
+} from '../utils/formatDate';
 
 interface HeaderProps {
   editionDate: string;
@@ -14,7 +18,6 @@ interface HeaderProps {
   onToggleTheme: () => void;
   onToggleFontSize: () => void;
   onOpenAbout: () => void;
-  onOpenIndex?: () => void;
   onBrandClick: () => void;
 }
 
@@ -29,7 +32,6 @@ export function Header({
   onToggleTheme,
   onToggleFontSize,
   onOpenAbout,
-  onOpenIndex,
   onBrandClick,
 }: HeaderProps) {
   const displayStep =
@@ -41,47 +43,36 @@ export function Header({
   return (
     <header className="sticky top-0 lg:static z-30 w-full bg-paper-bg/95 dark:bg-night-bg/95 lg:bg-paper-bg lg:dark:bg-night-bg backdrop-blur-sm lg:backdrop-blur-none safe-top">
       <div className="max-w-[1480px] mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="h-14 lg:h-[72px] flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 sm:gap-5 min-w-0">
+        <div className="h-[52px] sm:h-14 lg:h-[72px] flex items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-5 min-w-0">
             <button
               type="button"
               onClick={onBrandClick}
-              className="shrink-0 font-mono uppercase font-semibold tracking-[0.35em] mr-[-0.35em] text-lg sm:text-xl leading-none text-paper-ink dark:text-night-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+              className="shrink-0 font-mono uppercase font-semibold tracking-[0.35em] mr-[-0.35em] text-[17px] sm:text-xl leading-none text-paper-ink dark:text-night-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
               title="Wróć do pierwszej depeszy"
             >
               SEDNO
             </button>
             <time
               dateTime={generatedAt || editionDate}
-              className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted truncate"
+              className="font-mono text-[10.5px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.12em] text-paper-muted dark:text-night-muted truncate"
             >
-              {formatEditionDate(editionDate)}
-              {generatedTime && (
-                <>
-                  <span className="hidden sm:inline"> · stan na {generatedTime}</span>
-                  <span className="sm:hidden"> · {generatedTime}</span>
-                </>
-              )}
+              <span className="sm:hidden">
+                {formatEditionDateCompact(editionDate)}
+                {generatedTime ? ` · ${generatedTime}` : ''}
+              </span>
+              <span className="hidden sm:inline">
+                {formatEditionDate(editionDate)}
+                {generatedTime ? ` · stan na ${generatedTime}` : ''}
+              </span>
             </time>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
             {showCardControls && (
-              <span className="hidden sm:inline font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] tabular-nums text-paper-muted dark:text-night-muted">
+              <span className="hidden sm:inline sm:mr-2 font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] tabular-nums text-paper-muted dark:text-night-muted">
                 {String(displayStep).padStart(2, '0')} / {String(totalCards).padStart(2, '0')}
               </span>
-            )}
-
-            {showCardControls && onOpenIndex && (
-              <button
-                type="button"
-                onClick={onOpenIndex}
-                className="hidden sm:inline-flex lg:hidden items-center gap-1.5 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
-                aria-label="Otwórz spis wydania"
-              >
-                <List className="w-[15px] h-[15px]" strokeWidth={1.75} aria-hidden="true" />
-                <span>Spis</span>
-              </button>
             )}
 
             <button
@@ -91,7 +82,7 @@ export function Header({
               aria-label={fontSize === 'large' ? 'Zmniejsz rozmiar tekstu' : 'Powiększ rozmiar tekstu'}
               title={fontSize === 'large' ? 'Standardowy rozmiar tekstu' : 'Większy rozmiar tekstu'}
               className={[
-                'px-1.5 py-1 font-mono text-[12px] font-semibold leading-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent',
+                'h-9 min-w-[36px] px-2.5 rounded-full inline-flex items-center justify-center font-mono text-[12px] font-semibold leading-none hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent',
                 fontSize === 'large'
                   ? 'text-paper-accent dark:text-night-accent'
                   : 'text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink',
@@ -103,7 +94,7 @@ export function Header({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-1.5 text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+              className="w-9 h-9 rounded-full inline-flex items-center justify-center text-paper-muted hover:text-paper-ink hover:bg-black/[0.04] dark:text-night-muted dark:hover:text-night-ink dark:hover:bg-white/[0.06] active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
               aria-label={theme === 'light' ? 'Włącz tryb ciemny' : 'Włącz tryb jasny'}
               title={theme === 'light' ? 'Tryb ciemny' : 'Tryb jasny'}
             >
@@ -117,7 +108,7 @@ export function Header({
             <button
               type="button"
               onClick={onOpenAbout}
-              className="p-1.5 text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+              className="w-9 h-9 -mr-1.5 rounded-full inline-flex items-center justify-center text-paper-muted hover:text-paper-ink hover:bg-black/[0.04] dark:text-night-muted dark:hover:text-night-ink dark:hover:bg-white/[0.06] active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
               aria-label="O aplikacji"
               title="O aplikacji"
             >
@@ -146,27 +137,6 @@ export function Header({
             className="border-t border-b border-[#1C1B19] dark:border-[#EAE6DF]/80 h-[4px]"
             aria-hidden="true"
           />
-        )}
-
-        {showCardControls && (
-          <div className="sm:hidden pt-1.5 pb-1 flex items-center justify-between gap-3">
-            {onOpenIndex ? (
-              <button
-                type="button"
-                onClick={onOpenIndex}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted hover:text-paper-accent dark:text-night-muted dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
-                aria-label="Otwórz spis wydania"
-              >
-                <List className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>Spis</span>
-              </button>
-            ) : (
-              <span />
-            )}
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] tabular-nums text-paper-muted dark:text-night-muted">
-              {String(displayStep).padStart(2, '0')} / {String(totalCards).padStart(2, '0')}
-            </span>
-          </div>
         )}
       </div>
     </header>

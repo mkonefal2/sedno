@@ -17,9 +17,15 @@ interface NewsCardProps {
   card: Card;
   index: number;
   total: number;
+  direction?: 'next' | 'prev' | 'jump';
 }
 
-export function NewsCard({ card, index, total }: NewsCardProps) {
+export function NewsCard({
+  card,
+  index,
+  total,
+  direction = 'jump',
+}: NewsCardProps) {
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
@@ -80,14 +86,20 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
     typeof card.publisher_count === 'number' &&
     card.publisher_count > 0 &&
     card.publisher_count < card.source_count;
-  const sourcesButtonLabel = hasDistinctPublisherCount
-    ? `Źródła (${card.source_count}, w tym ${formatPublisherCount(card.publisher_count!)}) — zobacz różne ujęcia`
-    : `Źródła (${card.source_count}) — zobacz różne ujęcia`;
+  const sourcesSubtitle = hasDistinctPublisherCount
+    ? `${formatPublisherCount(card.publisher_count!)} · zobacz różne ujęcia`
+    : 'Zobacz różne ujęcia tematu';
+  const enterAnimClass =
+    direction === 'next'
+      ? 'animate-card-next'
+      : direction === 'prev'
+        ? 'animate-card-prev'
+        : 'animate-card-fade';
 
   return (
-    <article className="animate-card-fade py-2 lg:py-0">
+    <article className={`${enterAnimClass} py-1 lg:py-0`}>
       <div className="flex items-center justify-between gap-3 font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] tabular-nums">
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <span className="text-paper-muted dark:text-night-muted">
             {numberLabel}
           </span>
@@ -96,11 +108,11 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
           </span>
         </div>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
           <button
             type="button"
             onClick={() => void handleShare()}
-            className="inline-flex items-center gap-1.5 text-paper-muted hover:text-paper-accent dark:text-night-muted dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+            className="inline-flex items-center gap-1.5 -mr-2 px-2 py-1.5 rounded-full text-paper-muted hover:text-paper-accent active:bg-black/[0.05] dark:text-night-muted dark:hover:text-night-accent dark:active:bg-white/[0.07] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
             aria-label="Udostępnij tę depeszę"
             title="Udostępnij tę depeszę"
           >
@@ -123,24 +135,31 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
         </div>
       </div>
 
-      <h1 className="sedno-card-title mt-4 lg:mt-5 font-serif text-3xl lg:text-[36px] leading-[1.15] tracking-[-0.02em] font-medium text-paper-ink dark:text-night-ink">
+      <h1 className="sedno-card-title mt-3 sm:mt-4 lg:mt-5 font-serif text-[26px] sm:text-[31px] lg:text-[36px] leading-[1.18] lg:leading-[1.15] tracking-[-0.02em] font-medium text-paper-ink dark:text-night-ink text-pretty">
         {card.title}
       </h1>
 
-      <p className="sedno-card-body mt-5 lg:mt-6 text-[17px] lg:text-[18px] leading-[1.7] text-[#2C2A26] dark:text-[#D4D0C8] max-w-[65ch]">
+      <p className="sedno-card-body mt-4 sm:mt-5 lg:mt-6 text-[16.5px] sm:text-[17.5px] lg:text-[18px] leading-[1.68] lg:leading-[1.7] text-[#2C2A26] dark:text-[#D4D0C8] max-w-[65ch] text-pretty">
         {card.what_happened}
       </p>
 
-      <div className="mt-8 lg:mt-10 pt-6 border-t border-[#DDD8CE] dark:border-[#2A2926]">
+      <div className="mt-7 sm:mt-8 lg:mt-10 pt-5 sm:pt-6 border-t border-[#DDD8CE] dark:border-[#2A2926]">
         <SourceProfileBar sources={card.sources} />
 
         <button
           type="button"
           onClick={() => setSourcesOpen((prev) => !prev)}
           aria-expanded={sourcesOpen}
-          className="mt-5 w-full flex items-center justify-between gap-2 text-left font-mono text-xs uppercase tracking-[0.1em] text-paper-ink dark:text-night-ink hover:text-paper-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent py-1"
+          className="mt-4 w-full flex items-center justify-between gap-3 text-left py-2.5 px-3 -mx-3 sm:mx-0 sm:px-0 rounded-xl sm:rounded-none active:bg-black/[0.035] dark:active:bg-white/[0.04] transition-colors group focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
         >
-          <span>{sourcesButtonLabel}</span>
+          <div className="min-w-0">
+            <span className="block font-mono text-xs uppercase tracking-[0.1em] font-medium text-paper-ink dark:text-night-ink group-hover:text-paper-accent dark:group-hover:text-night-accent transition-colors">
+              Źródła ({card.source_count})
+            </span>
+            <span className="mt-0.5 block text-[12.5px] leading-[1.4] text-paper-muted dark:text-night-muted">
+              {sourcesSubtitle}
+            </span>
+          </div>
           <ChevronDown
             className={[
               'w-4 h-4 shrink-0 text-paper-muted dark:text-night-muted transition-transform duration-200',
@@ -151,7 +170,7 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
         </button>
 
         {sourcesOpen && (
-          <ul className="mt-4 border-t border-[#DDD8CE]/80 dark:border-[#2A2926] divide-y divide-[#DDD8CE]/70 dark:divide-[#2A2926] animate-card-fade">
+          <ul className="mt-3 border-t border-[#DDD8CE]/80 dark:border-[#2A2926] divide-y divide-[#DDD8CE]/70 dark:divide-[#2A2926] animate-card-fade">
             {card.sources.map((source, idx) => {
               const profileMeta = getProfileMeta(source.profile);
               const showPublisher =
@@ -159,19 +178,19 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
                 source.publisher_group!.trim().toLowerCase() !==
                   source.name.trim().toLowerCase();
               return (
-                <li key={`${source.url}-${idx}`} className="py-3.5">
+                <li key={`${source.url}-${idx}`} className="py-2.5">
                   <a
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+                    className="group block rounded-lg -mx-2 px-2 py-1 active:bg-black/[0.03] dark:active:bg-white/[0.04] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 min-w-0">
                         <span className="text-[13px] font-medium text-paper-ink dark:text-night-ink group-hover:text-paper-accent dark:group-hover:text-night-accent transition-colors truncate">
                           {source.name}
                         </span>
-                        <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-paper-muted dark:text-night-muted">
+                        <span className="shrink-0 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] text-paper-muted dark:text-night-muted">
                           {profileMeta.label}
                           {showPublisher ? ` · ${source.publisher_group}` : ''}
                         </span>
