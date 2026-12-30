@@ -40,25 +40,25 @@ export function AboutModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px] animate-modal-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 animate-modal-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="about-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[520px] max-h-[85vh] overflow-y-auto rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border shadow-xl p-6 sm:p-7"
+        className="w-full max-w-[540px] max-h-[85vh] overflow-y-auto bg-paper-bg dark:bg-night-bg border border-[#DDD8CE] dark:border-[#2A2926] p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#DDD8CE] dark:border-[#2A2926]">
           <div>
             <h2
               id="about-modal-title"
-              className="font-serif text-2xl font-medium text-paper-ink dark:text-night-ink"
+              className="font-serif text-2xl font-medium tracking-[-0.015em] text-paper-ink dark:text-night-ink"
             >
               O aplikacji Sedno
             </h2>
-            <p className="mt-1 text-sm text-paper-accent dark:text-night-accent font-medium">
+            <p className="mt-1.5 text-sm text-paper-accent dark:text-night-accent font-medium">
               Sedno — 10 faktów rano. Bez scrollowania.
             </p>
           </div>
@@ -66,18 +66,18 @@ export function AboutModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-full border border-paper-border dark:border-night-border text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+            className="p-1.5 shrink-0 text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
             aria-label="Zamknij"
           >
-            <X className="w-4 h-4" aria-hidden="true" />
+            <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="mt-5 space-y-3 text-sm leading-[1.65] text-paper-ink/90 dark:text-night-ink/90">
+        <div className="mt-5 space-y-3 text-[15px] leading-[1.68] text-[#2C2A26] dark:text-[#D4D0C8]">
           <p>
             Sedno to aplikacja typu finite news. Dostarcza jedno skończone
-            wydanie dziennie (maksymalnie 10 kart), aby można było spokojnie
-            sprawdzić najważniejsze wydarzenia i zamknąć telefon.
+            wydanie dziennie, aby można było spokojnie sprawdzić najważniejsze
+            wydarzenia i zamknąć telefon.
           </p>
           <p>
             Nie ma tu algorytmów zaangażowania, nieskończonego scrollowania,
@@ -87,7 +87,7 @@ export function AboutModal({
           </p>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-paper-bg/80 dark:bg-night-bg border border-paper-border/80 dark:border-night-border px-4 py-2.5 text-xs text-paper-muted dark:text-night-muted">
+        <div className="mt-5 py-3 border-t border-b border-[#DDD8CE] dark:border-[#2A2926] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-paper-muted dark:text-night-muted">
           <span>Wydanie: {formatEditionDate(editionDate)}</span>
           <span>
             Tryb:{' '}
@@ -98,27 +98,27 @@ export function AboutModal({
         </div>
 
         <div className="mt-6">
-          <h3 className="text-xs font-medium text-paper-muted dark:text-night-muted">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted">
             Monitorowane źródła RSS ({SOURCES_REGISTRY.length})
           </h3>
 
-          <div className="mt-3 space-y-4">
+          <div className="mt-4 space-y-5">
             {CATEGORY_LIST.map((category) => {
               const items = SOURCES_REGISTRY.filter(
                 (src) => src.category === category
               );
               return (
                 <div key={category}>
-                  <h4 className="text-xs font-medium text-paper-ink dark:text-night-ink mb-2">
+                  <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-accent dark:text-night-accent mb-2">
                     {category}
                   </h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  <ul className="divide-y divide-[#DDD8CE]/70 dark:divide-[#2A2926] border-t border-b border-[#DDD8CE]/70 dark:border-[#2A2926]">
                     {items.map((src) => {
                       const meta = PROFILE_META[src.profile];
                       return (
                         <li
                           key={src.name}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-paper-border/70 dark:border-night-border px-2.5 py-1.5 text-xs"
+                          className="flex items-center justify-between gap-3 py-2 text-[13px]"
                         >
                           <a
                             href={src.url}
@@ -128,9 +128,7 @@ export function AboutModal({
                           >
                             {src.name}
                           </a>
-                          <span
-                            className={`shrink-0 text-[10px] px-1.5 py-0.5 rounded-full ${meta.badgeClass}`}
-                          >
+                          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] text-paper-muted dark:text-night-muted">
                             {meta.label}
                           </span>
                         </li>

@@ -38,7 +38,7 @@ export function SourceProfileBar({
   if (compact) {
     return (
       <div
-        className="w-12 h-[4px] shrink-0 overflow-hidden rounded-full bg-paper-bg dark:bg-night-bg flex gap-[1.5px]"
+        className="w-12 h-[3px] shrink-0 overflow-hidden bg-[#E6E2D8] dark:bg-[#2A2926] flex gap-[2px]"
         aria-hidden="true"
       >
         {activeProfiles.map((profile) => {
@@ -46,7 +46,7 @@ export function SourceProfileBar({
           return (
             <div
               key={profile}
-              className="h-full first:rounded-l-full last:rounded-r-full"
+              className="h-full"
               style={{
                 width: `${widthPct}%`,
                 backgroundColor: PROFILE_META[profile].color,
@@ -60,13 +60,13 @@ export function SourceProfileBar({
 
   return (
     <div aria-label="Rozkład profili redakcyjnych źródeł">
-      <div className="flex h-[4px] w-full overflow-hidden rounded-full bg-paper-bg dark:bg-night-bg gap-[2px]">
+      <div className="flex h-[3px] w-full overflow-hidden bg-[#E6E2D8] dark:bg-[#2A2926] gap-[2px]">
         {activeProfiles.map((profile) => {
           const widthPct = (counts[profile] / total) * 100;
           return (
             <div
               key={profile}
-              className="h-full transition-all duration-200 first:rounded-l-full last:rounded-r-full"
+              className="h-full transition-all duration-200"
               style={{
                 width: `${widthPct}%`,
                 backgroundColor: PROFILE_META[profile].color,
@@ -77,16 +77,16 @@ export function SourceProfileBar({
         })}
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] text-paper-muted dark:text-night-muted">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] uppercase tracking-[0.08em] tabular-nums text-paper-muted dark:text-night-muted">
         {activeProfiles.map((profile) => (
           <span key={profile} className="inline-flex items-center gap-1.5">
             <span
-              className={`w-1.5 h-1.5 rounded-full ${PROFILE_META[profile].dotClass}`}
+              className="w-1.5 h-1.5 shrink-0"
+              style={{ backgroundColor: PROFILE_META[profile].color }}
               aria-hidden="true"
             />
             <span>
-              {PROFILE_META[profile].label}{' '}
-              <span className="tabular-nums opacity-80">{counts[profile]}</span>
+              {PROFILE_META[profile].label} {counts[profile]}
             </span>
           </span>
         ))}

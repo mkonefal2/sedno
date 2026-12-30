@@ -29,7 +29,7 @@ export function EditionIndex({
   return (
     <aside
       aria-label="Spis wydania"
-      className="hidden lg:block sticky top-[104px] max-h-[calc(100vh-136px)] overflow-y-auto thin-scrollbar rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border shadow-[0_1px_2px_rgba(28,27,25,0.03)] dark:shadow-none divide-y divide-paper-border/75 dark:divide-night-border"
+      className="hidden lg:block lg:border-r lg:border-[#DDD8CE] dark:lg:border-[#2A2926] lg:pr-10 xl:pr-12 divide-y divide-[#DDD8CE]/80 dark:divide-[#2A2926]"
     >
       {cards.map((card, index) => {
         const isActive = !isCompleted && index === activeIndex;
@@ -43,27 +43,26 @@ export function EditionIndex({
             onClick={() => onSelectCard(index)}
             aria-current={isActive ? 'true' : undefined}
             className={[
-              'w-full px-5 py-3 text-left border-l-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper-accent',
+              'w-full py-4 pl-4 pr-3 text-left border-l-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper-accent',
               isActive
-                ? 'border-paper-accent dark:border-night-accent bg-paper-bg/65 dark:bg-night-bg/65'
-                : 'border-transparent hover:bg-paper-bg/40 dark:hover:bg-night-bg/40',
+                ? 'border-paper-accent dark:border-night-accent bg-black/[0.025] dark:bg-white/[0.03]'
+                : 'border-transparent hover:bg-black/[0.015] dark:hover:bg-white/[0.02]',
             ].join(' ')}
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0 font-mono text-[11px] uppercase tracking-[0.12em] tabular-nums">
                 <span
-                  className={[
-                    'font-mono text-[11px] tabular-nums',
+                  className={
                     isActive
                       ? 'text-paper-accent dark:text-night-accent font-semibold'
-                      : 'text-paper-muted/80 dark:text-night-muted/80',
-                  ].join(' ')}
+                      : 'text-paper-muted dark:text-night-muted'
+                  }
                 >
                   {numberLabel}
                 </span>
                 <span
                   className={[
-                    'text-[11px] font-medium truncate',
+                    'truncate',
                     isActive
                       ? 'text-paper-accent dark:text-night-accent'
                       : 'text-paper-muted dark:text-night-muted',
@@ -73,11 +72,11 @@ export function EditionIndex({
                 </span>
               </div>
 
-              <span className="shrink-0 inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-paper-muted/80 dark:text-night-muted/80">
+              <span className="shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] tabular-nums text-paper-muted dark:text-night-muted">
                 {isVisited && (
                   <Check
                     className="w-3 h-3 text-paper-accent/80 dark:text-night-accent/80"
-                    strokeWidth={2.2}
+                    strokeWidth={2}
                     aria-hidden="true"
                   />
                 )}
@@ -87,7 +86,7 @@ export function EditionIndex({
 
             <p
               className={[
-                'mt-1 text-[14px] leading-[1.4] font-medium text-left transition-opacity',
+                'mt-1.5 text-[14.5px] leading-[1.4] font-medium text-left transition-opacity',
                 isActive
                   ? 'text-paper-ink dark:text-night-ink'
                   : isVisited

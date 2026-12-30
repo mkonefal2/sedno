@@ -23,49 +23,49 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
     card.why_it_matters.trim().length > 0;
 
   return (
-    <article className="animate-card-fade rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border shadow-[0_1px_2px_rgba(28,27,25,0.03)] dark:shadow-none p-6 sm:p-8 lg:p-10">
-      <div className="flex items-center justify-between gap-3">
+    <article className="animate-card-fade py-2 lg:py-0">
+      <div className="flex items-center justify-between gap-3 font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] tabular-nums">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="font-mono text-xs tabular-nums text-paper-muted dark:text-night-muted">
+          <span className="text-paper-muted dark:text-night-muted">
             {numberLabel}
           </span>
-          <span className="text-[13px] font-medium text-paper-accent dark:text-night-accent truncate">
+          <span className="text-paper-accent dark:text-night-accent truncate">
             {card.category}
           </span>
         </div>
 
-        <span className="hidden lg:inline shrink-0 font-mono text-xs tabular-nums text-paper-muted/75 dark:text-night-muted/75">
+        <span className="hidden lg:inline shrink-0 text-paper-muted dark:text-night-muted">
           {numberLabel} / {totalLabel}
         </span>
       </div>
 
-      <h1 className="mt-4 lg:mt-5 font-serif text-[25px] sm:text-[29px] lg:text-[33px] leading-[1.2] font-medium tracking-[-0.015em] text-paper-ink dark:text-night-ink">
+      <h1 className="mt-4 lg:mt-5 font-serif text-3xl lg:text-[36px] leading-[1.15] tracking-[-0.02em] font-medium text-paper-ink dark:text-night-ink">
         {card.title}
       </h1>
 
-      <p className="mt-5 lg:mt-6 text-[15.5px] sm:text-[16px] lg:text-[16.5px] leading-[1.65] text-paper-ink/90 dark:text-night-ink/90 max-w-[65ch]">
+      <p className="mt-5 lg:mt-6 text-[17px] lg:text-[18px] leading-[1.7] text-[#2C2A26] dark:text-[#D4D0C8] max-w-[65ch]">
         {card.what_happened}
       </p>
 
       {hasWhyItMatters && (
-        <div className="mt-6 pl-4 border-l-2 border-paper-accent/60 dark:border-night-accent/60 max-w-[65ch]">
-          <p className="text-xs font-medium text-paper-accent dark:text-night-accent">
+        <div className="mt-6 pl-4 border-l-2 border-paper-accent/70 dark:border-night-accent/70 max-w-[65ch]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-accent dark:text-night-accent">
             Dlaczego to ważne
           </p>
-          <p className="mt-1 text-[14.5px] leading-[1.65] text-paper-muted dark:text-night-muted">
+          <p className="mt-1.5 text-[15.5px] leading-[1.65] text-paper-muted dark:text-night-muted">
             {card.why_it_matters}
           </p>
         </div>
       )}
 
-      <div className="mt-8 lg:mt-10 pt-6 border-t border-paper-border/80 dark:border-night-border">
+      <div className="mt-8 lg:mt-10 pt-6 border-t border-[#DDD8CE] dark:border-[#2A2926]">
         <SourceProfileBar sources={card.sources} />
 
         <button
           type="button"
           onClick={() => setSourcesOpen((prev) => !prev)}
           aria-expanded={sourcesOpen}
-          className="mt-4 w-full flex items-center justify-between gap-2 text-left text-[13px] font-medium text-paper-ink dark:text-night-ink hover:text-paper-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent rounded-md py-1"
+          className="mt-5 w-full flex items-center justify-between gap-2 text-left font-mono text-xs uppercase tracking-[0.1em] text-paper-ink dark:text-night-ink hover:text-paper-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent py-1"
         >
           <span>Źródła ({card.source_count}) — zobacz różne ujęcia</span>
           <ChevronDown
@@ -78,25 +78,23 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
         </button>
 
         {sourcesOpen && (
-          <ul className="mt-3 divide-y divide-paper-border/70 dark:divide-night-border rounded-lg border border-paper-border/80 dark:border-night-border bg-paper-bg/50 dark:bg-night-bg/50 animate-card-fade">
+          <ul className="mt-4 border-t border-[#DDD8CE]/80 dark:border-[#2A2926] divide-y divide-[#DDD8CE]/70 dark:divide-[#2A2926] animate-card-fade">
             {card.sources.map((source, idx) => {
               const profileMeta = PROFILE_META[source.profile];
               return (
-                <li key={`${source.url}-${idx}`} className="p-3.5 sm:p-4">
+                <li key={`${source.url}-${idx}`} className="py-3.5">
                   <a
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent rounded-md"
+                    className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-xs font-medium text-paper-ink dark:text-night-ink truncate">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="text-[13px] font-medium text-paper-ink dark:text-night-ink group-hover:text-paper-accent dark:group-hover:text-night-accent transition-colors truncate">
                           {source.name}
                         </span>
-                        <span
-                          className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full ${profileMeta.badgeClass}`}
-                        >
+                        <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-paper-muted dark:text-night-muted">
                           {profileMeta.label}
                         </span>
                       </div>
@@ -105,7 +103,7 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="mt-1.5 text-[13px] leading-[1.55] text-paper-muted dark:text-night-muted group-hover:text-paper-ink dark:group-hover:text-night-ink transition-colors">
+                    <p className="mt-1 text-[13.5px] leading-[1.55] text-paper-muted dark:text-night-muted group-hover:text-paper-ink dark:group-hover:text-night-ink transition-colors">
                       {source.original_title}
                     </p>
                   </a>

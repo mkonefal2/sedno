@@ -1,5 +1,4 @@
 import { TouchEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AboutModal } from './components/AboutModal';
 import { BottomNav } from './components/BottomNav';
 import { CompletionScreen } from './components/CompletionScreen';
@@ -242,8 +241,8 @@ export function App() {
           <p className="font-mono uppercase font-semibold tracking-[0.35em] pl-[0.35em] text-xl leading-none text-paper-ink dark:text-night-ink">
             SEDNO
           </p>
-          <p className="mt-3 text-xs text-paper-muted dark:text-night-muted">
-            Wczytywanie dzisiejszego wydania…
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted">
+            Wczytywanie wydania…
           </p>
         </div>
       </div>
@@ -253,17 +252,17 @@ export function App() {
   if (error || !edition) {
     return (
       <div className="min-h-[100dvh] safe-area-shell flex items-center justify-center px-5 bg-paper-bg dark:bg-night-bg">
-        <div className="w-full max-w-[420px] rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-7 text-center">
+        <div className="w-full max-w-[420px] border-t border-b border-[#DDD8CE] dark:border-[#2A2926] py-8 text-center">
           <p className="font-serif text-2xl font-medium text-paper-ink dark:text-night-ink">
             Brak połączenia z wydaniem
           </p>
-          <p className="mt-2 text-sm leading-[1.65] text-paper-muted dark:text-night-muted">
+          <p className="mt-3 text-sm leading-[1.65] text-paper-muted dark:text-night-muted">
             {error ?? 'Nie znaleziono danych wydania.'}
           </p>
           <button
             type="button"
             onClick={() => void fetchEdition()}
-            className="mt-6 rounded-xl bg-paper-accent hover:bg-paper-accent-hover dark:bg-[#2F5D50] dark:hover:bg-[#386E5F] text-[#F7F5F0] px-5 min-h-[44px] text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+            className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-paper-ink dark:text-night-ink border-b border-paper-ink/40 dark:border-night-ink/40 pb-1 hover:border-paper-accent hover:text-paper-accent dark:hover:border-night-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
           >
             Spróbuj ponownie
           </button>
@@ -292,7 +291,7 @@ export function App() {
         {availableCategories.length > 1 && (
           <nav
             aria-label="Filtr kategorii"
-            className="mb-5 lg:mb-7 flex items-center gap-6 overflow-x-auto border-b border-paper-border/75 dark:border-night-border"
+            className="mb-6 lg:mb-8 flex items-center gap-6 sm:gap-8 overflow-x-auto border-b border-[#DDD8CE] dark:border-[#2A2926]"
           >
             {tabs.map((category) => {
               const isActive = selectedCategory === category;
@@ -308,14 +307,14 @@ export function App() {
                   onClick={() => handleSelectCategory(category)}
                   aria-current={isActive ? 'true' : undefined}
                   className={[
-                    'shrink-0 pb-2.5 -mb-px text-[13px] transition-colors border-b-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent rounded-t-sm',
+                    'shrink-0 pb-3 -mb-px text-[13px] transition-colors border-b-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent',
                     isActive
                       ? 'border-paper-accent dark:border-night-accent font-medium text-paper-ink dark:text-night-ink'
                       : 'border-transparent text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink',
                   ].join(' ')}
                 >
                   <span>{category}</span>{' '}
-                  <span className="font-mono text-[11px] tabular-nums opacity-70">
+                  <span className="font-mono text-[11px] tabular-nums opacity-75">
                     {count}
                   </span>
                 </button>
@@ -325,20 +324,20 @@ export function App() {
         )}
 
         {totalCards === 0 ? (
-          <div className="w-full max-w-[560px] mx-auto rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border p-8 text-center">
+          <div className="w-full max-w-[560px] mx-auto py-12 border-t border-b border-[#DDD8CE] dark:border-[#2A2926] text-center">
             <p className="font-serif text-2xl font-medium text-paper-ink dark:text-night-ink">
               Dzisiejsze wydanie nie zawiera jeszcze żadnych faktów.
             </p>
             <button
               type="button"
               onClick={() => void fetchEdition()}
-              className="mt-6 rounded-xl border border-paper-border dark:border-night-border px-5 min-h-[44px] text-sm font-medium text-paper-ink dark:text-night-ink hover:bg-paper-bg dark:hover:bg-night-bg transition-colors"
+              className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-paper-ink dark:text-night-ink border-b border-paper-ink/40 dark:border-night-ink/40 pb-1 hover:border-paper-accent hover:text-paper-accent dark:hover:border-night-accent dark:hover:text-night-accent transition-colors"
             >
               Odśwież wydanie
             </button>
           </div>
         ) : (
-          <div className="flex-1 lg:grid lg:grid-cols-[minmax(480px,54%)_1fr] lg:gap-8 xl:grid-cols-[640px_1fr] xl:gap-10 2xl:grid-cols-[680px_1fr] 2xl:gap-12 lg:items-start">
+          <div className="flex-1 lg:grid lg:grid-cols-[minmax(480px,54%)_1fr] xl:grid-cols-[640px_1fr] 2xl:grid-cols-[680px_1fr] lg:items-start">
             <EditionIndex
               cards={visibleCards}
               activeIndex={currentIndex}
@@ -348,7 +347,7 @@ export function App() {
             />
 
             <div
-              className="w-full max-w-[560px] mx-auto lg:max-w-none min-w-0"
+              className="w-full max-w-[560px] mx-auto lg:max-w-none min-w-0 lg:pl-10 xl:pl-12 lg:sticky lg:top-8 lg:self-start"
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
@@ -368,32 +367,26 @@ export function App() {
                       total={totalCards}
                     />
 
-                    <div className="hidden lg:flex mt-6 items-center justify-between gap-4">
+                    <div className="hidden lg:flex mt-10 pt-6 border-t border-[#DDD8CE] dark:border-[#2A2926] items-center justify-between gap-4">
                       <button
                         type="button"
                         onClick={goPrev}
                         disabled={currentIndex <= 0}
-                        className="inline-flex items-center gap-2 rounded-xl border border-paper-border dark:border-night-border bg-paper-card dark:bg-night-card px-5 min-h-[44px] text-sm font-medium text-paper-ink dark:text-night-ink hover:border-paper-muted/50 dark:hover:border-night-muted/50 disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+                        className="font-mono text-xs uppercase tracking-[0.12em] text-paper-muted hover:text-paper-accent dark:text-night-muted dark:hover:text-night-accent disabled:opacity-30 disabled:cursor-not-allowed transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
                       >
-                        <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                        <span>Poprzednia</span>
+                        ← Poprzednia
                       </button>
 
-                      <span className="font-mono text-[11px] text-paper-muted/75 dark:text-night-muted/75">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted/70 dark:text-night-muted/70">
                         ← → lub ↑ ↓
                       </span>
 
                       <button
                         type="button"
                         onClick={goNext}
-                        className="inline-flex items-center gap-2 rounded-xl bg-paper-accent hover:bg-paper-accent-hover dark:bg-[#2F5D50] dark:hover:bg-[#386E5F] text-[#F7F5F0] px-5 min-h-[44px] text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+                        className="font-mono text-xs uppercase tracking-[0.12em] font-semibold text-paper-accent dark:text-night-accent hover:opacity-75 transition-opacity py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
                       >
-                        <span>{isLastCard ? 'Zakończ' : 'Następna'}</span>
-                        {isLastCard ? (
-                          <Check className="w-4 h-4" aria-hidden="true" />
-                        ) : (
-                          <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                        )}
+                        {isLastCard ? 'Zakończ →' : 'Następna →'}
                       </button>
                     </div>
                   </>
