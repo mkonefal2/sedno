@@ -1,0 +1,270 @@
+{
+  "edition_date": "2026-12-30",
+  "generated_at": "2026-12-30T10:11:51+01:00",
+  "next_edition_at": "2026-12-31T07:00:00+01:00",
+  "mode": "deterministic",
+  "cards": [
+    {
+      "id": "polska-nie-zyje-andrzej-pilecki-kustosz-pamieci-syn-rotmistrza-m",
+      "category": "Polska",
+      "title": "Andrzej Pilecki nie żyje. „Kustosz pamięci o legendarnym ojcu”",
+      "what_happened": "Nie żyje Andrzej Pilecki, syn rotmistrza Witolda Pileckiego. Instytut Pamięci Narodowej, który poinformował o jego śmierci, określił go jako kustosza pamięci o swoim legendarnym ojcu. Miał 94 lata.",
+      "why_it_matters": null,
+      "source_count": 5,
+      "sources": [
+        {
+          "name": "Polsat News — Polska",
+          "profile": "centrum",
+          "original_title": "Nie żyje Andrzej Pilecki, \"kustosz pamięci\". Syn rotmistrza miał 94 lata",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-29/nie-zyje-andrzej-pilecki-kustosz-pamieci-syn-rotmistrza-mial-94-lata/"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "centrum",
+          "original_title": "Andrzej Pilecki nie żyje. „Kustosz pamięci o legendarnym ojcu”",
+          "url": "https://www.rmf24.pl/fakty/polska/news-andrzej-pilecki-nie-zyje-kustosz-pamieci-o-legendarnym-ojcu,nIdn,1032123"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "liberalne",
+          "original_title": "\"Był kustoszem pamięci o swoim ojcu\". Nie żyje Andrzej Pilecki",
+          "url": "https://tvn24.pl/polska/andrzej-pilecki-nie-zyje-syn-rotmistrza-witolda-pileckiego-mial-94-lata-st9409968"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Zmarł Andrzej Pilecki, syn rotmistrza Witolda Pileckiego. Miał 94 lata",
+          "url": "https://dorzeczy.pl/kraj/993642/andrzej-pilecki-nie-zyje-syn-witolda-pileckiego-mial-94-lata.html"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "konserwatywne",
+          "original_title": "Zmarł syn rotmistrza Pileckiego. Miał 94 lata",
+          "url": "https://niezalezna.pl/kultura-i-historia/zmarl-syn-rotmistrza-pileckiego-mial-94-lata/587412"
+        }
+      ]
+    },
+    {
+      "id": "polska-rzad-zdecydowa-w-sprawie-programu-cpn",
+      "category": "Polska",
+      "title": "Rząd zdecydował w sprawie programu CPN",
+      "what_happened": "Program Ceny Paliwa Niżej zostanie przedłużony do końca stycznia 2027 roku - ogłosił we wtorek po posiedzeniu rządu Miłosz Motyka. Program czekają jednak zmiany - stawki akcyzy wrócą do poprzednich poziomów. Jak powiedział minister energii, przedłużenie programu pozwoli utrzymać ceny paliw na niższym poziomie - w przypadku oleju napędowego nawet o 1 zł.",
+      "why_it_matters": null,
+      "source_count": 3,
+      "sources": [
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "centrum",
+          "original_title": "Rząd zdecydował w sprawie programu CPN",
+          "url": "https://www.rmf24.pl/fakty/polska/news-rzad-zdecydowal-w-sprawie-programu-cpn,nIdn,1032045"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "liberalne",
+          "original_title": "Rząd zdecydował w sprawie programu CPN",
+          "url": "https://tvn24.pl/biznes/z-kraju/rzad-zdecydowal-w-sprawie-programu-cpn-jakie-zmiany-w-programie-od-1-stycznia-2027-roku-co-z-akcyza-i-stawka-vat-st9408810"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Rząd zdecydował w sprawie cen paliw. Ważna wiadomość dla kierowców",
+          "url": "https://dorzeczy.pl/ekonomia/993615/pakiet-cpn-rzad-zdecydowal-tansze-paliwo-na-dluzej.html"
+        }
+      ]
+    },
+    {
+      "id": "polska-obla-grzegorza-brauna-zielona-substancja-sprawca-usysza-z",
+      "category": "Polska",
+      "title": "Oblał Grzegorza Brauna zieloną substancją. Sprawca usłyszał zarzuty",
+      "what_happened": "Zarzuty naruszenia nietykalności cielesnej oraz uszkodzenia odzieży Grzegorza Brauna i kilku innych osób usłyszał w prokuraturze Kamil S. Mężczyzna oblał farbą lidera Konfederacji Korony Polskiej podczas wiecu w Poznaniu. Grozi mu do pięciu lat więzienia.",
+      "why_it_matters": null,
+      "source_count": 3,
+      "sources": [
+        {
+          "name": "Polsat News — Polska",
+          "profile": "centrum",
+          "original_title": "Oblał Grzegorza Brauna zieloną substancją. Sprawca usłyszał zarzuty",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-29/oblal-grzegorza-brauna-zielona-substancja-sprawca-uslyszal-zarzuty/"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "liberalne",
+          "original_title": "Zarzuty po oblaniu Brauna farbą",
+          "url": "https://tvn24.pl/poznan/zarzuty-po-oblaniu-brauna-farba-st9409096"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Oblał Brauna farbą. Podejrzanemu grozi do pięciu lat więzienia",
+          "url": "https://dorzeczy.pl/kraj/993537/braun-oblany-farba-podejrzanemu-grozi-do-pieciu-lat-wiezienia.html"
+        }
+      ]
+    },
+    {
+      "id": "swiat-zderzenie-dwoch-f-16-na-lotnisku-w-arizonie-mysliwce-stane",
+      "category": "Świat",
+      "title": "Zderzenie dwóch F-16 na lotnisku w Arizonie. Myśliwce stanęły w płomieniach",
+      "what_happened": "Na płycie lotniska Tucson w Arizonie zderzyły się, a następnie zapaliły dwa samoloty F-16 - przekazały amerykańskie siły zbrojne. Piloci bezpiecznie ewakuowali się z myśliwców. Do wypadku doszło w pobliżu bazy lotniczej Gwardii Narodowej.",
+      "why_it_matters": null,
+      "source_count": 3,
+      "sources": [
+        {
+          "name": "Polsat News — Świat",
+          "profile": "centrum",
+          "original_title": "Zderzenie dwóch F-16 na lotnisku w Arizonie. Myśliwce stanęły w płomieniach",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/zderzenie-f-16-na-lotnisku-w-arizonie-mysliwce-stanely-w-plomieniach/"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "centrum",
+          "original_title": "USA: Dwa myśliwce F-16 zderzyły się na lotnisku",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-usa-dwa-mysliwce-f-16-zderzyly-sie-na-lotnisku,nIdn,1032190"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "liberalne",
+          "original_title": "Dwa amerykańskie myśliwce F-16 zderzyły się na płycie lotniska w Arizonie",
+          "url": "https://tvn24.pl/swiat/usa-dwa-f-16-zderzyly-sie-na-plycie-lotniska-w-arizonie-st9410213"
+        }
+      ]
+    },
+    {
+      "id": "swiat-przekroczyli-czerwona-linie-kim-dzong-un-krytykuje-usa-ale",
+      "category": "Świat",
+      "title": "Kim Dzong Un ma „nadal pozytywne uczucia” wobec Donalda Trumpa",
+      "what_happened": "Mianem tyranicznego i oburzającego określił Kim Dzong Un amerykański atak na Kubę, zaznaczając jednocześnie, że ma dobre uczucia wobec Donalda Trumpa. Podczas przemowy przed północnokoreańskim Zgromadzeniem Narodowym dyktator wskazywał, że nie widzi przeszkód przed dogadywaniem się ze Stanami Zjednoczonymi.",
+      "why_it_matters": null,
+      "source_count": 3,
+      "sources": [
+        {
+          "name": "Polsat News — Świat",
+          "profile": "centrum",
+          "original_title": "\"Przekroczyli czerwoną linię\". Kim Dzong Un krytykuje USA,  ale zaskakuje słowami o Trumpie",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/tyraniczny-atak-kim-dzong-un-o-dzialaniach-donalda-trumpa/"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "centrum",
+          "original_title": "Kim Dzong Un ma „nadal pozytywne uczucia” wobec Donalda Trumpa",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-kim-dzong-un-ma-nadal-pozytywne-uczucia-wobec-donalda-trumpa,nIdn,1032191"
+        },
+        {
+          "name": "Rzeczpospolita",
+          "profile": "centrum",
+          "original_title": "Kim Dzong Un potępia atak na Kubę. „USA są państwem zbójeckim”",
+          "url": "https://www.rp.pl/polityka/art45698291-kim-dzong-un-potepia-atak-na-kube-usa-sa-panstwem-zbojeckim"
+        }
+      ]
+    },
+    {
+      "id": "polska-tragedia-w-leverkusen-nie-zyje-osiem-osob-prokuratura-bad",
+      "category": "Polska",
+      "title": "Tragedia w Leverkusen: Nie żyje osiem osób. Prokuratura bada sprawę eksplozji",
+      "what_happened": "Liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen na zachodzie Niemiec wzrosła do ośmiu – poinformowała w środę straż pożarna. Służby podejrzewają, że pod gruzami nie ma już osób zaginionych.",
+      "why_it_matters": null,
+      "source_count": 2,
+      "sources": [
+        {
+          "name": "Rzeczpospolita",
+          "profile": "centrum",
+          "original_title": "Tragedia w Leverkusen: Nie żyje osiem osób. Prokuratura bada sprawę eksplozji",
+          "url": "https://www.rp.pl/spoleczenstwo/art45698741-tragedia-w-leverkusen-nie-zyje-osiem-osob-prokuratura-bada-sprawe-eksplozji"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "konserwatywne",
+          "original_title": "Katastrofa w Leverkusen. Spod gruzów wydobyto ciało ósmej ofiary",
+          "url": "https://niezalezna.pl/swiat/katastrofa-w-leverkusen-spod-gruzow-wydobyto-cialo-osmej-ofiary/587450"
+        }
+      ]
+    },
+    {
+      "id": "polska-sprawa-wadysawa-teofila-bartoszewskiego-sad-apelacyjny-wy",
+      "category": "Polska",
+      "title": "Sprawa Władysława Teofila Bartoszewskiego. Sąd apelacyjny wydał orzeczenie",
+      "what_happened": "Sąd odrzucił w przeważającej części apelację Władysława Teofila Bartoszewskiego dotyczącą wyroku z marca 2024 r., wedle którego wiceszef MSZ został zobowiązany do zapłaty ponad 13,2 mln zł na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie.",
+      "why_it_matters": null,
+      "source_count": 2,
+      "sources": [
+        {
+          "name": "Polsat News — Polska",
+          "profile": "centrum",
+          "original_title": "Sprawa Władysława Teofila Bartoszewskiego. Sąd apelacyjny wydał orzeczenie",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/sprawa-wladyslawa-teofila-bartoszewskiego-sad-apelacyjny-wydal-orzeczenie/"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "original_title": "Apelacja Bartoszewskiego odrzucona. Wiceszef MSZ musi zwrócić ponad 13 mln zł",
+          "url": "https://www.bankier.pl/wiadomosc/apelacja-bartoszewskiego-odrzucona-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-9244532.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        }
+      ]
+    },
+    {
+      "id": "polska-magierowski-dla-trumpa-kuba-to-nie-jest-narod-to-przyjemn",
+      "category": "Polska",
+      "title": "Magierowski: Dla Trumpa Kuba to nie jest naród, to przyjemna wyspa, na której można zarobić",
+      "what_happened": "Dla Donalda Trumpa Wenezuela to wielkie pole naftowe, a Kuba to wyspa, na której można zarobić – ocenił były ambasador w USA i Izraelu Marek Magierowski. Dodał, że amerykański prezydent traktuje kraje położone na południe od Meksyku jako \"państwa klienckie\", będące \"zasobem\" dla USA.",
+      "why_it_matters": null,
+      "source_count": 2,
+      "sources": [
+        {
+          "name": "Rzeczpospolita",
+          "profile": "centrum",
+          "original_title": "Magierowski: Dla Trumpa Kuba to nie jest naród, to przyjemna wyspa, na której można zarobić",
+          "url": "https://www.rp.pl/dyplomacja/art45698281-magierowski-dla-trumpa-kuba-to-nie-jest-narod-to-przyjemna-wyspa-na-ktorej-mozna-zarobic"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Magierowski: Dla Trumpa Kuba to wyspa, na której można zarobić",
+          "url": "https://dorzeczy.pl/opinie/993948/magierowski-o-trumpie-dla-niego-kuba-to-wyspa-na-ktorej-mozna-zarobic.html"
+        }
+      ]
+    },
+    {
+      "id": "swiat-absurdalne-sowa-przyszego-premiera-serbii-ws-rosji-w-tle-e",
+      "category": "Świat",
+      "title": "Absurdalne słowa przyszłego premiera Serbii ws. Rosji. W tle eksplozje pod Belgradem",
+      "what_happened": "Przyszły premier Serbii Dejan Szoszkić nie wyklucza włączenia Rosji do śledztwa w sprawie eksplozji w fabryce materiałów wybuchowych pod Belgradem.",
+      "why_it_matters": null,
+      "source_count": 2,
+      "sources": [
+        {
+          "name": "RMF24 — Świat",
+          "profile": "centrum",
+          "original_title": "Absurdalne słowa przyszłego premiera Serbii ws. Rosji. W tle eksplozje pod Belgradem",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-absurdalne-slowa-przyszlego-premiera-serbii-ws-rosji-w-tle-e,nIdn,1032201"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "konserwatywne",
+          "original_title": "Eksplozje w fabryce w Serbii. Zaskakująca deklaracja przyszłego premiera kraju",
+          "url": "https://dorzeczy.pl/opinie/993942/eksplozje-pod-belgradem-serbia-rozwaza-udzial-rosji-w-sledztwie.html"
+        }
+      ]
+    },
+    {
+      "id": "swiat-trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu",
+      "category": "Świat",
+      "title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
+      "what_happened": "W wyniku nocnych rosyjskich ataków na Kijów i obwód kijowski zginęła jedna osoba, a pięć zostało rannych. Ostrzał obiektów infrastruktury krytycznej pozbawił prądu obwód charkowski i Charków, Odessę i Krzywy Róg. Wkrótce ma rozpocząć się kolejny etap zawieszenia broni w związku z Nowym Rokiem.",
+      "why_it_matters": null,
+      "source_count": 2,
+      "sources": [
+        {
+          "name": "Polsat News — Świat",
+          "profile": "centrum",
+          "original_title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu/"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "liberalne",
+          "original_title": "Rosyjski atak tuż przed rozejmem. Są ofiary",
+          "url": "https://tvn24.pl/swiat/ukraina-nocny-atak-na-kijow-tuz-przed-kolejnym-rozejmem-sa-ofiary-st9410254"
+        }
+      ]
+    }
+  ]
+}

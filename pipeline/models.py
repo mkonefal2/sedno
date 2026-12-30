@@ -1,0 +1,131 @@
+"""Modele danych Pydantic v2 dla pipeline'u Sedno."""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+from typing import Literal, Optional
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+Category = Literal["Polska", "Świat", "Gospodarka", "Tech"]
+EditorialProfile = Literal[
+    "agencja", "centrum", "liberalne", "konserwatywne", "branzowe"
+]
+EditionMode = Literal["deterministic", "llm"]
+
+
+class SourceConfig(BaseModel):
+    """Pojedynczy kanał RSS wczytany z sources.yaml."""
+
+    name: str = Field(min_length=1)
+    category: Category
+    profile: EditorialProfile
+    rss_url: str = Field(min_length=1)
+
+    @field_validator("rss_url")
+    @classmethod
+    def validate_rss_url(cls, value: str) -> str:
+        if not value.startswith(("http://", "https://")):
+            raise ValueError("rss_url musi zaczynać się od http:// lub https://")
+        return value
+
+
+class RawArticle(BaseModel):
+    """Pojedynczy artykuł pobrany z kanału RSS (wyłącznie metadane i lead)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    source_name: str
+    category: Category
+    profile: EditorialProfile
+    original_title: str
+    cleaned_title: str
+    cleaned_lead: str
+    url: str
+    published_at: datetime
+
+
+class ArticleCluster(BaseModel):
+    """Grupa artykułów z różnych źródeł opisujących to samo wydarzenie."""
+
+    cluster_id: str
+    category: Category
+    articles: list[RawArticle] = Field(min_length=1)
+
+    @property
+    def unique_source_count(self) -> int:
+        return len({article.source_name for article in self.articles})
+
+    @property
+    def profile_diversity(self) -> int:
+        return len({article.profile for article in self.articles})
+
+    @property
+    def newest_published_at(self) -> datetime:
+        return max(article.published_at for article in self.articles)
+
+
+class CardContent(BaseModel):
+    """Treść wygenerowana przez strategię podsumowania (bez linków źródłowych)."""
+
+    title: str = Field(min_length=1)
+    what_happened: str = Field(min_length=1)
+    why_it_matters: Optional[str] = None
+
+
+class SourceItem(BaseModel):
+    """Źródło dołączane deterministycznie do karty w latest.json."""
+
+    name: str = Field(min_length=1)
+    profile: EditorialProfile
+    original_title: str = Field(min_length=1)
+    url: str = Field(min_length=1)
+
+    @field_validator("url")
+    @classmethod
+    def validate_url(cls, value: str) -> str:
+        if not value.startswith(("http://", "https://")):
+            raise ValueError("url musi zaczynać się od http:// lub https://")
+        return value
+
+
+class Card(BaseModel):
+    """Pojedyncza karta informacyjna w dziennym wydaniu."""
+
+    id: str = Field(min_length=1)
+    category: Category
+    title: str = Field(min_length=1)
+    what_happened: str = Field(min_length=1)
+    why_it_matters: Optional[str] = None
+    source_count: int = Field(ge=1)
+    sources: list[SourceItem] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def verify_source_count(self) -> "Card":
+        if self.source_count != len(self.sources):
+            raise ValueError(
+                f"source_count ({self.source_count}) musi być równe len(sources) ({len(self.sources)})"
+            )
+        return self
+
+
+class Edition(BaseModel):
+    """Pełny kontrakt danych zapisywany do web/public/data/latest.json."""
+
+    edition_date: str
+    generated_at: str
+    next_edition_at: str
+    mode: EditionMode
+    cards: list[Card] = Field(max_length=10)
+
+    @field_validator("edition_date")
+    @classmethod
+    def validate_edition_date(cls, value: str) -> str:
+        date.fromisoformat(value)
+        return value
+
+    @field_validator("generated_at", "next_edition_at")
+    @classmethod
+    def validate_iso_datetime(cls, value: str) -> str:
+        datetime.fromisoformat(value)
+        return value

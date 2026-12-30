@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build output
+dist/
+web/dist/
+web/dev-dist/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Capacitor native projects (generated later)
+web/android/
+web/ios/
+android/
+ios/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

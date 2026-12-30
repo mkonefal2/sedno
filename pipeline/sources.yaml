@@ -1,0 +1,98 @@
+# Lista 18 zweryfikowanych polskich kanałów RSS monitorowanych przez Sedno.
+# Dozwolone kategorie: Polska, Świat, Gospodarka, Tech
+# Dozwolone profile: agencja, centrum, liberalne, konserwatywne, branzowe
+
+sources:
+  # --- Polska ---
+  - name: "Rzeczpospolita"
+    category: "Polska"
+    profile: "centrum"
+    rss_url: "https://www.rp.pl/rss_main"
+
+  - name: "RMF24 — Fakty"
+    category: "Polska"
+    profile: "centrum"
+    rss_url: "https://www.rmf24.pl/fakty/polska/feed"
+
+  - name: "Polsat News — Polska"
+    category: "Polska"
+    profile: "centrum"
+    rss_url: "https://www.polsatnews.pl/rss/polska.xml"
+
+  - name: "OKO.press"
+    category: "Polska"
+    profile: "liberalne"
+    rss_url: "https://oko.press/feed"
+
+  - name: "TVN24 — Polska"
+    category: "Polska"
+    profile: "liberalne"
+    rss_url: "https://tvn24.pl/polska.xml"
+
+  - name: "Niezależna.pl"
+    category: "Polska"
+    profile: "konserwatywne"
+    rss_url: "https://niezalezna.pl/feed"
+
+  - name: "Do Rzeczy"
+    category: "Polska"
+    profile: "konserwatywne"
+    rss_url: "https://dorzeczy.pl/feed/"
+
+  # --- Świat ---
+  - name: "Deutsche Welle"
+    category: "Świat"
+    profile: "agencja"
+    rss_url: "https://rss.dw.com/rdf/rss-pol-all"
+
+  - name: "RMF24 — Świat"
+    category: "Świat"
+    profile: "centrum"
+    rss_url: "https://www.rmf24.pl/fakty/swiat/feed"
+
+  - name: "Polsat News — Świat"
+    category: "Świat"
+    profile: "centrum"
+    rss_url: "https://www.polsatnews.pl/rss/swiat.xml"
+
+  - name: "TVN24 — Świat"
+    category: "Świat"
+    profile: "liberalne"
+    rss_url: "https://tvn24.pl/swiat.xml"
+
+  # --- Gospodarka ---
+  - name: "Bankier.pl"
+    category: "Gospodarka"
+    profile: "branzowe"
+    rss_url: "https://www.bankier.pl/rss/wiadomosci.xml"
+
+  - name: "Money.pl"
+    category: "Gospodarka"
+    profile: "centrum"
+    rss_url: "https://www.money.pl/rss/rss.xml"
+
+  - name: "Puls Biznesu"
+    category: "Gospodarka"
+    profile: "branzowe"
+    rss_url: "https://www.pb.pl/rss/najnowsze.xml"
+
+  - name: "Business Insider Polska"
+    category: "Gospodarka"
+    profile: "centrum"
+    rss_url: "https://businessinsider.com.pl/.feed"
+
+  # --- Tech ---
+  - name: "Sekurak"
+    category: "Tech"
+    profile: "branzowe"
+    rss_url: "https://sekurak.pl/feed/"
+
+  - name: "Spider's Web"
+    category: "Tech"
+    profile: "branzowe"
+    rss_url: "https://spidersweb.pl/feed"
+
+  - name: "Chip.pl"
+    category: "Tech"
+    profile: "branzowe"
+    rss_url: "https://www.chip.pl/feed"
