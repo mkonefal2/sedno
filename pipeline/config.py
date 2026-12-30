@@ -6,14 +6,9 @@ import os
 from pathlib import Path
 
 TIMEZONE = "Europe/Warsaw"
-NEWS_LOOKBACK_HOURS = int(os.getenv("SEDNO_NEWS_LOOKBACK_HOURS", "30"))
-ANALYSIS_LOOKBACK_HOURS = int(os.getenv("SEDNO_ANALYSIS_LOOKBACK_HOURS", "72"))
-LOOKBACK_HOURS = int(os.getenv("SEDNO_LOOKBACK_HOURS", str(NEWS_LOOKBACK_HOURS)))
-# Próg podobieństwa kosinusowego skalibrowany dla n-gramów znakowych char_wb (3, 5).
+LOOKBACK_HOURS = int(os.getenv("SEDNO_LOOKBACK_HOURS", "30"))
+# Próg podobieństwa kosinusowego skalibrowany dla hybrydy char_wb + pseudostemy.
 SIMILARITY_THRESHOLD = float(os.getenv("SEDNO_SIMILARITY_THRESHOLD", "0.32"))
-ANALYSIS_NEWS_OVERLAP_THRESHOLD = float(
-    os.getenv("SEDNO_ANALYSIS_OVERLAP_THRESHOLD", "0.24")
-)
 CARD_NEAR_DUPLICATE_THRESHOLD = float(
     os.getenv("SEDNO_CARD_DEDUP_THRESHOLD", "0.26")
 )
@@ -24,7 +19,6 @@ MAX_CARDS = 10
 NEWS_MAX_CARDS = 10
 MIN_CARDS_PER_CATEGORY = 2
 MAX_CARDS_PER_CATEGORY = 4
-MAX_ANALYSES = 4
 MAX_SINGLE_SOURCE_TIER = 2
 NEXT_EDITION_HOUR = 7
 
@@ -32,7 +26,6 @@ ARCHIVE_RETENTION_DAYS = 30
 REPEAT_PENALTY_FACTOR = 0.45
 TIER1_MIN_AVAILABILITY = 0.75
 QUALITY_MIN_CARDS = 6
-QUALITY_MIN_ANALYSES = 1
 
 TIER_WEIGHTS: dict[int, float] = {
     1: 1.5,
@@ -63,7 +56,6 @@ CATEGORIES_ORDER = ("Polska", "Świat", "Gospodarka", "Tech")
 PROFILE_PRIORITY: dict[str, int] = {
     "dziennik": 0,
     "branzowe": 1,
-    "think_tank": 1,
     "nadawca": 2,
     "portal": 2,
 }
@@ -184,7 +176,7 @@ NEGATIVE_TITLE_PATTERNS: tuple[str, ...] = (
     r"\bniedziel\w*\s+handlow\w*\b.*\b(?:kiedy|czy\s+sklepy|otwarte)\b",
 )
 
-# Wzorce sprawdzane na początku leada wyłącznie dla kind == "news" (nie dla analiz).
+# Wzorce sprawdzane na początku leada artykułu.
 NEGATIVE_LEAD_PATTERNS: tuple[str, ...] = (
     r"\bhoroskop\s+(?:dzienny|na\s+dziś|na\s+jutro)\b",
     r"\bquiz\s+(?:sprawdź|z|o)\b",

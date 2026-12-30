@@ -32,7 +32,6 @@ from build_edition import (  # noqa: E402
     load_state,
     refine_category,
     save_state,
-    select_analyses,
     select_news_clusters,
     write_archive_with_retention,
 )
@@ -62,7 +61,6 @@ def _make_article(
     lead: str,
     url: str,
     hours_ago: int = 1,
-    kind: str = "news",
     tier: int = 2,
     publisher_group: str = "",
 ) -> RawArticle:
@@ -70,7 +68,6 @@ def _make_article(
         source_name=source,
         category=category,  # type: ignore[arg-type]
         profile=profile,  # type: ignore[arg-type]
-        kind=kind,  # type: ignore[arg-type]
         tier=tier,  # type: ignore[arg-type]
         publisher_group=publisher_group,
         original_title=title,
@@ -92,6 +89,9 @@ def test_clean_text_removes_html_entities_and_clickbait() -> None:
         clean_text(lead, is_title=False)
         == "Rząd przyjął projekt ustawy o sieciach energetycznych."
     )
+
+    zwsp = "Google ogłosiło, że \u200b\u200bhaker\u00ad wykradł kod."
+    assert clean_text(zwsp, is_title=False) == "Google ogłosiło, że haker wykradł kod."
 
 
 def test_truncate_sentences_caps_at_three_sentences() -> None:
@@ -427,43 +427,6 @@ def test_filter_noise_articles_drops_trash_and_keeps_news() -> None:
     assert {a.url for a in kept} == {a.url for a in real_news}
 
 
-def test_filter_noise_articles_does_not_overfilter_analysis_leads() -> None:
-    analysis_ok = _make_article(
-        "OSW",
-        "Świat",
-        "think_tank",
-        "Raport o bezpieczeństwie energetycznym Europy Środkowej",
-        "Artykuł sponsorowany nie powinien tego odfiltrować, bo to tylko wzmianka w leadzie analizy.",
-        "https://www.osw.waw.pl/analiza-energetyka",
-        kind="analysis",
-        tier=1,
-    )
-    analysis_bad_url = _make_article(
-        "Portal",
-        "Gospodarka",
-        "branzowe",
-        "Neutralny tytuł analizy",
-        "Normalny lead.",
-        "https://portal.pl/sponsorowane/raport",
-        kind="analysis",
-        tier=1,
-    )
-    analysis_bad_title = _make_article(
-        "Portal",
-        "Gospodarka",
-        "branzowe",
-        "Materiał partnera: ranking funduszy",
-        "Normalny lead.",
-        "https://portal.pl/ranking",
-        kind="analysis",
-        tier=1,
-    )
-
-    assert classify_noise_reason(analysis_ok) is None
-    assert classify_noise_reason(analysis_bad_url) == "url_pattern"
-    assert classify_noise_reason(analysis_bad_title) == "keyword"
-
-
 def test_fetch_all_articles_skips_disabled_and_reports_403_and_bad_xml() -> None:
     requested_urls: list[str] = []
 
@@ -494,8 +457,7 @@ def test_fetch_all_articles_skips_disabled_and_reports_403_and_bad_xml() -> None
         SourceConfig(
             name="Wyłączone",
             category="Tech",
-            profile="think_tank",
-            kind="analysis",
+            profile="branzowe",
             tier=1,
             publisher_group="Grupa A",
             rss_url="https://disabled.example.pl/rss.xml",
@@ -504,8 +466,7 @@ def test_fetch_all_articles_skips_disabled_and_reports_403_and_bad_xml() -> None
         SourceConfig(
             name="Zablokowane 403",
             category="Gospodarka",
-            profile="think_tank",
-            kind="analysis",
+            profile="branzowe",
             tier=1,
             publisher_group="Grupa B",
             rss_url="https://blocked.example.pl/rss.xml",
@@ -514,7 +475,6 @@ def test_fetch_all_articles_skips_disabled_and_reports_403_and_bad_xml() -> None
             name="Zepsuty XML",
             category="Tech",
             profile="branzowe",
-            kind="news",
             tier=2,
             publisher_group="Grupa C",
             rss_url="https://badxml.example.pl/rss.xml",
@@ -523,7 +483,6 @@ def test_fetch_all_articles_skips_disabled_and_reports_403_and_bad_xml() -> None
             name="Działające",
             category="Gospodarka",
             profile="dziennik",
-            kind="news",
             tier=1,
             publisher_group="Grupa D",
             rss_url="https://ok.example.pl/rss.xml",
@@ -531,7 +490,7 @@ def test_fetch_all_articles_skips_disabled_and_reports_403_and_bad_xml() -> None
     ]
 
     report = fetch_all_articles_with_report(
-        sources, lookback_hours=48, transport=httpx.MockTransport(handler)
+        sources, lookback_hours=30, transport=httpx.MockTransport(handler)
     )
     assert "https://disabled.example.pl/rss.xml" not in requested_urls
     assert report.disabled_feeds == ["Wyłączone"]
@@ -570,30 +529,20 @@ def test_build_edition_enforces_freshness_window() -> None:
         "DGP", "Polska", "dziennik", "Świeży komunikat rządu", "Lead.", "https://gazetaprawna.pl/fresh", hours_ago=10, tier=1
     )
     stale_news = _make_article(
-        "Rp", "Polska", "dziennik", "Stary artykuł sprzed trzech dni", "Lead.", "https://rp.pl/stale", hours_ago=80, tier=1
-    )
-    fresh_analysis = _make_article(
-        "OSW", "Świat", "think_tank", "Świeża analiza OSW", "Lead.", "https://www.osw.waw.pl/fresh", hours_ago=40, kind="analysis", tier=1
-    )
-    stale_analysis = _make_article(
-        "PISM", "Świat", "think_tank", "Stara analiza PISM", "Lead.", "https://pism.pl/stale", hours_ago=96, kind="analysis", tier=1
+        "Rp", "Polska", "dziennik", "Stary artykuł sprzed dwóch dni", "Lead.", "https://rp.pl/stale", hours_ago=40, tier=1
     )
 
     edition, stats, _ = build_edition_with_stats(
         articles=[
             fresh_news.model_copy(update={"published_at": now - timedelta(hours=10)}),
-            stale_news.model_copy(update={"published_at": now - timedelta(hours=80)}),
-            fresh_analysis.model_copy(update={"published_at": now - timedelta(hours=40)}),
-            stale_analysis.model_copy(update={"published_at": now - timedelta(hours=96)}),
+            stale_news.model_copy(update={"published_at": now - timedelta(hours=40)}),
         ],
-        lookback_hours=48,
+        lookback_hours=30,
         now=now,
     )
-    assert stats.filtered_stale == 2
+    assert stats.filtered_stale == 1
     assert len(edition.cards) == 1
     assert edition.cards[0].title == "Świeży komunikat rządu"
-    assert len(edition.analyses) == 1
-    assert edition.analyses[0].title == "Świeża analiza OSW"
 
 
 def test_select_news_clusters_guarantees_category_quotas_including_tech_and_caps_at_4() -> None:
@@ -674,30 +623,7 @@ def test_select_news_clusters_guarantees_category_quotas_including_tech_and_caps
     assert "s-Tech-1-t2" in {c.cluster_id for c in selected}
 
 
-def test_select_analyses_sorts_by_tier_then_recency_and_limits_one_per_publisher() -> None:
-    articles = [
-        _make_article("OSW", "Świat", "think_tank", "OSW starsza", "Lead.", "https://www.osw.waw.pl/1", hours_ago=4, kind="analysis", tier=1, publisher_group="OSW"),
-        _make_article("OSW", "Świat", "think_tank", "OSW nowsza", "Lead.", "https://www.osw.waw.pl/2", hours_ago=1, kind="analysis", tier=1, publisher_group="OSW"),
-        _make_article("OSW Bis", "Świat", "think_tank", "OSW ta sama grupa", "Lead.", "https://oswbis.pl/1", hours_ago=1, kind="analysis", tier=1, publisher_group="OSW"),
-        _make_article("PISM", "Świat", "think_tank", "PISM", "Lead.", "https://pism.pl/1", hours_ago=2, kind="analysis", tier=1, publisher_group="PISM"),
-        _make_article("Sekurak", "Tech", "think_tank", "Sekurak", "Lead.", "https://sekurak.pl/1", hours_ago=3, kind="analysis", tier=1, publisher_group="Securitum"),
-        _make_article("OKO.press", "Polska", "think_tank", "OKO", "Lead.", "https://oko.press/1", hours_ago=5, kind="analysis", tier=1, publisher_group="Fundacja OKO"),
-        _make_article("300Gospodarka", "Gospodarka", "think_tank", "300G", "Lead.", "https://300gospodarka.pl/1", hours_ago=6, kind="analysis", tier=1, publisher_group="300Media"),
-        _make_article("Blog T2", "Tech", "branzowe", "T2 najnowszy", "Lead.", "https://blogt2.pl/1", hours_ago=0, kind="analysis", tier=2, publisher_group="Blog T2"),
-    ]
-
-    selected = select_analyses(articles, max_items=4)
-    assert len(selected) == 4
-    # Najpierw tier 1 po świeżości; OSW i "OSW Bis" (ta sama grupa) nie zajmują dwóch slotów.
-    assert [a.url for a in selected] == [
-        "https://www.osw.waw.pl/2",
-        "https://pism.pl/1",
-        "https://sekurak.pl/1",
-        "https://oko.press/1",
-    ]
-
-
-def test_build_edition_with_stats_produces_two_tracks_and_registry() -> None:
+def test_build_edition_with_stats_and_registry() -> None:
     articles = [
         _make_article(
             "Dziennik Gazeta Prawna",
@@ -706,7 +632,6 @@ def test_build_edition_with_stats_produces_two_tracks_and_registry() -> None:
             "GUS podał wstępny odczyt inflacji za grudzień 2026 roku",
             "Według szybkiego szacunku GUS ceny w grudniu wzrosły o 2,6 proc. rok do roku.",
             "https://www.gazetaprawna.pl/inflacja",
-            kind="news",
             tier=1,
             publisher_group="Grupa Infor PL",
         ),
@@ -717,20 +642,8 @@ def test_build_edition_with_stats_produces_two_tracks_and_registry() -> None:
             "Szybki odczyt inflacji GUS za grudzień 2026 roku",
             "Główny Urząd Statystyczny opublikował wstępny odczyt inflacji CPI za grudzień.",
             "https://www.bankier.pl/inflacja",
-            kind="news",
             tier=2,
             publisher_group="Bonnier Business Polska",
-        ),
-        _make_article(
-            "OSW",
-            "Świat",
-            "think_tank",
-            "Analiza sytuacji energetycznej w regionie",
-            "Ośrodek Studiów Wschodnich podsumowuje zmiany na rynku przesyłu gazu.",
-            "https://www.osw.waw.pl/analiza-1",
-            kind="analysis",
-            tier=1,
-            publisher_group="Ośrodek Studiów Wschodnich",
         ),
     ]
     sample_sources = [
@@ -738,7 +651,6 @@ def test_build_edition_with_stats_produces_two_tracks_and_registry() -> None:
             name="Dziennik Gazeta Prawna",
             category="Gospodarka",
             profile="dziennik",
-            kind="news",
             tier=1,
             publisher_group="Grupa Infor PL",
             rss_url="https://www.gazetaprawna.pl/.feed",
@@ -747,7 +659,6 @@ def test_build_edition_with_stats_produces_two_tracks_and_registry() -> None:
             name="Wyłączone źródło",
             category="Tech",
             profile="branzowe",
-            kind="news",
             tier=2,
             publisher_group="Test",
             rss_url="https://disabled.example.pl/rss",
@@ -757,7 +668,6 @@ def test_build_edition_with_stats_produces_two_tracks_and_registry() -> None:
             name="Gazeta.pl — Wiadomości",
             category="Polska",
             profile="portal",
-            kind="news",
             tier=2,
             publisher_group="Grupa Agora",
             rss_url="https://rss.gazeta.pl/pub/rss/wiadomosci.xml",
@@ -768,10 +678,9 @@ def test_build_edition_with_stats_produces_two_tracks_and_registry() -> None:
     edition, stats, _ = build_edition_with_stats(
         articles=articles,
         threshold=0.32,
-        max_cards=12,
+        max_cards=10,
         min_per_category=2,
         max_per_category=4,
-        max_analyses=4,
         now=datetime(2026, 12, 30, 6, 0, tzinfo=timezone(timedelta(hours=1))),
         total_feeds=2,
         ok_feeds=2,
@@ -783,11 +692,8 @@ def test_build_edition_with_stats_produces_two_tracks_and_registry() -> None:
     assert edition.mode == "deterministic"
     assert len(edition.cards) == 1
     assert edition.cards[0].publisher_count == 2
-    assert len(edition.analyses) == 1
     assert stats.news_articles == 2
-    assert stats.analysis_articles == 1
     assert stats.selected_cards == 1
-    assert stats.selected_analyses == 1
 
     registry = build_sources_registry(sample_sources)
     assert [r.name for r in registry] == [
@@ -800,31 +706,38 @@ def test_build_edition_with_stats_produces_two_tracks_and_registry() -> None:
 
     dumped = edition.model_dump()
     assert "why_it_matters" not in dumped["cards"][0]
+    assert "analyses" not in dumped
     assert edition.cards[0].title == "GUS podał wstępny odczyt inflacji za grudzień 2026 roku"
     assert edition.cards[0].source_count == 2
     assert edition.cards[0].sources[0].publisher_group == "Grupa Infor PL"
-    assert edition.analyses[0].source_name == "OSW"
 
     # Kompatybilny wrapper
     edition2 = build_edition_from_articles(articles=articles, threshold=0.32)
     assert len(edition2.cards) == 1
-    assert len(edition2.analyses) == 1
 
 
 def test_sources_yaml_and_latest_json_are_valid() -> None:
     sources = load_sources(SOURCES_PATH)
-    assert 40 <= len(sources) <= 50
+    assert 38 <= len(sources) <= 44
     assert {s.category for s in sources} == {"Polska", "Świat", "Gospodarka", "Tech"}
     assert {s.profile for s in sources} == {
         "dziennik",
         "nadawca",
         "portal",
         "branzowe",
-        "think_tank",
     }
-    assert {s.kind for s in sources} == {"news", "analysis"}
     assert all(s.publisher_group.strip() for s in sources)
     assert all("pap-mediaroom.pl" not in s.rss_url for s in sources)
+
+    # Usunięte źródła publicystyczne/esejowe nie powinny wracać do listy.
+    removed_names = {
+        "OKO.press",
+        "Klub Jagielloński",
+        "Krytyka Polityczna",
+        "OSW",
+        "PISM",
+    }
+    assert removed_names.isdisjoint({s.name for s in sources})
 
     # Brak etykiet i preferencji ideologicznych w PROFILE_PRIORITY.
     assert set(PROFILE_PRIORITY.keys()) == {
@@ -832,7 +745,6 @@ def test_sources_yaml_and_latest_json_are_valid() -> None:
         "nadawca",
         "portal",
         "branzowe",
-        "think_tank",
     }
     assert PROFILE_PRIORITY["nadawca"] == PROFILE_PRIORITY["portal"]
 
@@ -855,7 +767,7 @@ def test_sources_yaml_and_latest_json_are_valid() -> None:
     edition = Edition.model_validate(mock_data)
     assert edition.mode == "deterministic"
     assert 1 <= len(edition.cards) <= 10
-    assert len(edition.analyses) <= 4
+    assert "analyses" not in mock_data
     assert len(edition.sources_registry) == sum(1 for s in sources if s.enabled)
     assert all(card.source_count == len(card.sources) for card in edition.cards)
     assert all(1 <= card.publisher_count <= card.source_count for card in edition.cards)
@@ -869,7 +781,6 @@ def test_fetch_all_articles_continues_when_single_feed_fails(
         name="Niedostępne źródło",
         category="Polska",
         profile="portal",
-        kind="news",
         tier=2,
         publisher_group="Grupa X",
         rss_url="https://broken.example.com/rss.xml",
@@ -877,8 +788,7 @@ def test_fetch_all_articles_continues_when_single_feed_fails(
     working_source = SourceConfig(
         name="Działające źródło",
         category="Tech",
-        profile="think_tank",
-        kind="analysis",
+        profile="branzowe",
         tier=1,
         publisher_group="Grupa Y",
         rss_url="https://working.example.com/rss.xml",
@@ -886,11 +796,10 @@ def test_fetch_all_articles_continues_when_single_feed_fails(
     expected_article = _make_article(
         "Działające źródło",
         "Tech",
-        "think_tank",
+        "branzowe",
         "Nowa wersja biblioteki Python wydana",
         "Wydano stabilną wersję poprawiającą wydajność parsera.",
         "https://working.example.com/article-1",
-        kind="analysis",
         tier=1,
     )
 
@@ -904,7 +813,6 @@ def test_fetch_all_articles_continues_when_single_feed_fails(
     result = fetch_all_articles([failing_source, working_source], lookback_hours=24)
     assert len(result) == 1
     assert result[0].source_name == "Działające źródło"
-    assert result[0].kind == "analysis"
     assert result[0].tier == 1
 
 
@@ -934,18 +842,15 @@ def test_state_persistence_and_repeat_penalty(tmp_path: Path) -> None:
     # Zapis i odczyt state.json
     state_path = tmp_path / "state.json"
     edition = build_edition_from_articles(
-        articles=[
-            _make_article("OSW", "Świat", "think_tank", "Analiza dnia pierwsza", "Opis analizy energetycznej dla Europy.", "https://osw.waw.pl/a1", kind="analysis", tier=1),
-            *repeated_cluster.articles,
-        ],
+        articles=repeated_cluster.articles,
         threshold=0.32,
     )
-    saved = save_state(state_path, edition, [repeated_cluster])
+    save_state(state_path, edition, [repeated_cluster])
     loaded = load_state(state_path)
     assert loaded is not None
     assert loaded.cluster_hashes == [compute_cluster_hash(repeated_cluster)]
     assert "https://gazetaprawna.pl/old" in loaded.canonical_urls
-    assert saved.analysis_urls == ["https://osw.waw.pl/a1"]
+    assert len(loaded.card_fingerprints) == 1
 
     # Świeży klaster (2.0) wygrywa z powtórką (3.0 * 0.45 = 1.35)
     selected = select_news_clusters(
@@ -958,12 +863,6 @@ def test_state_persistence_and_repeat_penalty(tmp_path: Path) -> None:
     )
     assert [c.cluster_id for c in selected] == ["swiezy", "powtorka"]
 
-    # W analizach świeży artykuł wyprzedza powtórkę nawet z tego samego tieru.
-    old_analysis = _make_article("OSW", "Świat", "think_tank", "Stara analiza", "Lead.", "https://osw.waw.pl/a1", hours_ago=0, kind="analysis", tier=1)
-    new_analysis = _make_article("PISM", "Świat", "think_tank", "Nowa analiza", "Lead.", "https://pism.pl/a2", hours_ago=5, kind="analysis", tier=1)
-    picked_analyses = select_analyses([old_analysis, new_analysis], max_items=2, prev_state=loaded)
-    assert [a.url for a in picked_analyses] == ["https://pism.pl/a2", "https://osw.waw.pl/a1"]
-
 
 def test_archive_retention_keeps_only_newest_n(tmp_path: Path) -> None:
     archive_dir = tmp_path / "editions"
@@ -974,7 +873,6 @@ def test_archive_retention_keeps_only_newest_n(tmp_path: Path) -> None:
             "next_edition_at": "2026-12-29T07:00:00+01:00",
             "mode": "deterministic",
             "cards": [],
-            "analyses": [],
         }
     )
 
@@ -1016,17 +914,16 @@ def test_ci_mode_error_classification_and_fallback_url() -> None:
         return httpx.Response(200, text=ok_rss)
 
     sources = [
-        SourceConfig(name="CI Skip", category="Polska", profile="portal", kind="news", tier=2, publisher_group="G0", rss_url="https://skip.example.pl/rss", ci_enabled=False),
-        SourceConfig(name="Timeout", category="Polska", profile="portal", kind="news", tier=1, publisher_group="G1", rss_url="https://timeout.example.pl/rss"),
-        SourceConfig(name="E403", category="Polska", profile="portal", kind="news", tier=2, publisher_group="G2", rss_url="https://403.example.pl/rss"),
-        SourceConfig(name="E503", category="Świat", profile="portal", kind="news", tier=2, publisher_group="G3", rss_url="https://503.example.pl/rss"),
-        SourceConfig(name="Empty", category="Tech", profile="think_tank", kind="analysis", tier=1, publisher_group="G4", rss_url="https://empty.example.pl/rss"),
-        SourceConfig(name="BadXML", category="Tech", profile="branzowe", kind="news", tier=2, publisher_group="G5", rss_url="https://badxml.example.pl/rss"),
+        SourceConfig(name="CI Skip", category="Polska", profile="portal", tier=2, publisher_group="G0", rss_url="https://skip.example.pl/rss", ci_enabled=False),
+        SourceConfig(name="Timeout", category="Polska", profile="portal", tier=1, publisher_group="G1", rss_url="https://timeout.example.pl/rss"),
+        SourceConfig(name="E403", category="Polska", profile="portal", tier=2, publisher_group="G2", rss_url="https://403.example.pl/rss"),
+        SourceConfig(name="E503", category="Świat", profile="portal", tier=2, publisher_group="G3", rss_url="https://503.example.pl/rss"),
+        SourceConfig(name="Empty", category="Tech", profile="branzowe", tier=1, publisher_group="G4", rss_url="https://empty.example.pl/rss"),
+        SourceConfig(name="BadXML", category="Tech", profile="branzowe", tier=2, publisher_group="G5", rss_url="https://badxml.example.pl/rss"),
         SourceConfig(
             name="WithFallback",
             category="Gospodarka",
             profile="dziennik",
-            kind="news",
             tier=1,
             publisher_group="G6",
             rss_url="https://primary.example.pl/rss",
@@ -1035,7 +932,7 @@ def test_ci_mode_error_classification_and_fallback_url() -> None:
     ]
 
     report = fetch_all_articles_with_report(
-        sources, lookback_hours=48, transport=httpx.MockTransport(handler), ci_mode=True
+        sources, lookback_hours=30, transport=httpx.MockTransport(handler), ci_mode=True
     )
     assert "https://skip.example.pl/rss" not in calls
     assert report.disabled_feeds == ["CI Skip"]
@@ -1051,16 +948,13 @@ def test_ci_mode_error_classification_and_fallback_url() -> None:
     assert report.articles[0].source_name == "WithFallback"
 
 
-def test_evaluate_warnings_flags_tier1_drop_and_empty_tracks() -> None:
-    warnings = _evaluate_warnings(
-        tier1_total=10, tier1_ok=6, selected_cards=0, selected_analyses=0
-    )
-    assert len(warnings) == 3
+def test_evaluate_warnings_flags_tier1_drop_and_empty_edition() -> None:
+    warnings = _evaluate_warnings(tier1_total=10, tier1_ok=6, selected_cards=0)
+    assert len(warnings) == 2
     assert any("tier 1" in w.lower() for w in warnings)
-    assert any("tor 1" in w.lower() for w in warnings)
-    assert any("tor 2" in w.lower() for w in warnings)
+    assert any("0 kart" in w.lower() for w in warnings)
 
-    assert _evaluate_warnings(tier1_total=10, tier1_ok=9, selected_cards=12, selected_analyses=4) == []
+    assert _evaluate_warnings(tier1_total=10, tier1_ok=9, selected_cards=10) == []
 
 
 def test_validate_edition_quality_gate() -> None:
@@ -1091,11 +985,9 @@ def test_validate_edition_quality_gate() -> None:
                 ],
             }
         ],
-        "analyses": [],
     }
-    errors = validate_edition_data(bad_data, min_cards=6, min_analyses=1)
-    assert any("za mało kart" in e for e in errors)
-    assert any("za mało analiz" in e for e in errors)
+    errors = validate_edition_data(bad_data, min_cards=6)
+    assert any("za mało kart" in e.lower() for e in errors)
     assert any("why_it_matters" in e for e in errors)
     assert any("encję HTML" in e for e in errors)
     assert any("zbyt krótki" in e for e in errors)
@@ -1353,66 +1245,6 @@ def test_cluster_separates_lidl_and_biedronka_and_refines_categories() -> None:
     )
 
 
-def test_select_analyses_skips_items_overlapping_track1_cards() -> None:
-    bartoszewski_cluster = ArticleCluster(
-        cluster_id="polska-bartoszewski",
-        category="Polska",
-        articles=[
-            _make_article(
-                "Puls Biznesu",
-                "Polska",
-                "dziennik",
-                "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
-                "Sąd Apelacyjny w Warszawie podtrzymał wyrok zasądzający kilkanaście mln zł od Bartoszewskiego. Premier przyjął dymisję wiceministra spraw zagranicznych.",
-                "https://pb.pl/bart",
-                tier=1,
-                publisher_group="Bonnier",
-            ),
-            _make_article(
-                "DGP",
-                "Polska",
-                "dziennik",
-                "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych po wyroku sądu",
-                "Sąd apelacyjny podjął prawomocną decyzję w sprawie Bartoszewskiego.",
-                "https://dgp.pl/bart",
-                tier=1,
-                publisher_group="Infor",
-            ),
-        ],
-    )
-    dup_analysis = _make_article(
-        "OKO.press",
-        "Polska",
-        "think_tank",
-        "Dymisja wiceszefa MSZ Teofila Bartoszewskiego. Sąd orzekł, że przywłaszczył miliony złotych",
-        "Niekorzystny dla Teofila Bartoszewskiego prawomocny wyrok wydał Sąd Apelacyjny w Warszawie. Premier odwołał go ze stanowiska.",
-        "https://oko.press/bart",
-        hours_ago=0,
-        kind="analysis",
-        tier=1,
-        publisher_group="Fundacja OKO",
-    )
-    distinct_analysis = _make_article(
-        "PISM",
-        "Świat",
-        "think_tank",
-        "Ukraina demonstruje możliwości produkcji własnych systemów rakietowych",
-        "Analiza potencjału przemysłu obronnego Ukrainy i niezależności technologicznej.",
-        "https://pism.pl/rakiety",
-        hours_ago=2,
-        kind="analysis",
-        tier=1,
-        publisher_group="PISM",
-    )
-
-    selected = select_analyses(
-        [dup_analysis, distinct_analysis],
-        max_items=4,
-        selected_clusters=[bartoszewski_cluster],
-    )
-    assert [a.url for a in selected] == ["https://pism.pl/rakiety"]
-
-
 def test_state_repeat_detection_catches_rephrased_story_via_fingerprints(
     tmp_path: Path,
 ) -> None:
@@ -1549,31 +1381,5 @@ def test_state_repeat_detection_catches_rephrased_story_via_fingerprints(
         repeat_penalty=0.45,
     )
     assert [c.cluster_id for c in selected_equal] == ["day2-equal-fresh", "day2-cyber-rephrased"]
-
-
-def test_separate_lookback_windows_for_news_and_analyses() -> None:
-    now = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
-    fresh_news = _make_article(
-        "DGP", "Polska", "dziennik", "Świeży komunikat ministerstwa", "Ministerstwo ogłosiło projekt zmian.", "https://dgp.pl/fresh", hours_ago=12, tier=1
-    ).model_copy(update={"published_at": now - timedelta(hours=12)})
-    stale_news = _make_article(
-        "Rp", "Polska", "dziennik", "Starszy komunikat sprzed półtorej doby", "Wczorajsza decyzja urzędu.", "https://rp.pl/stale", hours_ago=36, tier=1
-    ).model_copy(update={"published_at": now - timedelta(hours=36)})
-    older_analysis = _make_article(
-        "OSW", "Świat", "think_tank", "Pogłębiona analiza bezpieczeństwa energetycznego", "Opracowanie z przedwczoraj nadal aktualne.", "https://osw.waw.pl/analiza-60h", hours_ago=60, kind="analysis", tier=1
-    ).model_copy(update={"published_at": now - timedelta(hours=60)})
-    very_old_analysis = _make_article(
-        "PISM", "Świat", "think_tank", "Zbyt stara analiza sprzed czterech dni", "Poza oknem 72 godzin.", "https://pism.pl/analiza-90h", hours_ago=90, kind="analysis", tier=1
-    ).model_copy(update={"published_at": now - timedelta(hours=90)})
-
-    edition, stats, _ = build_edition_with_stats(
-        articles=[fresh_news, stale_news, older_analysis, very_old_analysis],
-        lookback_hours=30,
-        analysis_lookback_hours=72,
-        now=now,
-    )
-    assert stats.filtered_stale == 2
-    assert [c.title for c in edition.cards] == ["Świeży komunikat ministerstwa"]
-    assert [a.title for a in edition.analyses] == ["Pogłębiona analiza bezpieczeństwa energetycznego"]
 
 

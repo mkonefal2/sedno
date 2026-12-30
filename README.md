@@ -2,13 +2,13 @@
 
 > **Sedno — 10 faktów rano. Bez scrollowania.**
 
-Minimalistyczna polska aplikacja typu *finite news* (anty-doomscrolling). Jedno skończone wydanie dziennie (maks. 10 kart wydarzeń + do 4 analiz dla chętnych), bez nieskończonego scrollowania, bez kont użytkowników, bez etykiet politycznych i bez algorytmów zaangażowania.
+Minimalistyczna polska aplikacja typu *finite news* (anty-doomscrolling). Jedno skończone wydanie dziennie (maks. 10 faktów dnia potwierdzonych przez niezależnych wydawców), bez nieskończonego scrollowania, bez kont użytkowników, bez etykiet politycznych, bez publicystyki i bez algorytmów zaangażowania.
 
 ## Struktura monorepo
 
 - [`/pipeline`](pipeline/) — w 100% deterministyczny generator wydania w Pythonie 3.11+ (RSS → czyszczenie clickbaitu i szumu → hybrydowa klasteryzacja TF-IDF `char_wb` + pseudostemy → deduplikacja grup wydawniczych → walidacja Pydantic → `web/public/data/latest.json` z osadzonym rejestrem źródeł).
 - [`/web`](web/) — aplikacja PWA (React + TypeScript + Vite + Tailwind CSS + `vite-plugin-pwa` + Capacitor) w estetyce „cyfrowego papieru”.
-- [`.github/workflows/daily-edition.yml`](.github/workflows/daily-edition.yml) — codzienna automatyzacja o 05:00 UTC: generuje wydanie z rozdzielnym oknem świeżości (30h dla newsów, 72h dla analiz), uruchamia bramkę jakości i testy `pytest`, publikuje dane na osobnym branchu `editions-data` i wykonuje opcjonalny deploy na Cloudflare Pages (gdy skonfigurowano sekrety `CLOUDFLARE_API_TOKEN` i `CLOUDFLARE_ACCOUNT_ID`).
+- [`.github/workflows/daily-edition.yml`](.github/workflows/daily-edition.yml) — codzienna automatyzacja o 05:00 UTC: generuje wydanie z oknem świeżości 30h, uruchamia bramkę jakości i testy `pytest`, publikuje dane na osobnym branchu `editions-data` i wykonuje opcjonalny deploy na Cloudflare Pages (gdy skonfigurowano sekrety `CLOUDFLARE_API_TOKEN` i `CLOUDFLARE_ACCOUNT_ID`).
 
 Komunikacja między warstwami odbywa się wyłącznie przez statyczny plik [`web/public/data/latest.json`](web/public/data/latest.json).
 

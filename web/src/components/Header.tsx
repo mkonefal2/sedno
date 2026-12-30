@@ -8,7 +8,6 @@ interface HeaderProps {
   currentIndex: number;
   totalCards: number;
   isCompleted: boolean;
-  isAnalysesTab?: boolean;
   theme: Theme;
   onToggleTheme: () => void;
   onOpenAbout: () => void;
@@ -22,7 +21,6 @@ export function Header({
   currentIndex,
   totalCards,
   isCompleted,
-  isAnalysesTab = false,
   theme,
   onToggleTheme,
   onOpenAbout,
@@ -33,7 +31,7 @@ export function Header({
     totalCards === 0 ? 0 : isCompleted ? totalCards : Math.min(currentIndex + 1, totalCards);
   const progressPct = totalCards === 0 ? 0 : (displayStep / totalCards) * 100;
   const generatedTime = formatEditionTime(generatedAt);
-  const showCardControls = totalCards > 0 && !isAnalysesTab;
+  const showCardControls = totalCards > 0;
 
   return (
     <header className="sticky top-0 lg:static z-30 w-full bg-paper-bg/95 dark:bg-night-bg/95 lg:bg-paper-bg lg:dark:bg-night-bg backdrop-blur-sm lg:backdrop-blur-none safe-top">

@@ -1,13 +1,7 @@
 export type Category = 'Polska' | 'Świat' | 'Gospodarka' | 'Tech';
 
-export type EditorialProfile =
-  | 'dziennik'
-  | 'nadawca'
-  | 'portal'
-  | 'branzowe'
-  | 'think_tank';
+export type EditorialProfile = 'dziennik' | 'nadawca' | 'portal' | 'branzowe';
 
-export type SourceKind = 'news' | 'analysis';
 export type SourceTier = 1 | 2 | 3;
 
 export interface SourceItem {
@@ -28,24 +22,10 @@ export interface Card {
   sources: SourceItem[];
 }
 
-export interface AnalysisItem {
-  id: string;
-  category: Category;
-  title: string;
-  what_happened: string;
-  source_name: string;
-  profile: EditorialProfile | string;
-  publisher_group?: string;
-  tier: SourceTier;
-  url: string;
-  published_at: string;
-}
-
 export interface RegisteredSource {
   name: string;
   category: Category;
   profile: EditorialProfile | string;
-  kind: SourceKind;
   tier: SourceTier;
   publisher_group: string;
   url: string;
@@ -57,7 +37,6 @@ export interface Edition {
   next_edition_at: string;
   mode?: 'deterministic';
   cards: Card[];
-  analyses?: AnalysisItem[];
   sources_registry?: RegisteredSource[];
 }
 
@@ -93,16 +72,11 @@ export const PROFILE_META: Record<EditorialProfile, ProfileMeta> = {
     dotClass: 'bg-[#8C7451]',
     badgeClass: 'text-[#756042] dark:text-[#C8B28F]',
   },
-  think_tank: {
-    label: 'Analityczne',
-    color: '#7D5A6B',
-    dotClass: 'bg-[#7D5A6B]',
-    badgeClass: 'text-[#6D4C5C] dark:text-[#CCA7B9]',
-  },
 };
 
 const LEGACY_PROFILE_MAP: Record<string, EditorialProfile> = {
   agencja: 'branzowe',
+  think_tank: 'branzowe',
   centrum: 'portal',
   liberalne: 'portal',
   konserwatywne: 'portal',
@@ -124,5 +98,4 @@ export const PROFILE_ORDER: EditorialProfile[] = [
   'nadawca',
   'portal',
   'branzowe',
-  'think_tank',
 ];

@@ -32,7 +32,6 @@ export default {
           nadawca: '#526A85',
           portal: '#7B8584',
           branzowe: '#8C7451',
-          think_tank: '#7D5A6B',
         },
       },
     },

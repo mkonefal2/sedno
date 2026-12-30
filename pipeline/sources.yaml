@@ -1,10 +1,9 @@
-# Lista polskich kanałów RSS monitorowanych przez Sedno.
+# Lista 41 polskich kanałów RSS monitorowanych przez Sedno.
 # Dozwolone kategorie: Polska, Świat, Gospodarka, Tech
 # Dozwolone profile (obiektywny typ medium, bez etykiet politycznych):
-#   dziennik, nadawca, portal, branzowe, think_tank
-# Dozwolone rodzaje (kind): news, analysis
+#   dziennik, nadawca, portal, branzowe
 # Dozwolone poziomy jakości (tier):
-#   1 (dzienniki / wyspecjalizowane redakcje branżowe / instytuty i redakcje analityczne)
+#   1 (dzienniki i wyspecjalizowane redakcje branżowe/eksperckie)
 #   2 (portale ogólnoinformacyjne, nadawcy radiowo-telewizyjni, popularne serwisy branżowe)
 #   3 (serwisy o obniżonym rygorze redakcyjnym)
 # Wymagane pole publisher_group: grupa kapitałowa / wydawca (do deduplikacji głosów w rankingu).
@@ -15,11 +14,10 @@
 #   fallback_rss_url: "https://..." (opcjonalny adres zapasowy używany przy błędzie głównego RSS)
 
 sources:
-  # --- Polska ---
+  # --- Polska (11) ---
   - name: "Rzeczpospolita"
     category: "Polska"
     profile: "dziennik"
-    kind: "news"
     tier: 1
     publisher_group: "Gremi Media"
     rss_url: "https://www.rp.pl/rss_main"
@@ -27,7 +25,6 @@ sources:
   - name: "Dziennik Gazeta Prawna"
     category: "Polska"
     profile: "dziennik"
-    kind: "news"
     tier: 1
     publisher_group: "Grupa Infor PL"
     rss_url: "https://www.gazetaprawna.pl/.feed"
@@ -35,7 +32,6 @@ sources:
   - name: "RMF24 — Fakty"
     category: "Polska"
     profile: "nadawca"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa RMF"
     rss_url: "https://www.rmf24.pl/fakty/polska/feed"
@@ -43,7 +39,6 @@ sources:
   - name: "Polsat News — Polska"
     category: "Polska"
     profile: "nadawca"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa Polsat Plus"
     rss_url: "https://www.polsatnews.pl/rss/polska.xml"
@@ -51,7 +46,6 @@ sources:
   - name: "TVN24 — Polska"
     category: "Polska"
     profile: "nadawca"
-    kind: "news"
     tier: 2
     publisher_group: "Warner Bros. Discovery"
     rss_url: "https://tvn24.pl/polska.xml"
@@ -59,7 +53,6 @@ sources:
   - name: "Onet — Wiadomości"
     category: "Polska"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Ringier Axel Springer Polska"
     rss_url: "https://wiadomosci.onet.pl/.feed"
@@ -67,7 +60,6 @@ sources:
   - name: "WP Wiadomości"
     category: "Polska"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Wirtualna Polska Holding"
     rss_url: "https://wiadomosci.wp.pl/rss.xml"
@@ -75,7 +67,6 @@ sources:
   - name: "Interia — Kraj"
     category: "Polska"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa Polsat Plus"
     rss_url: "https://wydarzenia.interia.pl/kraj/feed"
@@ -83,7 +74,6 @@ sources:
   - name: "Gazeta.pl — Wiadomości"
     category: "Polska"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa Agora"
     rss_url: "https://rss.gazeta.pl/pub/rss/wiadomosci.xml"
@@ -92,7 +82,6 @@ sources:
   - name: "Niezależna.pl"
     category: "Polska"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Słowo Niezależne"
     rss_url: "https://niezalezna.pl/feed"
@@ -100,40 +89,14 @@ sources:
   - name: "Do Rzeczy"
     category: "Polska"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "PMPG Polskie Media"
     rss_url: "https://dorzeczy.pl/feed/"
 
-  - name: "OKO.press"
-    category: "Polska"
-    profile: "think_tank"
-    kind: "analysis"
-    tier: 1
-    publisher_group: "Fundacja OKO"
-    rss_url: "https://oko.press/feed"
-
-  - name: "Klub Jagielloński"
-    category: "Polska"
-    profile: "think_tank"
-    kind: "analysis"
-    tier: 1
-    publisher_group: "Klub Jagielloński"
-    rss_url: "https://klubjagiellonski.pl/feed/"
-
-  - name: "Krytyka Polityczna"
-    category: "Polska"
-    profile: "think_tank"
-    kind: "analysis"
-    tier: 1
-    publisher_group: "Stowarzyszenie im. Stanisława Brzozowskiego"
-    rss_url: "https://krytykapolityczna.pl/feed/"
-
-  # --- Świat ---
+  # --- Świat (9) ---
   - name: "Deutsche Welle"
     category: "Świat"
     profile: "nadawca"
-    kind: "news"
     tier: 2
     publisher_group: "Deutsche Welle (ARD)"
     rss_url: "https://rss.dw.com/rdf/rss-pol-all"
@@ -142,7 +105,6 @@ sources:
   - name: "RMF24 — Świat"
     category: "Świat"
     profile: "nadawca"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa RMF"
     rss_url: "https://www.rmf24.pl/fakty/swiat/feed"
@@ -150,7 +112,6 @@ sources:
   - name: "Polsat News — Świat"
     category: "Świat"
     profile: "nadawca"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa Polsat Plus"
     rss_url: "https://www.polsatnews.pl/rss/swiat.xml"
@@ -158,7 +119,6 @@ sources:
   - name: "TVN24 — Świat"
     category: "Świat"
     profile: "nadawca"
-    kind: "news"
     tier: 2
     publisher_group: "Warner Bros. Discovery"
     rss_url: "https://tvn24.pl/swiat.xml"
@@ -166,7 +126,6 @@ sources:
   - name: "Wprost — Świat"
     category: "Świat"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "PMPG Polskie Media"
     rss_url: "https://www.wprost.pl/rss/swiat"
@@ -174,7 +133,6 @@ sources:
   - name: "Onet — Świat"
     category: "Świat"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Ringier Axel Springer Polska"
     rss_url: "https://wiadomosci.onet.pl/swiat.feed"
@@ -182,7 +140,6 @@ sources:
   - name: "Interia — Świat"
     category: "Świat"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa Polsat Plus"
     rss_url: "https://wydarzenia.interia.pl/zagranica/feed"
@@ -190,7 +147,6 @@ sources:
   - name: "wPolityce.pl — Świat"
     category: "Świat"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Fratria"
     rss_url: "https://wpolityce.pl/rss/swiat.xml"
@@ -198,32 +154,14 @@ sources:
   - name: "Defence24"
     category: "Świat"
     profile: "branzowe"
-    kind: "news"
     tier: 1
     publisher_group: "Grupa Defence24"
     rss_url: "https://defence24.pl/rss"
 
-  - name: "OSW"
-    category: "Świat"
-    profile: "think_tank"
-    kind: "analysis"
-    tier: 1
-    publisher_group: "Ośrodek Studiów Wschodnich"
-    rss_url: "https://www.osw.waw.pl/pl/rss.xml"
-
-  - name: "PISM"
-    category: "Świat"
-    profile: "think_tank"
-    kind: "analysis"
-    tier: 1
-    publisher_group: "Polski Instytut Spraw Międzynarodowych"
-    rss_url: "https://pism.pl/rss"
-
-  # --- Gospodarka ---
+  # --- Gospodarka (12) ---
   - name: "Puls Biznesu"
     category: "Gospodarka"
     profile: "dziennik"
-    kind: "news"
     tier: 1
     publisher_group: "Bonnier Business Polska"
     rss_url: "https://www.pb.pl/rss/najnowsze.xml"
@@ -231,7 +169,6 @@ sources:
   - name: "Parkiet"
     category: "Gospodarka"
     profile: "dziennik"
-    kind: "news"
     tier: 1
     publisher_group: "Gremi Media"
     rss_url: "https://www.parkiet.com/rss_main"
@@ -239,7 +176,6 @@ sources:
   - name: "Rzeczpospolita — Ekonomia"
     category: "Gospodarka"
     profile: "dziennik"
-    kind: "news"
     tier: 1
     publisher_group: "Gremi Media"
     rss_url: "https://www.rp.pl/rss/451-ekonomia"
@@ -247,15 +183,20 @@ sources:
   - name: "Energetyka24"
     category: "Gospodarka"
     profile: "branzowe"
-    kind: "news"
     tier: 1
     publisher_group: "Grupa Defence24"
     rss_url: "https://energetyka24.com/rss"
 
+  - name: "300Gospodarka"
+    category: "Gospodarka"
+    profile: "branzowe"
+    tier: 1
+    publisher_group: "300Media"
+    rss_url: "https://300gospodarka.pl/feed"
+
   - name: "Bankier.pl"
     category: "Gospodarka"
     profile: "branzowe"
-    kind: "news"
     tier: 2
     publisher_group: "Bonnier Business Polska"
     rss_url: "https://www.bankier.pl/rss/wiadomosci.xml"
@@ -263,7 +204,6 @@ sources:
   - name: "Money.pl"
     category: "Gospodarka"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Wirtualna Polska Holding"
     rss_url: "https://www.money.pl/rss/rss.xml"
@@ -271,7 +211,6 @@ sources:
   - name: "Business Insider Polska"
     category: "Gospodarka"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Ringier Axel Springer Polska"
     rss_url: "https://businessinsider.com.pl/.feed"
@@ -279,7 +218,6 @@ sources:
   - name: "Forsal.pl"
     category: "Gospodarka"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa Infor PL"
     rss_url: "https://forsal.pl/.feed"
@@ -287,7 +225,6 @@ sources:
   - name: "Interia — Biznes"
     category: "Gospodarka"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa Polsat Plus"
     rss_url: "https://biznes.interia.pl/feed"
@@ -295,7 +232,6 @@ sources:
   - name: "TVN24 — Biznes"
     category: "Gospodarka"
     profile: "nadawca"
-    kind: "news"
     tier: 2
     publisher_group: "Warner Bros. Discovery"
     rss_url: "https://tvn24.pl/biznes.xml"
@@ -303,24 +239,14 @@ sources:
   - name: "wPolityce.pl — Gospodarka"
     category: "Gospodarka"
     profile: "portal"
-    kind: "news"
     tier: 2
     publisher_group: "Fratria"
     rss_url: "https://wpolityce.pl/rss/gospodarka.xml"
 
-  - name: "300Gospodarka"
-    category: "Gospodarka"
-    profile: "think_tank"
-    kind: "analysis"
-    tier: 1
-    publisher_group: "300Media"
-    rss_url: "https://300gospodarka.pl/feed"
-
-  # --- Tech ---
+  # --- Tech (9) ---
   - name: "Nauka w Polsce"
     category: "Tech"
     profile: "branzowe"
-    kind: "news"
     tier: 1
     publisher_group: "Polska Agencja Prasowa"
     rss_url: "https://naukawpolsce.pl/all/rss.xml"
@@ -328,31 +254,27 @@ sources:
   - name: "CyberDefence24"
     category: "Tech"
     profile: "branzowe"
-    kind: "news"
     tier: 1
     publisher_group: "Grupa Defence24"
     rss_url: "https://cyberdefence24.pl/rss"
 
   - name: "Niebezpiecznik"
     category: "Tech"
-    profile: "think_tank"
-    kind: "analysis"
+    profile: "branzowe"
     tier: 1
     publisher_group: "Niebezpiecznik"
     rss_url: "https://niebezpiecznik.pl/feed/"
 
   - name: "Sekurak"
     category: "Tech"
-    profile: "think_tank"
-    kind: "analysis"
+    profile: "branzowe"
     tier: 1
     publisher_group: "Securitum"
     rss_url: "https://sekurak.pl/feed/"
 
   - name: "Zaufana Trzecia Strona"
     category: "Tech"
-    profile: "think_tank"
-    kind: "analysis"
+    profile: "branzowe"
     tier: 1
     publisher_group: "Zaufana Trzecia Strona"
     rss_url: "https://zaufanatrzeciastrona.pl/feed/"
@@ -360,7 +282,6 @@ sources:
   - name: "Spider's Web"
     category: "Tech"
     profile: "branzowe"
-    kind: "news"
     tier: 2
     publisher_group: "Grupa Spider's Web"
     rss_url: "https://spidersweb.pl/feed"
@@ -368,7 +289,6 @@ sources:
   - name: "PurePC"
     category: "Tech"
     profile: "branzowe"
-    kind: "news"
     tier: 2
     publisher_group: "PurePC"
     rss_url: "https://www.purepc.pl/rss.xml"
@@ -376,7 +296,6 @@ sources:
   - name: "Antyweb"
     category: "Tech"
     profile: "branzowe"
-    kind: "news"
     tier: 2
     publisher_group: "Antyweb"
     rss_url: "https://antyweb.pl/feed"
@@ -384,7 +303,6 @@ sources:
   - name: "Chip.pl"
     category: "Tech"
     profile: "branzowe"
-    kind: "news"
     tier: 2
     publisher_group: "Chip.pl"
     rss_url: "https://www.chip.pl/feed"

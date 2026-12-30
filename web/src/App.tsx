@@ -1,6 +1,5 @@
 import { TouchEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutModal } from './components/AboutModal';
-import { AnalysesSection } from './components/AnalysesSection';
 import { BottomNav } from './components/BottomNav';
 import { CompletionScreen } from './components/CompletionScreen';
 import { EditionIndex, MobileEditionIndex } from './components/EditionIndex';
@@ -19,7 +18,7 @@ const SWIPE_THRESHOLD_PX = 48;
 const SWIPE_AXIS_RATIO = 1.4;
 const STALE_EDITION_HOURS = 28;
 
-type SelectedCategory = 'Wszystkie' | Category | 'Analizy';
+type SelectedCategory = 'Wszystkie' | Category;
 
 function visitedStorageKey(editionDate: string): string {
   return `sedno_visited_${editionDate}`;
@@ -99,19 +98,16 @@ export function App() {
     [categoryCounts]
   );
 
-  const analyses = edition?.analyses ?? [];
-  const isAnalysesTab = selectedCategory === 'Analizy';
-
   const visibleCards = useMemo(() => {
-    if (!edition || selectedCategory === 'Analizy') return [];
+    if (!edition) return [];
     if (selectedCategory === 'Wszystkie') return edition.cards;
     return edition.cards.filter((card) => card.category === selectedCategory);
   }, [edition, selectedCategory]);
 
   const totalCards = visibleCards.length;
-  const isCompleted = !isAnalysesTab && totalCards > 0 && currentIndex >= totalCards;
+  const isCompleted = totalCards > 0 && currentIndex >= totalCards;
   const currentCard =
-    !isAnalysesTab && !isCompleted && currentIndex >= 0 && currentIndex < totalCards
+    !isCompleted && currentIndex >= 0 && currentIndex < totalCards
       ? visibleCards[currentIndex]
       : null;
 
@@ -181,14 +177,7 @@ export function App() {
   }, [scrollTopInstant]);
 
   useEffect(() => {
-    if (
-      !edition ||
-      isAboutOpen ||
-      isIndexOpen ||
-      isAnalysesTab ||
-      isCompleted ||
-      totalCards === 0
-    ) {
+    if (!edition || isAboutOpen || isIndexOpen || isCompleted || totalCards === 0) {
       return;
     }
 
@@ -215,33 +204,18 @@ export function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [
-    edition,
-    isAboutOpen,
-    isIndexOpen,
-    isAnalysesTab,
-    isCompleted,
-    totalCards,
-    goNext,
-    goPrev,
-  ]);
+  }, [edition, isAboutOpen, isIndexOpen, isCompleted, totalCards, goNext, goPrev]);
 
   const handleTouchStart = useCallback(
     (event: TouchEvent<HTMLElement>) => {
-      if (
-        isAboutOpen ||
-        isIndexOpen ||
-        isAnalysesTab ||
-        isCompleted ||
-        event.touches.length !== 1
-      ) {
+      if (isAboutOpen || isIndexOpen || isCompleted || event.touches.length !== 1) {
         touchStartRef.current = null;
         return;
       }
       const touch = event.touches[0];
       touchStartRef.current = { x: touch.clientX, y: touch.clientY };
     },
-    [isAboutOpen, isIndexOpen, isAnalysesTab, isCompleted]
+    [isAboutOpen, isIndexOpen, isCompleted]
   );
 
   const handleTouchMove = useCallback((event: TouchEvent<HTMLElement>) => {
@@ -258,7 +232,6 @@ export function App() {
         !start ||
         isAboutOpen ||
         isIndexOpen ||
-        isAnalysesTab ||
         isCompleted ||
         event.changedTouches.length !== 1
       ) {
@@ -280,7 +253,7 @@ export function App() {
         }
       }
     },
-    [isAboutOpen, isIndexOpen, isAnalysesTab, isCompleted, goNext, goPrev]
+    [isAboutOpen, isIndexOpen, isCompleted, goNext, goPrev]
   );
 
   if (loading) {
@@ -321,7 +294,6 @@ export function App() {
   }
 
   const cardTabs: SelectedCategory[] = ['Wszystkie', ...availableCategories];
-  const hasAnalyses = analyses.length > 0;
   const isLastCard = totalCards > 0 && currentIndex === totalCards - 1;
   const generatedTime = formatEditionTime(edition.generated_at);
 
@@ -333,7 +305,6 @@ export function App() {
         currentIndex={currentIndex}
         totalCards={totalCards}
         isCompleted={isCompleted}
-        isAnalysesTab={isAnalysesTab}
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenAbout={() => setIsAboutOpen(true)}
@@ -361,7 +332,7 @@ export function App() {
           </div>
         )}
 
-        {(availableCategories.length > 1 || hasAnalyses) && (
+        {availableCategories.length > 1 && (
           <nav
             aria-label="Filtr kategorii"
             className="mb-6 lg:mb-8 flex items-center gap-6 sm:gap-8 overflow-x-auto border-b border-[#DDD8CE] dark:border-[#2A2926]"
@@ -371,7 +342,7 @@ export function App() {
               const count =
                 category === 'Wszystkie'
                   ? edition.cards.length
-                  : categoryCounts[category as Category];
+                  : categoryCounts[category];
 
               return (
                 <button
@@ -393,37 +364,10 @@ export function App() {
                 </button>
               );
             })}
-
-            {hasAnalyses && (
-              <>
-                <span
-                  className="shrink-0 h-3.5 w-px bg-[#DDD8CE] dark:bg-[#2A2926] mb-3"
-                  aria-hidden="true"
-                />
-                <button
-                  type="button"
-                  onClick={() => handleSelectCategory('Analizy')}
-                  aria-current={isAnalysesTab ? 'true' : undefined}
-                  className={[
-                    'shrink-0 pb-3 -mb-px text-[13px] transition-colors border-b-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent',
-                    isAnalysesTab
-                      ? 'border-paper-accent dark:border-night-accent font-medium text-paper-ink dark:text-night-ink'
-                      : 'border-transparent text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink',
-                  ].join(' ')}
-                >
-                  <span>Analizy</span>{' '}
-                  <span className="font-mono text-[11px] tabular-nums opacity-75">
-                    {analyses.length}
-                  </span>
-                </button>
-              </>
-            )}
           </nav>
         )}
 
-        {isAnalysesTab ? (
-          <AnalysesSection analyses={analyses} standalone />
-        ) : totalCards === 0 ? (
+        {totalCards === 0 ? (
           <div className="w-full max-w-[560px] mx-auto py-12 border-t border-b border-[#DDD8CE] dark:border-[#2A2926] text-center">
             <p className="font-serif text-2xl font-medium text-paper-ink dark:text-night-ink">
               Dzisiejsze wydanie nie zawiera jeszcze żadnych faktów.
@@ -437,76 +381,67 @@ export function App() {
             </button>
           </div>
         ) : (
-          <>
-            <div className="flex-1 lg:grid lg:grid-cols-[minmax(480px,54%)_1fr] xl:grid-cols-[640px_1fr] 2xl:grid-cols-[680px_1fr] lg:items-start">
-              <EditionIndex
-                cards={visibleCards}
-                activeIndex={currentIndex}
-                isCompleted={isCompleted}
-                visitedIds={visitedIds}
-                onSelectCard={handleSelectCard}
-              />
+          <div className="flex-1 lg:grid lg:grid-cols-[minmax(480px,54%)_1fr] xl:grid-cols-[640px_1fr] 2xl:grid-cols-[680px_1fr] lg:items-start">
+            <EditionIndex
+              cards={visibleCards}
+              activeIndex={currentIndex}
+              isCompleted={isCompleted}
+              visitedIds={visitedIds}
+              onSelectCard={handleSelectCard}
+            />
 
-              <div
-                className="w-full max-w-[560px] mx-auto lg:max-w-none min-w-0 lg:pl-10 xl:pl-12 lg:sticky lg:top-8 lg:self-start"
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleTouchEnd}
-              >
-                {isCompleted ? (
-                  <CompletionScreen
-                    nextEditionAt={edition.next_edition_at}
-                    onReviewAgain={handleReviewAgain}
-                  />
-                ) : (
-                  currentCard && (
-                    <>
-                      <NewsCard
-                        key={currentCard.id}
-                        card={currentCard}
-                        index={currentIndex}
-                        total={totalCards}
-                      />
+            <div
+              className="w-full max-w-[560px] mx-auto lg:max-w-none min-w-0 lg:pl-10 xl:pl-12 lg:sticky lg:top-8 lg:self-start"
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+            >
+              {isCompleted ? (
+                <CompletionScreen
+                  nextEditionAt={edition.next_edition_at}
+                  onReviewAgain={handleReviewAgain}
+                />
+              ) : (
+                currentCard && (
+                  <>
+                    <NewsCard
+                      key={currentCard.id}
+                      card={currentCard}
+                      index={currentIndex}
+                      total={totalCards}
+                    />
 
-                      <div className="hidden lg:flex mt-10 pt-6 border-t border-[#DDD8CE] dark:border-[#2A2926] items-center justify-between gap-4">
-                        <button
-                          type="button"
-                          onClick={goPrev}
-                          disabled={currentIndex <= 0}
-                          className="font-mono text-xs uppercase tracking-[0.12em] text-paper-muted hover:text-paper-accent dark:text-night-muted dark:hover:text-night-accent disabled:opacity-30 disabled:cursor-not-allowed transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
-                        >
-                          ← Poprzednia
-                        </button>
+                    <div className="hidden lg:flex mt-10 pt-6 border-t border-[#DDD8CE] dark:border-[#2A2926] items-center justify-between gap-4">
+                      <button
+                        type="button"
+                        onClick={goPrev}
+                        disabled={currentIndex <= 0}
+                        className="font-mono text-xs uppercase tracking-[0.12em] text-paper-muted hover:text-paper-accent dark:text-night-muted dark:hover:text-night-accent disabled:opacity-30 disabled:cursor-not-allowed transition-colors py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+                      >
+                        ← Poprzednia
+                      </button>
 
-                        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted/70 dark:text-night-muted/70">
-                          ← → lub ↑ ↓
-                        </span>
+                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted/70 dark:text-night-muted/70">
+                        ← → lub ↑ ↓
+                      </span>
 
-                        <button
-                          type="button"
-                          onClick={goNext}
-                          className="font-mono text-xs uppercase tracking-[0.12em] font-semibold text-paper-accent dark:text-night-accent hover:opacity-75 transition-opacity py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
-                        >
-                          {isLastCard ? 'Zakończ →' : 'Następna →'}
-                        </button>
-                      </div>
-                    </>
-                  )
-                )}
-              </div>
+                      <button
+                        type="button"
+                        onClick={goNext}
+                        className="font-mono text-xs uppercase tracking-[0.12em] font-semibold text-paper-accent dark:text-night-accent hover:opacity-75 transition-opacity py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+                      >
+                        {isLastCard ? 'Zakończ →' : 'Następna →'}
+                      </button>
+                    </div>
+                  </>
+                )
+              )}
             </div>
-
-            {hasAnalyses && (
-              <AnalysesSection
-                analyses={analyses}
-                className={isCompleted ? '' : 'hidden lg:block'}
-              />
-            )}
-          </>
+          </div>
         )}
       </main>
 
-      {!isAnalysesTab && !isCompleted && totalCards > 0 && (
+      {!isCompleted && totalCards > 0 && (
         <BottomNav
           canPrev={currentIndex > 0}
           isLastCard={isLastCard}
@@ -515,7 +450,7 @@ export function App() {
         />
       )}
 
-      {!isAnalysesTab && totalCards > 0 && (
+      {totalCards > 0 && (
         <MobileEditionIndex
           isOpen={isIndexOpen}
           cards={visibleCards}

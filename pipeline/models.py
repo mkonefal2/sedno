@@ -11,10 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from config import TIER_WEIGHTS
 
 Category = Literal["Polska", "Świat", "Gospodarka", "Tech"]
-EditorialProfile = Literal[
-    "dziennik", "nadawca", "portal", "branzowe", "think_tank"
-]
-SourceKind = Literal["news", "analysis"]
+EditorialProfile = Literal["dziennik", "nadawca", "portal", "branzowe"]
 SourceTier = Literal[1, 2, 3]
 
 _MULTI_PART_TLDS = frozenset(
@@ -92,7 +89,6 @@ class SourceConfig(BaseModel):
     name: str = Field(min_length=1)
     category: Category
     profile: EditorialProfile
-    kind: SourceKind
     tier: SourceTier
     publisher_group: str = Field(min_length=1)
     rss_url: str = Field(min_length=1)
@@ -124,7 +120,6 @@ class RawArticle(BaseModel):
     source_name: str
     category: Category
     profile: EditorialProfile
-    kind: SourceKind = "news"
     tier: SourceTier = 2
     publisher_group: str = ""
     original_title: str
@@ -233,41 +228,12 @@ class Card(BaseModel):
         return self
 
 
-class AnalysisItem(BaseModel):
-    """Pojedyncza analiza lub raport w Torze 2 (kind == 'analysis')."""
-
-    id: str = Field(min_length=1)
-    category: Category
-    title: str = Field(min_length=1)
-    what_happened: str = Field(min_length=1)
-    source_name: str = Field(min_length=1)
-    profile: EditorialProfile
-    publisher_group: str = ""
-    tier: SourceTier
-    url: str = Field(min_length=1)
-    published_at: str
-
-    @field_validator("url")
-    @classmethod
-    def validate_url(cls, value: str) -> str:
-        if not value.startswith(("http://", "https://")):
-            raise ValueError("url musi zaczynać się od http:// lub https://")
-        return value
-
-    @field_validator("published_at")
-    @classmethod
-    def validate_published_at(cls, value: str) -> str:
-        datetime.fromisoformat(value)
-        return value
-
-
 class RegisteredSource(BaseModel):
     """Wpis rejestru monitorowanych źródeł publikowany w latest.json (źródło prawdy dla UI)."""
 
     name: str = Field(min_length=1)
     category: Category
     profile: EditorialProfile
-    kind: SourceKind
     tier: SourceTier
     publisher_group: str = Field(min_length=1)
     url: str = Field(min_length=1)
@@ -288,7 +254,6 @@ class Edition(BaseModel):
     next_edition_at: str
     mode: Literal["deterministic"] = "deterministic"
     cards: list[Card] = Field(max_length=10)
-    analyses: list[AnalysisItem] = Field(default_factory=list, max_length=4)
     sources_registry: list[RegisteredSource] = Field(default_factory=list)
 
     @field_validator("edition_date")
@@ -311,8 +276,6 @@ class EditionState(BaseModel):
     edition_date: str
     cluster_hashes: list[str] = Field(default_factory=list)
     canonical_urls: list[str] = Field(default_factory=list)
-    analysis_ids: list[str] = Field(default_factory=list)
-    analysis_urls: list[str] = Field(default_factory=list)
     card_fingerprints: list[str] = Field(default_factory=list)
 
     @field_validator("edition_date")

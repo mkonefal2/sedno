@@ -30,7 +30,6 @@ export function SourceProfileBar({
       nadawca: 0,
       portal: 0,
       branzowe: 0,
-      think_tank: 0,
     }
   );
 

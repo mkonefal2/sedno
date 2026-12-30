@@ -1,4 +1,4 @@
-"""Deterministyczny silnik opracowywania depesz i analiz dla Sedno."""
+"""Deterministyczny silnik opracowywania depesz dla Sedno."""
 
 from __future__ import annotations
 
@@ -397,12 +397,4 @@ class DeterministicSummarizer:
         if not what_happened:
             what_happened = truncate_sentences(title, max_sentences=2, max_chars=240)
 
-        return CardContent(title=title, what_happened=what_happened)
-
-    def summarize_article(self, article: RawArticle) -> CardContent:
-        """Opracowuje pojedynczy materiał z Toru 2 (Analizy i raporty)."""
-        title = article.cleaned_title or article.original_title
-        what_happened = self._lead_for_article(article, title)
-        if not what_happened:
-            what_happened = truncate_sentences(title, max_sentences=2, max_chars=240)
         return CardContent(title=title, what_happened=what_happened)

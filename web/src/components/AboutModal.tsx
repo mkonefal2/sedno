@@ -92,12 +92,12 @@ export function AboutModal({
           </h3>
           <ul className="mt-3 space-y-2.5 text-[14px] leading-[1.6] text-[#2C2A26] dark:text-[#D4D0C8] list-disc pl-5">
             <li>
-              <strong>Brak etykiet politycznych i brak AI:</strong> nie przypisujemy
-              mediom ocen ideologicznych i nie przepisujemy depesz przez LLM.
-              Źródła oznaczane są wyłącznie obiektywnym typem redakcji
-              (<em>Dziennik</em>, <em>Nadawca</em>, <em>Portal</em>,{' '}
-              <em>Branżowe</em>, <em>Analityczne</em>), a portale i nadawcy mają
-              równe wagi w rankingu.
+              <strong>Brak etykiet politycznych, publicystyki i AI:</strong> nie
+              przypisujemy mediom ocen ideologicznych, nie wrzucamy jednoźródłowych
+              felietonów i nie przepisujemy depesz przez LLM. Źródła oznaczane są
+              wyłącznie obiektywnym typem redakcji (<em>Dziennik</em>,{' '}
+              <em>Nadawca</em>, <em>Portal</em>, <em>Branżowe</em>), a portale i
+              nadawcy mają równe wagi w rankingu.
             </li>
             <li>
               <strong>Deduplikacja grup kapitałowych:</strong> kilka serwisów

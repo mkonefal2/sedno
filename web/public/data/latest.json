@@ -1,17 +1,24 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T14:08:23+01:00",
+  "generated_at": "2026-12-30T14:46:10+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
     {
-      "id": "tech-kradziez-kodu-modeli-gemini-atakujacy-wamali-sie-do-chmury",
+      "id": "tech-niezidentyfikowani-atakujacy-wykradli-kod-modeli-ai-od-goog",
       "category": "Tech",
       "title": "Google wykryło kradzież kodu związanego z modelami Gemini",
-      "what_happened": "Alphabet jest we wtorek najmocniej taniejącym technologicznym blue chipem z tzw. wspaniałej siódemki. To reakcja na ogłoszenie przez należące do tej spółki Google, że ​​haker wykradł kopie kodu modeli sztucznej inteligencji Gemini, informuje Bloomberg.",
-      "source_count": 9,
-      "publisher_count": 9,
+      "what_happened": "Alphabet jest we wtorek najmocniej taniejącym technologicznym blue chipem z tzw. wspaniałej siódemki. To reakcja na ogłoszenie przez należące do tej spółki Google, że haker wykradł kopie kodu modeli sztucznej inteligencji Gemini, informuje Bloomberg.",
+      "source_count": 10,
+      "publisher_count": 10,
       "sources": [
+        {
+          "name": "Sekurak",
+          "profile": "branzowe",
+          "publisher_group": "Securitum",
+          "original_title": "Niezidentyfikowani atakujący wykradli kod modeli AI od Google (Gemini 4 Hydrogen oraz Gemini 4 Carbon).",
+          "url": "https://sekurak.pl/niezydentyfikowani-atakujacy-wykradli-kod-modeli-ai-od-google-gemini-4-hydrogen-oraz-gemini-4-carbon/"
+        },
         {
           "name": "CyberDefence24",
           "profile": "branzowe",
@@ -82,8 +89,8 @@
       "category": "Polska",
       "title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka",
       "what_happened": "Prokuratura Okręgowa w Warszawie umorzyła śledztwo dotyczące zakupu przez Daniela Obajtka mieszkania na warszawskim Bemowie po cenie niższej od rynkowej. Śledczy badali, czy korzystna transakcja z 2018 r. miała związek ze sponsoringiem Akademii Piłkarskiej Beniaminek Krosno przez Orlen, którym kierował wówczas Obajtek.",
-      "source_count": 9,
-      "publisher_count": 9,
+      "source_count": 10,
+      "publisher_count": 10,
       "sources": [
         {
           "name": "Rzeczpospolita",
@@ -105,6 +112,13 @@
           "publisher_group": "Słowo Niezależne",
           "original_title": "Kapiszon zamiast afery! Prokuratura umarza śledztwo ws. Obajtka. \"To było totalne kłamstwo!\"",
           "url": "https://niezalezna.pl/polska/kapiszon-zamiast-afery-prokuratura-umarza-sledztwo-ws-obajtka-to-bylo-totalne-klamstwo/587489"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Wirtualna Polska Holding",
+          "original_title": "Koniec wielkiego śledztwa. Prokuratura umorzyła sprawę Obajtka",
+          "url": "https://wiadomosci.wp.pl/koniec-wielkiego-sledztwa-prokuratura-umorzyla-sprawe-obajtka-7367217962998240a"
         },
         {
           "name": "Bankier.pl",
@@ -155,7 +169,7 @@
       "category": "Polska",
       "title": "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych. Sąd apelacyjny podjął decyzję",
       "what_happened": "Sąd Apelacyjny w Warszawie w środę w większości utrzymał w mocy wyrok, na podstawie którego wiceszef MSZ Władysław Teofil Bartoszewski ma zapłacić Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie kilkanaście milionów złotych wraz z odsetkami.",
-      "source_count": 11,
+      "source_count": 10,
       "publisher_count": 8,
       "sources": [
         {
@@ -227,13 +241,65 @@
           "publisher_group": "Ringier Axel Springer Polska",
           "original_title": "Dymisja po wyroku sądu. Taki majątek ma Władysław T. Bartoszewski",
           "url": "https://businessinsider.com.pl/wiadomosci/wladyslaw-bartoszewski-odchodzi-z-rzadu-co-ma-w-majatku/64tr51p"
-        },
+        }
+      ]
+    },
+    {
+      "id": "polska-putin-nie-chce-polski-przy-stole-negocjacyjnym-spor-dziel",
+      "category": "Polska",
+      "title": "Putin blokuje udział Polski w rozmowach. Tusk ostrzega liderów NATO",
+      "what_happened": "Starania państw i instytucji europejskich, dotyczące włączenia się w proces pokojowy ws. Ukrainy, utknęły w martwym punkcie m.in. z powodu sprzeciwu Rosji, by w rozmowach doradców ds. bezpieczeństwa uczestniczyli przedstawiciele Polski i Włoch – poinformował w środę „Financial Times”, powołując się na własne źródła.",
+      "source_count": 7,
+      "publisher_count": 7,
+      "sources": [
         {
-          "name": "Onet — Wiadomości",
+          "name": "Business Insider Polska",
           "profile": "portal",
           "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Zapadła decyzja. Dymisja w rządzie po wyroku sądu",
-          "url": "https://wiadomosci.onet.pl/kraj/zapadla-decyzja-dymisja-w-rzadzie-po-wyroku-sadu/l446xxl"
+          "original_title": "Putin nie chce Polski przy stole negocjacyjnym. Spór dzieli Europę i NATO",
+          "url": "https://businessinsider.com.pl/polityka/putin-nie-chce-polski-przy-stole-negocjacyjnym-spor-dzieli-europe-i-nato/c40leb1"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Putin blokuje udział Polski w rozmowach. Tusk ostrzega liderów NATO",
+          "url": "https://www.bankier.pl/wiadomosc/putin-blokuje-udzial-polski-w-rozmowach-tusk-ostrzega-liderow-nato-9244587.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Kreml nie chce przy stole Polski. Rozmowy o pokoju z Ukrainą utknęły w martwym punkcie",
+          "url": "https://niezalezna.pl/polska/kreml-nie-chce-przy-stole-polski-rozmowy-o-pokoju-z-ukraina-utknely-w-martwym-punkcie/587487"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Wirtualna Polska Holding",
+          "original_title": "Putin mówi \"nie\". Nie chce Polski przy stole negocjacyjnym ws. Ukrainy",
+          "url": "https://wiadomosci.wp.pl/putin-mowi-nie-nie-chce-polski-przy-stole-negocjacyjnym-ws-ukrainy-7367212447566304a"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "\"FT\": Rosja stawia warunek. Nie chce Polski przy rozmowach ws. Ukrainy",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198705,ft-rosja-stawia-warunek-nie-chce-polski-przy-rozmowach-ws.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Putin nie chce, aby Polska uczestniczyła w negocjacjach pokojowych",
+          "url": "https://dorzeczy.pl/opinie/994134/putin-nie-chce-polski-przy-stole-rozmow-o-ukrainie.html"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Rosja nie chce Polski i Włoch przy stole negocjacyjnym. Sprzeciw Putina",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-rosja-nie-chce-polski-i-wloch-przy-stole-negocjacyjnym-sprze,nIdn,1032261"
         }
       ]
     },
@@ -304,58 +370,20 @@
       ]
     },
     {
-      "id": "swiat-tysiace-zonierzy-ma-trafic-do-krolewca-genera-nato-ocenia",
-      "category": "Świat",
-      "title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
-      "what_happened": "Rosja zamierza zwiększyć liczebność swoich wojsk w obwodzie królewieckim o kilka tysięcy żołnierzy, odbudowując stacjonujące tam siły do poziomu około 10 tys. wojskowych. Taką ocenę przedstawił w opublikowanym w środę wywiadzie dla litewskiego portalu 15min dyrektor generalny Międzynarodowego Sztabu Wojskowego NATO gen. Remigijus Baltrėnas.",
-      "source_count": 5,
-      "publisher_count": 5,
-      "sources": [
-        {
-          "name": "Defence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
-          "url": "https://defence24.pl/polityka-obronna/tysiace-zolnierzy-ma-trafic-do-krolewca-general-nato-ocenia-plany-moskwy"
-        },
-        {
-          "name": "WP Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "Putin śle wojsko do Królewca. Gen. Baltrenas: Pokaz dla mafii i oligarchów",
-          "url": "https://wiadomosci.wp.pl/putin-sle-wojsko-do-krolewca-nato-to-tylko-pokaz-dla-mafii-7367174628694432a"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Grupa Agora",
-          "original_title": "Generał NATO: Rosja odbuduje swoje siły w obwodzie królewieckim",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198714,general-nato-rosja-odbuduje-swoje-sily-w-obwodzie-krolewieckim.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "Onet — Świat",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
-          "url": "https://wiadomosci.onet.pl/swiat/obwod-krolewiecki-na-celowniku-putina-moskwa-zwiekszy-liczbe-zolnierzy/tj8ns0l"
-        },
-        {
-          "name": "RMF24 — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Putin wyśle tysiące żołnierzy do Królewca? Generał NATO mówi, jaki jest cel",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-putin-wysle-tysiace-zolnierzy-do-krolewca-general-nato-mowi-,nIdn,1032225"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-uokik-ukara-wasciciela-rtv-euro-agd-10-mln-z-za-utrud",
+      "id": "gospodarka-nie-wydali-telefonow-na-czas-wasciciel-rtv-euro-agd-d",
       "category": "Gospodarka",
       "title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
       "what_happened": "Prezes UOKiK nałożył 10 mln zł kary na spółkę Euro-net, która posiada sieć sklepów RTV Euro AGD, za utrudnianie przeszukania. Przeszukanie było prowadzone w biurze spółki w związku z podejrzeniem niedozwolonego ustalania cen produktów.",
-      "source_count": 5,
-      "publisher_count": 5,
+      "source_count": 6,
+      "publisher_count": 6,
       "sources": [
+        {
+          "name": "300Gospodarka",
+          "profile": "branzowe",
+          "publisher_group": "300Media",
+          "original_title": "Nie wydali telefonów na czas. Właściciel RTV Euro AGD dostał 10 mln zł kary",
+          "url": "https://300gospodarka.pl/news/nie-wydali-telefonow-na-czas-wlasciciel-rtv-euro-agd-dostal-10-mln-zl-kary"
+        },
         {
           "name": "Puls Biznesu",
           "profile": "dziennik",
@@ -390,44 +418,6 @@
           "publisher_group": "Antyweb",
           "original_title": "Poważne problemy właściciela RTV Euro AGD. UOKiK nałożył ogromną karę",
           "url": "https://antyweb.pl/powazne-problemy-wlasciciela-rtv-euro-agd-uokik-nalozyl-ogromna-kare"
-        }
-      ]
-    },
-    {
-      "id": "polska-ceny-paliw-31-grudnia-2026-ile-bedzie-kosztowac-benzyna-9",
-      "category": "Polska",
-      "title": "Rząd podał ceny paliwa na ostatni dzień roku. Tanieje olej napędowy",
-      "what_happened": "Jest nowe obwieszczenie Ministra Energii ustalające ceny maksymalne paliw na czwartek. 31 grudnia zapłacimy dokładnie tyle samo za benzynę i o 9 groszy mniej za olej napędowy.",
-      "source_count": 4,
-      "publisher_count": 4,
-      "sources": [
-        {
-          "name": "Dziennik Gazeta Prawna",
-          "profile": "dziennik",
-          "publisher_group": "Grupa Infor PL",
-          "original_title": "Ceny paliw 31 grudnia 2026. Ile będzie kosztować benzyna 95, 98 i diesel?",
-          "url": "https://www.gazetaprawna.pl/biznes/artykuly/11424033,maksymalne-ceny-paliw-czwartek-31-grudnia.html"
-        },
-        {
-          "name": "Rzeczpospolita",
-          "profile": "dziennik",
-          "publisher_group": "Gremi Media",
-          "original_title": "Rząd podał ceny paliwa na ostatni dzień roku. Tanieje olej napędowy",
-          "url": "https://energia.rp.pl/paliwa/art45699701-rzad-podal-ceny-paliwa-na-ostatni-dzien-roku-tanieje-olej-napedowy"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Jutro diesel jeszcze taniej, od stycznia skok cen. Ile zapłacimy na stacjach?",
-          "url": "https://www.bankier.pl/wiadomosc/jutro-diesel-jeszcze-taniej-od-stycznia-skok-cen-ile-zaplacimy-na-stacjach-9244617.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "portal",
-          "publisher_group": "PMPG Polskie Media",
-          "original_title": "Są nowe ceny paliw. Od 1 stycznia CPN na innych zasadach",
-          "url": "https://dorzeczy.pl/ekonomia/994128/ceny-paliw-w-czwartek-31-grudnia-tyle-zaplacisz-w-sylwestra.html"
         }
       ]
     },
@@ -473,6 +463,51 @@
           "publisher_group": "Grupa Polsat Plus",
           "original_title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
           "url": "https://wydarzenia.interia.pl/zagranica/news-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosla-lic,nId,23594436"
+        }
+      ]
+    },
+    {
+      "id": "swiat-rozbiezne-relacje-z-posiedzenia-rzadu-chodzi-o-amerykanska",
+      "category": "Świat",
+      "title": "Rozbieżne relacje z posiedzenia rządu. Chodzi o amerykańską bazę w Polsce",
+      "what_happened": "O wymianie zdań na posiedzeniu rządu ws. kosztów amerykańskiej bazy w Polsce mówił sam Radosław Sikorski. Teraz rzecznik zaprzecza, żeby temat w ogóle padł podczas obrad. - Dziś rzecznik rządu Premiera Donalda Tuska, powołując się na szczegółową analizę zapisu obrad, stwierdził, że temat ten w ogóle się nie pojawił - zauważył szef BBN Bartosz Grodecki.",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Rozbieżne relacje z posiedzenia rządu. Chodzi o amerykańską bazę w Polsce",
+          "url": "https://niezalezna.pl/polska/rozbiezne-relacje-z-posiedzenia-rzadu-chodzi-o-amerykanska-baze-w-polsce/587448"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Szłapka: Na posiedzeniu rządu nie było rozmowy o bazie wojsk USA. Sikorski mówił inaczej",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198144,szlapka-na-posiedzeniu-rzadu-nie-bylo-rozmowy-o-bazie-wojsk.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "\"Rozbieżne relacje\". Szef BBN komentuje słowa Sikorskiego",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-29/rozbiezne-relacje-szef-bbn-komentuje-slowa-sikorskiego/"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Sikorski przeciwny stałej bazie USA? Szłapka: tego tematu nie było na posiedzeniu",
+          "url": "https://tvn24.pl/polska/adam-szlapka-o-kulisach-posiedzenia-rzadu-nie-bylo-tego-tematu-st9410173"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Szef BBN reaguje na słowa Sikorskiego. Chce poznać zapis posiedzenia rządu",
+          "url": "https://dorzeczy.pl/opinie/993915/sikorski-mowi-jedno-rzecznik-rzadu-drugie-szef-bbn-domaga-sie-wyjasnien.html"
         }
       ]
     },
@@ -546,62 +581,11 @@
       ]
     }
   ],
-  "analyses": [
-    {
-      "id": "analiza-swiat-amerykanska-trauma-i-koniec-marchewki-dlaczego-was",
-      "category": "Świat",
-      "title": "Amerykańska trauma i koniec marchewki. Dlaczego Waszyngton wraca na Kubę?",
-      "what_happened": "Uderzenie w Kubę to próba wykorzystania historycznej słabości reżimu w Hawanie a łamanie dawnych zasad prawa międzynarodowego nie jest dla Polski korzystne. Cierń w boku Ameryki Amerykańskie uderzenie na Kubę wpisuje się w logikę Donalda Trumpa wobec najbliższych peryferii Stanów Zjednoczonych.",
-      "source_name": "Klub Jagielloński",
-      "profile": "think_tank",
-      "publisher_group": "Klub Jagielloński",
-      "tier": 1,
-      "url": "https://klubjagiellonski.pl/2026/12/30/amerykanska-trauma-i-koniec-marchewki-dlaczego-waszyngton-wraca-na-kube/",
-      "published_at": "2026-12-30T12:29:30+01:00"
-    },
-    {
-      "id": "analiza-swiat-ukraina-demonstruje-mozliwosci-produkcji-wasnych-s",
-      "category": "Świat",
-      "title": "Ukraina demonstruje możliwości produkcji własnych systemów rakietowych",
-      "what_happened": "27 grudnia 2026 r. Ukraina zaatakowała zakład w Karaczewie w obwodzie briańskim, wykorzystując wyłącznie własne systemy rakietowe. Wskazuje to na jej rosnący potencjał w zakresie ich produkcji, jednak nie oznacza pełniej niezależności od państw partnerskich.",
-      "source_name": "PISM",
-      "profile": "think_tank",
-      "publisher_group": "Polski Instytut Spraw Międzynarodowych",
-      "tier": 1,
-      "url": "https://pism.pl/publikacje/ukraina-demonstruje-mozliwosci-produkcji-wlasnych-systemow-rakietowych",
-      "published_at": "2026-12-30T11:39:18+01:00"
-    },
-    {
-      "id": "analiza-swiat-putinowska-teoria-incydentu-z-rur-sie-leje-a-mroz",
-      "category": "Świat",
-      "title": "Putinowska teoria „incydentu”. Z rur się leje, a mróz trzaska [GOWORIT MOSKWA]",
-      "what_happened": "W rosyjskim oficjalnym przekazie pojawiło się w ostatnich dniach bardzo dużo bardzo złych wiadomości z Rosji. Nie wiemy, czy tak bardzo się tam pogorszyło, czy też ludzie zaczęli po prostu zauważać stan kraju w piątym roku wojny. W każdym razie propaganda stara się te złe wiadomości oswoić i opowiedzieć po swojemu.",
-      "source_name": "OKO.press",
-      "profile": "think_tank",
-      "publisher_group": "Fundacja OKO",
-      "tier": 1,
-      "url": "https://oko.press/putinowska-teoria-incydentu-z-rur-sie-leje-a-mroz-trzaska-goworit-moskwa",
-      "published_at": "2026-12-30T11:20:08+01:00"
-    },
-    {
-      "id": "analiza-tech-wyciek-danych-uzytkownikow-parkingow-w-wieluniu",
-      "category": "Tech",
-      "title": "Wyciek danych użytkowników parkingów w Wieluniu",
-      "what_happened": "18 grudnia 2026 Gmina Wieluń poinformowała (a ściślej: opublikowała komunikat w Biuletynie Informacji Publicznej) o naruszeniu ochrony danych osobowych użytkowników gminnych parkingów. Wskazano, że 24 listopada 2026 r. doszło do ataku na systemy firmy Paymove Sp. z o.o. obsługującej proces rozliczania opłat parkingowych w gminie.",
-      "source_name": "Sekurak",
-      "profile": "think_tank",
-      "publisher_group": "Securitum",
-      "tier": 1,
-      "url": "https://sekurak.pl/wyciek-danych-uzytkownikow-parkingow-w-wieluniu/",
-      "published_at": "2026-12-30T10:27:44+01:00"
-    }
-  ],
   "sources_registry": [
     {
       "name": "Do Rzeczy",
       "category": "Polska",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "PMPG Polskie Media",
       "url": "https://dorzeczy.pl"
@@ -610,7 +594,6 @@
       "name": "Dziennik Gazeta Prawna",
       "category": "Polska",
       "profile": "dziennik",
-      "kind": "news",
       "tier": 1,
       "publisher_group": "Grupa Infor PL",
       "url": "https://www.gazetaprawna.pl"
@@ -619,7 +602,6 @@
       "name": "Gazeta.pl — Wiadomości",
       "category": "Polska",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa Agora",
       "url": "https://wiadomosci.gazeta.pl"
@@ -628,52 +610,22 @@
       "name": "Interia — Kraj",
       "category": "Polska",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa Polsat Plus",
       "url": "https://wydarzenia.interia.pl"
     },
     {
-      "name": "Klub Jagielloński",
-      "category": "Polska",
-      "profile": "think_tank",
-      "kind": "analysis",
-      "tier": 1,
-      "publisher_group": "Klub Jagielloński",
-      "url": "https://klubjagiellonski.pl"
-    },
-    {
-      "name": "Krytyka Polityczna",
-      "category": "Polska",
-      "profile": "think_tank",
-      "kind": "analysis",
-      "tier": 1,
-      "publisher_group": "Stowarzyszenie im. Stanisława Brzozowskiego",
-      "url": "https://krytykapolityczna.pl"
-    },
-    {
       "name": "Niezależna.pl",
       "category": "Polska",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Słowo Niezależne",
       "url": "https://niezalezna.pl"
     },
     {
-      "name": "OKO.press",
-      "category": "Polska",
-      "profile": "think_tank",
-      "kind": "analysis",
-      "tier": 1,
-      "publisher_group": "Fundacja OKO",
-      "url": "https://oko.press"
-    },
-    {
       "name": "Onet — Wiadomości",
       "category": "Polska",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Ringier Axel Springer Polska",
       "url": "https://wiadomosci.onet.pl"
@@ -682,7 +634,6 @@
       "name": "Polsat News — Polska",
       "category": "Polska",
       "profile": "nadawca",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa Polsat Plus",
       "url": "https://www.polsatnews.pl"
@@ -691,7 +642,6 @@
       "name": "RMF24 — Fakty",
       "category": "Polska",
       "profile": "nadawca",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa RMF",
       "url": "https://www.rmf24.pl"
@@ -700,7 +650,6 @@
       "name": "Rzeczpospolita",
       "category": "Polska",
       "profile": "dziennik",
-      "kind": "news",
       "tier": 1,
       "publisher_group": "Gremi Media",
       "url": "https://www.rp.pl"
@@ -709,7 +658,6 @@
       "name": "TVN24 — Polska",
       "category": "Polska",
       "profile": "nadawca",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Warner Bros. Discovery",
       "url": "https://tvn24.pl"
@@ -718,7 +666,6 @@
       "name": "WP Wiadomości",
       "category": "Polska",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Wirtualna Polska Holding",
       "url": "https://wiadomosci.wp.pl"
@@ -727,7 +674,6 @@
       "name": "Defence24",
       "category": "Świat",
       "profile": "branzowe",
-      "kind": "news",
       "tier": 1,
       "publisher_group": "Grupa Defence24",
       "url": "https://defence24.pl"
@@ -736,7 +682,6 @@
       "name": "Deutsche Welle",
       "category": "Świat",
       "profile": "nadawca",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Deutsche Welle (ARD)",
       "url": "https://www.dw.com/pl"
@@ -745,7 +690,6 @@
       "name": "Interia — Świat",
       "category": "Świat",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa Polsat Plus",
       "url": "https://wydarzenia.interia.pl"
@@ -754,34 +698,14 @@
       "name": "Onet — Świat",
       "category": "Świat",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Ringier Axel Springer Polska",
       "url": "https://wiadomosci.onet.pl"
     },
     {
-      "name": "OSW",
-      "category": "Świat",
-      "profile": "think_tank",
-      "kind": "analysis",
-      "tier": 1,
-      "publisher_group": "Ośrodek Studiów Wschodnich",
-      "url": "https://www.osw.waw.pl"
-    },
-    {
-      "name": "PISM",
-      "category": "Świat",
-      "profile": "think_tank",
-      "kind": "analysis",
-      "tier": 1,
-      "publisher_group": "Polski Instytut Spraw Międzynarodowych",
-      "url": "https://pism.pl"
-    },
-    {
       "name": "Polsat News — Świat",
       "category": "Świat",
       "profile": "nadawca",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa Polsat Plus",
       "url": "https://www.polsatnews.pl"
@@ -790,7 +714,6 @@
       "name": "RMF24 — Świat",
       "category": "Świat",
       "profile": "nadawca",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa RMF",
       "url": "https://www.rmf24.pl"
@@ -799,7 +722,6 @@
       "name": "TVN24 — Świat",
       "category": "Świat",
       "profile": "nadawca",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Warner Bros. Discovery",
       "url": "https://tvn24.pl"
@@ -808,7 +730,6 @@
       "name": "wPolityce.pl — Świat",
       "category": "Świat",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Fratria",
       "url": "https://wpolityce.pl"
@@ -817,7 +738,6 @@
       "name": "Wprost — Świat",
       "category": "Świat",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "PMPG Polskie Media",
       "url": "https://www.wprost.pl"
@@ -825,8 +745,7 @@
     {
       "name": "300Gospodarka",
       "category": "Gospodarka",
-      "profile": "think_tank",
-      "kind": "analysis",
+      "profile": "branzowe",
       "tier": 1,
       "publisher_group": "300Media",
       "url": "https://300gospodarka.pl"
@@ -835,7 +754,6 @@
       "name": "Bankier.pl",
       "category": "Gospodarka",
       "profile": "branzowe",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Bonnier Business Polska",
       "url": "https://www.bankier.pl"
@@ -844,7 +762,6 @@
       "name": "Business Insider Polska",
       "category": "Gospodarka",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Ringier Axel Springer Polska",
       "url": "https://businessinsider.com.pl"
@@ -853,7 +770,6 @@
       "name": "Energetyka24",
       "category": "Gospodarka",
       "profile": "branzowe",
-      "kind": "news",
       "tier": 1,
       "publisher_group": "Grupa Defence24",
       "url": "https://energetyka24.com"
@@ -862,7 +778,6 @@
       "name": "Forsal.pl",
       "category": "Gospodarka",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa Infor PL",
       "url": "https://forsal.pl"
@@ -871,7 +786,6 @@
       "name": "Interia — Biznes",
       "category": "Gospodarka",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa Polsat Plus",
       "url": "https://biznes.interia.pl"
@@ -880,7 +794,6 @@
       "name": "Money.pl",
       "category": "Gospodarka",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Wirtualna Polska Holding",
       "url": "https://www.money.pl"
@@ -889,7 +802,6 @@
       "name": "Parkiet",
       "category": "Gospodarka",
       "profile": "dziennik",
-      "kind": "news",
       "tier": 1,
       "publisher_group": "Gremi Media",
       "url": "https://www.parkiet.com"
@@ -898,7 +810,6 @@
       "name": "Puls Biznesu",
       "category": "Gospodarka",
       "profile": "dziennik",
-      "kind": "news",
       "tier": 1,
       "publisher_group": "Bonnier Business Polska",
       "url": "https://www.pb.pl"
@@ -907,7 +818,6 @@
       "name": "Rzeczpospolita — Ekonomia",
       "category": "Gospodarka",
       "profile": "dziennik",
-      "kind": "news",
       "tier": 1,
       "publisher_group": "Gremi Media",
       "url": "https://www.rp.pl"
@@ -916,7 +826,6 @@
       "name": "TVN24 — Biznes",
       "category": "Gospodarka",
       "profile": "nadawca",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Warner Bros. Discovery",
       "url": "https://tvn24.pl"
@@ -925,7 +834,6 @@
       "name": "wPolityce.pl — Gospodarka",
       "category": "Gospodarka",
       "profile": "portal",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Fratria",
       "url": "https://wpolityce.pl"
@@ -934,7 +842,6 @@
       "name": "Antyweb",
       "category": "Tech",
       "profile": "branzowe",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Antyweb",
       "url": "https://antyweb.pl"
@@ -943,7 +850,6 @@
       "name": "Chip.pl",
       "category": "Tech",
       "profile": "branzowe",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Chip.pl",
       "url": "https://www.chip.pl"
@@ -952,7 +858,6 @@
       "name": "CyberDefence24",
       "category": "Tech",
       "profile": "branzowe",
-      "kind": "news",
       "tier": 1,
       "publisher_group": "Grupa Defence24",
       "url": "https://cyberdefence24.pl"
@@ -961,7 +866,6 @@
       "name": "Nauka w Polsce",
       "category": "Tech",
       "profile": "branzowe",
-      "kind": "news",
       "tier": 1,
       "publisher_group": "Polska Agencja Prasowa",
       "url": "https://naukawpolsce.pl"
@@ -969,8 +873,7 @@
     {
       "name": "Niebezpiecznik",
       "category": "Tech",
-      "profile": "think_tank",
-      "kind": "analysis",
+      "profile": "branzowe",
       "tier": 1,
       "publisher_group": "Niebezpiecznik",
       "url": "https://niebezpiecznik.pl"
@@ -979,7 +882,6 @@
       "name": "PurePC",
       "category": "Tech",
       "profile": "branzowe",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "PurePC",
       "url": "https://www.purepc.pl"
@@ -987,8 +889,7 @@
     {
       "name": "Sekurak",
       "category": "Tech",
-      "profile": "think_tank",
-      "kind": "analysis",
+      "profile": "branzowe",
       "tier": 1,
       "publisher_group": "Securitum",
       "url": "https://sekurak.pl"
@@ -997,7 +898,6 @@
       "name": "Spider's Web",
       "category": "Tech",
       "profile": "branzowe",
-      "kind": "news",
       "tier": 2,
       "publisher_group": "Grupa Spider's Web",
       "url": "https://spidersweb.pl"
@@ -1005,8 +905,7 @@
     {
       "name": "Zaufana Trzecia Strona",
       "category": "Tech",
-      "profile": "think_tank",
-      "kind": "analysis",
+      "profile": "branzowe",
       "tier": 1,
       "publisher_group": "Zaufana Trzecia Strona",
       "url": "https://zaufanatrzeciastrona.pl"
