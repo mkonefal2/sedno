@@ -29,7 +29,7 @@ export function EditionIndex({
   return (
     <aside
       aria-label="Spis wydania"
-      className="hidden lg:block sticky top-[104px] max-h-[calc(100vh-136px)] overflow-y-auto rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border shadow-[0_1px_2px_rgba(28,27,25,0.03)] dark:shadow-none divide-y divide-paper-border/75 dark:divide-night-border"
+      className="hidden lg:block sticky top-[104px] max-h-[calc(100vh-136px)] overflow-y-auto thin-scrollbar rounded-xl bg-paper-card dark:bg-night-card border border-paper-border dark:border-night-border shadow-[0_1px_2px_rgba(28,27,25,0.03)] dark:shadow-none divide-y divide-paper-border/75 dark:divide-night-border"
     >
       {cards.map((card, index) => {
         const isActive = !isCompleted && index === activeIndex;
@@ -43,7 +43,7 @@ export function EditionIndex({
             onClick={() => onSelectCard(index)}
             aria-current={isActive ? 'true' : undefined}
             className={[
-              'w-full px-4 py-3.5 text-left border-l-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper-accent',
+              'w-full px-5 py-3 text-left border-l-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-paper-accent',
               isActive
                 ? 'border-paper-accent dark:border-night-accent bg-paper-bg/65 dark:bg-night-bg/65'
                 : 'border-transparent hover:bg-paper-bg/40 dark:hover:bg-night-bg/40',
@@ -87,7 +87,7 @@ export function EditionIndex({
 
             <p
               className={[
-                'mt-1.5 text-[13.5px] leading-[1.4] font-medium line-clamp-2 text-left transition-opacity',
+                'mt-1 text-[14px] leading-[1.4] font-medium text-left transition-opacity',
                 isActive
                   ? 'text-paper-ink dark:text-night-ink'
                   : isVisited

@@ -288,7 +288,7 @@ export function App() {
         onBrandClick={handleReviewAgain}
       />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 py-5 lg:py-8 flex flex-col">
+      <main className="flex-1 w-full max-w-[1480px] mx-auto px-5 sm:px-6 lg:px-8 py-5 lg:py-8 flex flex-col">
         {availableCategories.length > 1 && (
           <nav
             aria-label="Filtr kategorii"
@@ -338,7 +338,7 @@ export function App() {
             </button>
           </div>
         ) : (
-          <div className="flex-1 lg:grid lg:grid-cols-[340px_1fr] lg:gap-10 lg:items-start">
+          <div className="flex-1 lg:grid lg:grid-cols-[minmax(480px,54%)_1fr] lg:gap-8 xl:grid-cols-[640px_1fr] xl:gap-10 2xl:grid-cols-[680px_1fr] 2xl:gap-12 lg:items-start">
             <EditionIndex
               cards={visibleCards}
               activeIndex={currentIndex}

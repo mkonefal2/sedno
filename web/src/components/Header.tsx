@@ -29,7 +29,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-30 w-full bg-paper-bg/95 dark:bg-night-bg/95 backdrop-blur-sm border-b border-paper-border/75 dark:border-night-border safe-top">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div className="max-w-[1480px] mx-auto px-5 sm:px-6 lg:px-8">
         <div className="h-14 lg:h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 sm:gap-5 min-w-0">
             <button
