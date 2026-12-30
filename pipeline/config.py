@@ -7,12 +7,15 @@ from pathlib import Path
 
 TIMEZONE = "Europe/Warsaw"
 LOOKBACK_HOURS = 24
-SIMILARITY_THRESHOLD = float(os.getenv("SEDNO_SIMILARITY_THRESHOLD", "0.25"))
-MAX_CARDS = 10
+# Próg podobieństwa kosinusowego skalibrowany dla n-gramów znakowych char_wb (3, 5).
+SIMILARITY_THRESHOLD = float(os.getenv("SEDNO_SIMILARITY_THRESHOLD", "0.32"))
+MIN_CARDS = 6
+MAX_CARDS = 12
+MAX_CARDS_PER_CATEGORY = 4
 NEXT_EDITION_HOUR = 7
 
-HTTP_TIMEOUT_SECONDS = 15.0
-USER_AGENT = "SednoBot/1.0 (+https://github.com/sedno; finite-news RSS aggregator)"
+HTTP_TIMEOUT_SECONDS = 10.0
+USER_AGENT = "Mozilla/5.0 (compatible; SednoBot/1.1; +https://sedno-2t1.pages.dev)"
 
 BASE_DIR = Path(__file__).resolve().parent
 SOURCES_PATH = BASE_DIR / "sources.yaml"
@@ -29,7 +32,65 @@ PROFILE_PRIORITY: dict[str, int] = {
     "konserwatywne": 4,
 }
 
-# Podstawowa lista polskich stop-słów do wektoryzacji TF-IDF.
+# Wzorce wykluczające szum i klikbajt jeszcze przed klasteryzacją (case-insensitive).
+NEGATIVE_TITLE_PATTERNS: tuple[str, ...] = (
+    # Horoskopy, astrologia, imieniny
+    r"\bhoroskop\w*\b",
+    r"\bznak\w*\s+zodiaku\b",
+    r"\btarot\w*\b",
+    r"\bwróżb\w*\b",
+    r"\bnumerolog\w*\b",
+    r"\bimieniny\b",
+    # Pogoda, lokalne burze i ostrzeżenia IMGW
+    r"\bprognoza\s+pogody\b",
+    r"\bpogoda\s+na\s+(?:dziś|dzisiaj|jutro|weekend|tydzień|noc|najbliższe|święta|sylwestra|nowy\s+rok)\b",
+    r"\balert(?:y)?\s+imgw\b",
+    r"\bostrzeżeni\w*\s+(?:imgw|meteorologiczn\w*)\b",
+    r"\b(?:lokaln\w*\s+)?burz\w+\s+(?:nad|w|na|przejdą|uderzą)\b",
+    r"\b(?:ulew\w*|przymrozk\w*)\s+(?:w|na|nad)\s+(?:polsce|kraju|regionie|woj\.)",
+    # Plotki celebryckie i reality show
+    r"\bcelebryt\w*\b",
+    r"\binfluencer\w*\b",
+    r"\bpatostream\w*\b",
+    r"\bshow-?biznes\w*\b",
+    r"\b(?:taniec\s+z\s+gwiazdami|top\s+model|love\s+island|hotel\s+paradise|rolnik\s+szuka\s+żony|sanatorium\s+miłości)\b",
+    r"\b(?:fame|clout|prime)\s+mma\b",
+    r"\bna\s+ściance\b",
+    r"\bnie\s+do\s+poznania\b",
+    r"\b(?:rozwód|romans|ślub|sukni\w*)\s+(?:gwiazd\w*|aktork\w*|piosenkark\w*|celebryt\w*)\b",
+    # Promocje w dyskontach i sieciach handlowych
+    r"\b(?:biedronk\w*|lidl\w*|dino|kaufland\w*|netto|pepco|action|rossmann\w*|żabk\w*)\b.*\b(?:promocj\w*|wyprzedaż\w*|gazetk\w*|za\s+grosze|taniej|gratis\w*|hit\w*|okazj\w*|rozdaje|kupon\w*)\b",
+    r"\b(?:promocj\w*|wyprzedaż\w*|gazetk\w*|hit\w*|okazj\w*|za\s+grosze|gratis\w*|kupon\w*)\b.*\b(?:biedronk\w*|lidl\w*|dino|kaufland\w*|netto|pepco|action|rossmann\w*|żabk\w*)\b",
+    # Quizy, zagadki, galerie i reakcje internetu
+    r"\bquiz\w*\b",
+    r"\bzagadk\w*\s+(?:optyczn\w*|matematyczn\w*|logiczn\w*)\b",
+    r"\bzobacz\s+zdjęci\w*\b",
+    r"\bgaleri\w*\s+zdjęć\b",
+    r"\binternauci\s+(?:komentuj\w*|nie\s+zostawili|w\s+szoku|grzmi\w*|oszalel\w*|zachwycen\w*)\b",
+    r"\bsieć\s+(?:płonie|huczy|komentuje|oszal\w*)\b",
+    r"\bnie\s+zgadniesz\b",
+    r"\bmemy\s+(?:z|po|o)\b",
+    # Wyniki i transmisje pojedynczych meczów / niższych lig
+    r"\b(?:II|III|IV|V|[2-5]\.)\s*lig[aię]\b",
+    r"\b(?:A|B)-?klas[ayę]\b",
+    r"\b(?:klasa\s+okręgowa|okręgówk\w*)\b",
+    r"\bbetclic\s+[12]\.\s*lig[aię]\b",
+    r"\bwynik\s+meczu\b",
+    r"\brelacja\s+na\s+żywo\s+z\s+meczu\b",
+    r"\bskrót\s+meczu\b",
+    r"\bgdzie\s+obejrzeć\s+mecz\b",
+    r"\btransmisja\s+meczu\b",
+    r"\bo\s+której\s+godzinie\s+mecz\b",
+)
+
+# Wzorce sprawdzane również na początku leada (wyłącznie oczywisty szum).
+NEGATIVE_LEAD_PATTERNS: tuple[str, ...] = (
+    r"\bhoroskop\s+(?:dzienny|na\s+dziś|na\s+jutro)\b",
+    r"\bquiz\s+(?:sprawdź|z|o)\b",
+    r"\b(?:zobacz\s+zdjęcia|galeria\s+zdjęć)\b",
+)
+
+# Podstawowa lista polskich stop-słów (zachowana dla kompatybilności).
 POLISH_STOPWORDS: list[str] = [
     "a", "aby", "ach", "acz", "aczkolwiek", "aj", "albo", "ale", "ależ", "ani",
     "aż", "bardziej", "bardzo", "bez", "bo", "bowiem", "by", "byli", "bynajmniej",

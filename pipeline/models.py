@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from typing import Literal, Optional
+from urllib.parse import urlparse
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -12,6 +13,40 @@ EditorialProfile = Literal[
     "agencja", "centrum", "liberalne", "konserwatywne", "branzowe"
 ]
 EditionMode = Literal["deterministic", "llm"]
+
+_MULTI_PART_TLDS = frozenset(
+    {
+        "com.pl",
+        "org.pl",
+        "net.pl",
+        "edu.pl",
+        "gov.pl",
+        "waw.pl",
+        "info.pl",
+        "biz.pl",
+        "co.uk",
+        "org.uk",
+    }
+)
+
+
+def extract_outlet_domain(url: str) -> str:
+    """Normalizuje URL do głównej domeny redakcji (bez subdomen działowych)."""
+    parsed = urlparse(url.strip())
+    host = (parsed.hostname or "").lower().strip(".")
+    if host.startswith("www."):
+        host = host[4:]
+    if not host:
+        return ""
+
+    parts = host.split(".")
+    if len(parts) <= 2:
+        return host
+
+    last_two = ".".join(parts[-2:])
+    if last_two in _MULTI_PART_TLDS and len(parts) >= 3:
+        return ".".join(parts[-3:])
+    return last_two
 
 
 class SourceConfig(BaseModel):
@@ -44,9 +79,13 @@ class RawArticle(BaseModel):
     url: str
     published_at: datetime
 
+    @property
+    def outlet_domain(self) -> str:
+        return extract_outlet_domain(self.url) or self.source_name.lower()
+
 
 class ArticleCluster(BaseModel):
-    """Grupa artykułów z różnych źródeł opisujących to samo wydarzenie."""
+    """Grupa artykułów z różnych redakcji opisujących to samo wydarzenie."""
 
     cluster_id: str
     category: Category
@@ -54,7 +93,7 @@ class ArticleCluster(BaseModel):
 
     @property
     def unique_source_count(self) -> int:
-        return len({article.source_name for article in self.articles})
+        return len({article.outlet_domain for article in self.articles})
 
     @property
     def profile_diversity(self) -> int:
@@ -116,7 +155,7 @@ class Edition(BaseModel):
     generated_at: str
     next_edition_at: str
     mode: EditionMode
-    cards: list[Card] = Field(max_length=10)
+    cards: list[Card] = Field(max_length=12)
 
     @field_validator("edition_date")
     @classmethod

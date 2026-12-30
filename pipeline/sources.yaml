@@ -1,9 +1,14 @@
-# Lista 18 zweryfikowanych polskich kanałów RSS monitorowanych przez Sedno.
+# Lista 40 zweryfikowanych polskich kanałów RSS monitorowanych przez Sedno.
 # Dozwolone kategorie: Polska, Świat, Gospodarka, Tech
 # Dozwolone profile: agencja, centrum, liberalne, konserwatywne, branzowe
 
 sources:
-  # --- Polska ---
+  # --- Polska (13) ---
+  - name: "PAP — Mediaroom"
+    category: "Polska"
+    profile: "agencja"
+    rss_url: "https://pap-mediaroom.pl/rss.xml"
+
   - name: "Rzeczpospolita"
     category: "Polska"
     profile: "centrum"
@@ -19,15 +24,35 @@ sources:
     profile: "centrum"
     rss_url: "https://www.polsatnews.pl/rss/polska.xml"
 
-  - name: "OKO.press"
+  - name: "Onet — Wiadomości"
+    category: "Polska"
+    profile: "centrum"
+    rss_url: "https://wiadomosci.onet.pl/.feed"
+
+  - name: "WP Wiadomości"
+    category: "Polska"
+    profile: "centrum"
+    rss_url: "https://wiadomosci.wp.pl/rss.xml"
+
+  - name: "Interia — Kraj"
+    category: "Polska"
+    profile: "centrum"
+    rss_url: "https://wydarzenia.interia.pl/kraj/feed"
+
+  - name: "Gazeta.pl — Wiadomości"
     category: "Polska"
     profile: "liberalne"
-    rss_url: "https://oko.press/feed"
+    rss_url: "https://rss.gazeta.pl/pub/rss/wiadomosci.xml"
 
   - name: "TVN24 — Polska"
     category: "Polska"
     profile: "liberalne"
     rss_url: "https://tvn24.pl/polska.xml"
+
+  - name: "OKO.press"
+    category: "Polska"
+    profile: "liberalne"
+    rss_url: "https://oko.press/feed"
 
   - name: "Niezależna.pl"
     category: "Polska"
@@ -39,11 +64,21 @@ sources:
     profile: "konserwatywne"
     rss_url: "https://dorzeczy.pl/feed/"
 
-  # --- Świat ---
+  - name: "Klub Jagielloński"
+    category: "Polska"
+    profile: "konserwatywne"
+    rss_url: "https://klubjagiellonski.pl/feed/"
+
+  # --- Świat (10) ---
   - name: "Deutsche Welle"
     category: "Świat"
     profile: "agencja"
     rss_url: "https://rss.dw.com/rdf/rss-pol-all"
+
+  - name: "Wprost — Świat"
+    category: "Świat"
+    profile: "centrum"
+    rss_url: "https://www.wprost.pl/rss/swiat"
 
   - name: "RMF24 — Świat"
     category: "Świat"
@@ -55,12 +90,37 @@ sources:
     profile: "centrum"
     rss_url: "https://www.polsatnews.pl/rss/swiat.xml"
 
+  - name: "Onet — Świat"
+    category: "Świat"
+    profile: "centrum"
+    rss_url: "https://wiadomosci.onet.pl/swiat.feed"
+
+  - name: "Interia — Świat"
+    category: "Świat"
+    profile: "centrum"
+    rss_url: "https://wydarzenia.interia.pl/zagranica/feed"
+
   - name: "TVN24 — Świat"
     category: "Świat"
     profile: "liberalne"
     rss_url: "https://tvn24.pl/swiat.xml"
 
-  # --- Gospodarka ---
+  - name: "Defence24"
+    category: "Świat"
+    profile: "branzowe"
+    rss_url: "https://defence24.pl/rss"
+
+  - name: "OSW"
+    category: "Świat"
+    profile: "branzowe"
+    rss_url: "https://www.osw.waw.pl/pl/rss.xml"
+
+  - name: "PISM"
+    category: "Świat"
+    profile: "branzowe"
+    rss_url: "https://pism.pl/rss"
+
+  # --- Gospodarka (9) ---
   - name: "Bankier.pl"
     category: "Gospodarka"
     profile: "branzowe"
@@ -81,16 +141,66 @@ sources:
     profile: "centrum"
     rss_url: "https://businessinsider.com.pl/.feed"
 
-  # --- Tech ---
+  - name: "Energetyka24"
+    category: "Gospodarka"
+    profile: "branzowe"
+    rss_url: "https://energetyka24.com/rss"
+
+  - name: "300Gospodarka"
+    category: "Gospodarka"
+    profile: "branzowe"
+    rss_url: "https://300gospodarka.pl/feed"
+
+  - name: "Parkiet"
+    category: "Gospodarka"
+    profile: "branzowe"
+    rss_url: "https://www.parkiet.com/rss_main"
+
+  - name: "Interia — Biznes"
+    category: "Gospodarka"
+    profile: "centrum"
+    rss_url: "https://biznes.interia.pl/feed"
+
+  - name: "TVN24 — Biznes"
+    category: "Gospodarka"
+    profile: "liberalne"
+    rss_url: "https://tvn24.pl/biznes.xml"
+
+  # --- Tech (8) ---
+  - name: "Niebezpiecznik"
+    category: "Tech"
+    profile: "branzowe"
+    rss_url: "https://niebezpiecznik.pl/feed/"
+
   - name: "Sekurak"
     category: "Tech"
     profile: "branzowe"
     rss_url: "https://sekurak.pl/feed/"
 
+  - name: "Zaufana Trzecia Strona"
+    category: "Tech"
+    profile: "branzowe"
+    rss_url: "https://zaufanatrzeciastrona.pl/feed/"
+
+  - name: "CyberDefence24"
+    category: "Tech"
+    profile: "branzowe"
+    rss_url: "https://cyberdefence24.pl/rss"
+
   - name: "Spider's Web"
     category: "Tech"
     profile: "branzowe"
     rss_url: "https://spidersweb.pl/feed"
+
+  - name: "PurePC"
+    category: "Tech"
+    profile: "branzowe"
+    rss_url: "https://www.purepc.pl/rss.xml"
+
+  - name: "Antyweb"
+    category: "Tech"
+    profile: "branzowe"
+    rss_url: "https://antyweb.pl/feed"
 
   - name: "Chip.pl"
     category: "Tech"
