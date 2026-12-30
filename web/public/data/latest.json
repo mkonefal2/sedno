@@ -1,15 +1,85 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T12:52:39+01:00",
+  "generated_at": "2026-12-30T13:00:39+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
-  "mode": "deterministic",
+  "mode": "llm",
   "cards": [
+    {
+      "id": "polska-dymisja-po-wyroku-sadu-zdymisjonowany-taki-majatek-ma-wad",
+      "category": "Polska",
+      "title": "Władysław Teofil Bartoszewski odwołany z funkcji wiceszefa MSZ po wyroku sądu",
+      "what_happened": "Premier Donald Tusk przyjął dymisję Władysława Teofila Bartoszewskiego ze stanowiska sekretarza stanu w Ministerstwie Spraw Zagranicznych. Decyzja ma związek z prawomocnym wyrokiem Sądu Apelacyjnego w Warszawie, który podtrzymał wyrok zobowiązujący polityka do zwrotu kilkunastu milionów złotych na rzecz Fundacji Zbiorów im. Ciechanowieckich. Informację tę przekazał rzecznik rządu Adam Szłapka.",
+      "why_it_matters": "Zmiana na stanowisku wiceministra spraw zagranicznych następuje w wyniku prawomocnego rozstrzygnięcia sądowego dotyczącego wielomilionowych roszczeń finansowych.",
+      "source_count": 10,
+      "sources": [
+        {
+          "name": "Business Insider Polska",
+          "profile": "centrum",
+          "original_title": "Dymisja po wyroku sądu zdymisjonowany. Taki majątek ma Władysław T. Bartoszewski",
+          "url": "https://businessinsider.com.pl/wiadomosci/wladyslaw-bartoszewski-odchodzi-z-rzadu-co-ma-w-majatku/64tr51p"
+        },
+        {
+          "name": "Interia — Kraj",
+          "profile": "centrum",
+          "original_title": "Władysław Teofil Bartoszewski traci stanowisko. Premier przyjął dymisję",
+          "url": "https://wydarzenia.interia.pl/kraj/news-wladyslaw-teofil-bartoszewski-traci-stanowisko-premier-przyj,nId,23594439"
+        },
+        {
+          "name": "Onet — Wiadomości",
+          "profile": "centrum",
+          "original_title": "Zapadła decyzja. Dymisja w rządzie po wyroku sądu",
+          "url": "https://wiadomosci.onet.pl/kraj/zapadla-decyzja-dymisja-w-rzadzie-po-wyroku-sadu/l446xxl"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "centrum",
+          "original_title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/wladyslaw-teofil-bartoszewski-zdymisjonowany-poklosie-wyroku-sadu/"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "centrum",
+          "original_title": "Wyrok ws. Bartoszewskiego. Złożył rezygnację",
+          "url": "https://wiadomosci.wp.pl/wyrok-ws-bartoszewskiego-zlozyl-rezygnacje-7367176638802336a"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "original_title": "Apelacja Bartoszewskiego odrzucona. Premier przyjął dymisję wiceszefa MSZ",
+          "url": "https://www.bankier.pl/wiadomosc/apelacja-bartoszewskiego-odrzucona-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-9244532.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Puls Biznesu",
+          "profile": "branzowe",
+          "original_title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "liberalne",
+          "original_title": "Sąd apelacyjny podtrzymał wyrok. Bartoszewski musi oddać kilkanaście milionów",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198298,sad-apelacyjny-podtrzymal-wyrok-bartoszewski-musi-oddac-kilkanascie.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "OKO.press",
+          "profile": "liberalne",
+          "original_title": "Dymisja wiceszefa MSZ Teofila Bartoszewskiego. Sąd orzekł, że przywłaszczył miliony złotych",
+          "url": "https://oko.press/dymisja-wiceszefa-msz-teofila-bartoszewskiego-sad-orzekl-ze-przywlaszczyl-miliony-zlotych"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "konserwatywne",
+          "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
+          "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
+        }
+      ]
+    },
     {
       "id": "polska-konfederacja-traci-posa-konrad-berkowicz-ogasza-powrot-do",
       "category": "Polska",
-      "title": "Konrad Berkowicz dołącza do nowego ugrupowania. \"W domu najlepiej\"",
-      "what_happened": "Konrad Berkowicz dołączył do Radykalnej Prawicy Janusza Korwin-Mikkego. - Radykalna Prawica potrzebuje skrzydła umiarkowanego - mówił polityk na nagraniu opublikowanym w sieci. W rozmowie z PAP wskazał jednocześnie, że nie złożył rezygnacji ani z pełnienia funkcji wiceprezesa w Nowej Nadziei, ani z członkostwa w Radzie Liderów Konfederacji, ani z członkostwa w Klubie Konfederacji w Sejmie.",
-      "why_it_matters": null,
+      "title": "Poseł Konrad Berkowicz dołączył do partii Janusza Korwin-Mikkego",
+      "what_happened": "Poseł Konrad Berkowicz poinformował o dołączeniu do nowej formacji Radykalna Prawica, na której czele stoi Janusz Korwin-Mikke. Jednocześnie polityk zadeklarował, że nie zrezygnował z członkostwa w klubie parlamentarnym oraz we władzach Konfederacji i Nowej Nadziei.",
+      "why_it_matters": "Zmiany te oznaczają przetasowania personalne wewnątrz środowiska skrajnej prawicy i relacji między jej liderami.",
       "source_count": 10,
       "sources": [
         {
@@ -75,83 +145,13 @@
       ]
     },
     {
-      "id": "polska-dymisja-po-wyroku-sadu-zdymisjonowany-taki-majatek-ma-wad",
+      "id": "polska-makabryczne-odkrycie-na-zapleczu-sklepu-w-zamosciu-sa-pie",
       "category": "Polska",
-      "title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
-      "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie. W związku z wyrokiem premier tego samego dnia przyjął dymisję Bartoszewskiego z funkcji wiceministra spraw zagranicznych.",
-      "why_it_matters": null,
-      "source_count": 9,
-      "sources": [
-        {
-          "name": "Business Insider Polska",
-          "profile": "centrum",
-          "original_title": "Dymisja po wyroku sądu zdymisjonowany. Taki majątek ma Władysław T. Bartoszewski",
-          "url": "https://businessinsider.com.pl/wiadomosci/wladyslaw-bartoszewski-odchodzi-z-rzadu-co-ma-w-majatku/64tr51p"
-        },
-        {
-          "name": "Interia — Kraj",
-          "profile": "centrum",
-          "original_title": "Władysław Teofil Bartoszewski traci stanowisko. Premier przyjął dymisję",
-          "url": "https://wydarzenia.interia.pl/kraj/news-wladyslaw-teofil-bartoszewski-traci-stanowisko-premier-przyj,nId,23594439"
-        },
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "centrum",
-          "original_title": "Zapadła decyzja. Dymisja w rządzie po wyroku sądu",
-          "url": "https://wiadomosci.onet.pl/kraj/zapadla-decyzja-dymisja-w-rzadzie-po-wyroku-sadu/l446xxl"
-        },
-        {
-          "name": "Polsat News — Polska",
-          "profile": "centrum",
-          "original_title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/wladyslaw-teofil-bartoszewski-zdymisjonowany-poklosie-wyroku-sadu/"
-        },
-        {
-          "name": "WP Wiadomości",
-          "profile": "centrum",
-          "original_title": "Wyrok ws. Bartoszewskiego. Złożył rezygnację",
-          "url": "https://wiadomosci.wp.pl/wyrok-ws-bartoszewskiego-zlozyl-rezygnacje-7367176638802336a"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "original_title": "Apelacja Bartoszewskiego odrzucona. Premier przyjął dymisję wiceszefa MSZ",
-          "url": "https://www.bankier.pl/wiadomosc/apelacja-bartoszewskiego-odrzucona-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-9244532.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "Puls Biznesu",
-          "profile": "branzowe",
-          "original_title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
-          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Sąd apelacyjny podtrzymał wyrok. Bartoszewski musi oddać kilkanaście milionów",
-          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198298,sad-apelacyjny-podtrzymal-wyrok-bartoszewski-musi-oddac-kilkanascie.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
-          "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
-        }
-      ]
-    },
-    {
-      "id": "polska-zabojstwo-w-sklepie-w-zamosciu-nowe-informacje-w-sprawie",
-      "category": "Polska",
-      "title": "W sklepie w Zamościu znaleziono ciało kobiety z ranami kłutymi",
-      "what_happened": "Ofiara i sprawca prawdopodobnie nie znali się, a do zabójstwa miało dojść na tle rabunkowym - to nieoficjalne ustalenia Polsat News w sprawie tragedii w sklepie w Zamościu, gdzie we wtorek znalezione zostały zwłoki kobiety. Jeszcze tego samego dnia policja zatrzymała mężczyznę, który jest podejrzewany w sprawie. Prokuratura prowadzi śledztwo w kierunku zabójstwa w związku z rozbojem.",
+      "title": "Zabójstwo 47-letniej kobiety w Zamościu. Policja zatrzymała podejrzanego",
+      "what_happened": "Na zapleczu sklepu w Zamościu znaleziono zwłoki 47-letniej kobiety z ranami kłutymi. Prokuratura Okręgowa wszczęła śledztwo w kierunku zabójstwa w związku z rozbojem. Policja zatrzymała w tej sprawie 46-letniego mężczyznę.",
       "why_it_matters": null,
       "source_count": 5,
       "sources": [
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "centrum",
-          "original_title": "Zabójstwo w sklepie w Zamościu. Nowe informacje w sprawie",
-          "url": "https://wiadomosci.onet.pl/lublin/zabojstwo-w-sklepie-w-zamosciu-nowe-informacje-w-sprawie/y17j7sp"
-        },
         {
           "name": "Polsat News — Polska",
           "profile": "centrum",
@@ -171,6 +171,12 @@
           "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33198274,zabojstwo-kobiety-w-zamosciu-zwloki-znaleziono-w-sklepie-komputerowym.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
+          "name": "TVN24 — Polska",
+          "profile": "liberalne",
+          "original_title": "Zwłoki kobiety w sklepie, policja zatrzymała 46-latka",
+          "url": "https://tvn24.pl/lublin/zamosc-w-sklepie-znaleziono-zwloki-kobiety-st9410342"
+        },
+        {
           "name": "Niezależna.pl",
           "profile": "konserwatywne",
           "original_title": "Zwłoki kobiety znaleziono w sklepie. Rusza śledztwo ws. zabójstwa",
@@ -181,9 +187,9 @@
     {
       "id": "swiat-zmasowany-atak-rosji-na-ukraine-wielu-gornikow-byo-uwiezio",
       "category": "Świat",
-      "title": "Ewakuowano 223 górników uwięzionych pod ziemią po rosyjskich atakach",
-      "what_happened": "Na kilka godzin przed planowanym rozpoczęciem noworocznego rozejmu Rosja przeprowadziła ataki rakietami balistycznymi i dronami na Kijów oraz inne ukraińskie miasta. W efekcie Krzywy Róg został całkowicie pozbawiony prądu, a z powodu blackoutu pod ziemią utknęło 223 górników. Wszyscy zostali już wyprowadzeni na powierzchnię.",
-      "why_it_matters": null,
+      "title": "Rosyjski atak na Ukrainę: blackout w Krzywym Rogu i ewakuacja górników",
+      "what_happened": "Rosja przeprowadziła zmasowany atak rakietami i dronami na ukraińskie miasta, powodując przerwę w dostawie prądu w Krzywym Rogu. W wyniku awarii zasilania pod ziemią utknęło 223 górników. Wszystkie te osoby zostały bezpiecznie wyprowadzone na powierzchnię.",
+      "why_it_matters": "Ataki na infrastrukturę energetyczną Ukrainy bezpośrednio zagrażają życiu ludności cywilnej oraz paraliżują kluczowe sektory gospodarki, w tym górnictwo.",
       "source_count": 4,
       "sources": [
         {
@@ -213,80 +219,80 @@
       ]
     },
     {
-      "id": "polska-rosja-wzmacnia-siy-w-krolewcu-genera-nato-mowi-o-konkretn",
+      "id": "swiat-trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu",
+      "category": "Świat",
+      "title": "Rosyjski atak na Ukrainę: są ofiary i przerwane dostawy prądu",
+      "what_happened": "W wyniku rosyjskich ostrzałów infrastruktury krytycznej zginęła jedna osoba, a pięć zostało rannych w Kijowie i obwodzie kijowskim. Ataki doprowadziły do przerw w dostawach prądu w dziewięciu regionach kraju, w tym w Charkowie, Odessie i Krzywym Rogu. Wydarzenia miały miejsce przed planowanym noworocznym zawieszeniem broni.",
+      "why_it_matters": "Ataki na ukraińską infrastrukturę krytyczną pogłębiają kryzys energetyczny w kraju w okresie zimowym.",
+      "source_count": 4,
+      "sources": [
+        {
+          "name": "Polsat News — Świat",
+          "profile": "centrum",
+          "original_title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu/"
+        },
+        {
+          "name": "Defence24",
+          "profile": "branzowe",
+          "original_title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
+          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-pradu"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "liberalne",
+          "original_title": "Atak Rosji na Ukrainę w przeddzień zawieszenia broni. Rakiety spadły też na Kijów",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198200,atak-rosji-na-ukraine-w-przeddzien-zawieszenia-broni-rakiety.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "liberalne",
+          "original_title": "Rosyjski atak tuż przed rozejmem. Są ofiary",
+          "url": "https://tvn24.pl/swiat/ukraina-nocny-atak-na-kijow-tuz-przed-kolejnym-rozejmem-sa-ofiary-st9410254"
+        }
+      ]
+    },
+    {
+      "id": "polska-sedzia-kieruje-pytania-do-anny-korwin-piotrowskiej-zada-t",
       "category": "Polska",
-      "title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
-      "what_happened": "Rosja zamierza zwiększyć liczebność swoich wojsk w obwodzie królewieckim o kilka tysięcy żołnierzy, odbudowując stacjonujące tam siły do poziomu około 10 tys. wojskowych. Taką ocenę przedstawił w opublikowanym w środę wywiadzie dla litewskiego portalu 15min dyrektor generalny Międzynarodowego Sztabu Wojskowego NATO gen.",
-      "why_it_matters": null,
+      "title": "Sąd Okręgowy w Warszawie pyta Annę Korwin-Piotrowską o status w TK",
+      "what_happened": "Warszawski sąd skierował pismo do Trybunału Konstytucyjnego z żądaniem wyjaśnień od Anny Korwin-Piotrowskiej. Sąd żąda wykazania, czy jest ona sędzią TK oraz na jakiej podstawie zastępuje prezesa i kieruje pracami Trybunału. Adresatka ma 7 dni na udzielenie odpowiedzi na postawione pytania.",
+      "why_it_matters": "Sprawa dotyczy legalności kierowania pracami Trybunału Konstytucyjnego i uprawnień osób zasiadających w jego władzach.",
       "source_count": 4,
       "sources": [
         {
           "name": "Onet — Wiadomości",
           "profile": "centrum",
-          "original_title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
-          "url": "https://wiadomosci.onet.pl/swiat/obwod-krolewiecki-na-celowniku-putina-moskwa-zwiekszy-liczbe-zolnierzy/tj8ns0l"
+          "original_title": "Sędzia kieruje pytania do Anny Korwin-Piotrowskiej. Żąda trzech rzeczy",
+          "url": "https://wiadomosci.onet.pl/kraj/sedzia-kieruje-pytania-do-anny-korwin-piotrowskiej-zada-trzech-rzeczy/s6s99q8"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "centrum",
+          "original_title": "Sąd pisze do Trybunału. Żąda informacji od Korwin-Piotrowskiej",
+          "url": "https://www.rmf24.pl/fakty/polska/news-sad-pisze-do-trybunalu-zada-informacji-od-korwin-piotrowskie,nIdn,1032237"
         },
         {
           "name": "Rzeczpospolita",
           "profile": "centrum",
-          "original_title": "Przy granicy z Polską mają się pojawić tysiące nowych rosyjskich żołnierzy",
-          "url": "https://www.rp.pl/konflikty-zbrojne/art45698541-przy-granicy-z-polska-maja-sie-pojawic-tysiace-nowych-rosyjskich-zolnierzy"
+          "original_title": "Sąd pyta Annę Korwin-Piotrowską o status sędziego TK. Ma wyjaśnić, na jakiej podstawie kieruje Trybunałem",
+          "url": "https://www.rp.pl/sady-i-trybunaly/art45699361-sad-pyta-anne-korwin-piotrowska-o-status-sedziego-tk-ma-wyjasnic-na-jakiej-podstawie-kieruje-trybunalem"
         },
         {
-          "name": "WP Wiadomości",
-          "profile": "centrum",
-          "original_title": "Putin śle wojsko do Królewca. Gen. Baltrenas: Pokaz dla mafii i oligarchów",
-          "url": "https://wiadomosci.wp.pl/putin-sle-wojsko-do-krolewca-nato-to-tylko-pokaz-dla-mafii-7367174628694432a"
-        },
-        {
-          "name": "Defence24",
-          "profile": "branzowe",
-          "original_title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
-          "url": "https://defence24.pl/polityka-obronna/tysiace-zolnierzy-ma-trafic-do-krolewca-general-nato-ocenia-plany-moskwy"
-        }
-      ]
-    },
-    {
-      "id": "swiat-rosyjski-pocisk-nad-finlandia-byy-szef-wywiadu-mowi-o-mask",
-      "category": "Świat",
-      "title": "Prezydent Finlandii apeluje o zmianę. \"Trzeba rozmawiać z Putinem\"",
-      "what_happened": "Aby zakończyć wojnę Rosji z Ukrainą, trzeba rozmawiać z Władimirem Putinem – powiedział prezydent Finlandii w wywiadzie dla szwedzkiej telewizji publicznej SVT. Podczas rozmowy Alexander Stubb ocenił, że zachowanie rosyjskiego przywódcy, który przeprosił za incydent z pociskiem, który wleciał nad terytorium Finlandii, było nietypowe.",
-      "why_it_matters": null,
-      "source_count": 4,
-      "sources": [
-        {
-          "name": "Onet — Świat",
-          "profile": "centrum",
-          "original_title": "Rosyjski pocisk nad Finlandią. Były szef wywiadu mówi o \"maskirowce\"",
-          "url": "https://wiadomosci.onet.pl/swiat/wladimir-putin-nie-przeprosil-finlandii-za-rosyjski-pocisk-byly-szef-wywiadu-ujawnia/hdj87b3"
-        },
-        {
-          "name": "Polsat News — Świat",
-          "profile": "centrum",
-          "original_title": "Prezydent Finlandii apeluje o zmianę. \"Trzeba rozmawiać z Putinem\"",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-29/prezydent-finlandii-apeluje-o-zmiane-trzeba-rozmawiac-z-putinem/"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "original_title": "Putin próbował rozegrać Finlandię i Polskę? Były szef wywiadu ujawnia szczegóły",
-          "url": "https://www.bankier.pl/wiadomosc/putin-probowal-rozegrac-finlandie-i-polske-byly-szef-wywiadu-ujawnia-szczegoly-9244505.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Były szef wywiadu wojskowego Finlandii: Putin nie przeprosił za incydent z rakietą",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198147,byly-szef-wywiadu-wojskowego-finlandii-putin-nie-przeprosil.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+          "name": "Niezależna.pl",
+          "profile": "konserwatywne",
+          "original_title": "Sąd pyta Korwin-Piotrowską, czy jest sędzią TK i dlaczego wykonuje kompetencje prezesa. Ma 7 dni na odpowiedź",
+          "url": "https://niezalezna.pl/polityka/sad-pyta-korwin-piotrowska-czy-jest-sedzia-tk-i-dlaczego-wykonuje-kompetencje-prezesa-ma-7-dni-na-odpowiedz/587481"
         }
       ]
     },
     {
       "id": "gospodarka-maksymalne-ceny-paliw-na-srode-30-grudnia-tyle-zapaci",
       "category": "Gospodarka",
-      "title": "Maksymalne ceny paliw na środę 30 grudnia. Tyle zapłacimy na stacjach",
-      "what_happened": "W środę litr benzyny 95 kosztować będzie nie więcej niż 5,92 zł, benzyny 98 – 6,55 zł, a diesla – 6,91 zł – wynika z wtorkowego obwieszczenia ministra energii. Ceny maksymalne nie zmienią się w środę w porównaniu z wtorkiem.",
-      "why_it_matters": null,
-      "source_count": 3,
+      "title": "Maksymalne ceny paliw na środę 30 grudnia",
+      "what_happened": "W środę 30 grudnia na stacjach paliw obowiązują maksymalne ceny na dotychczasowym poziomie. Litr benzyny 95 kosztuje 5,92 zł, benzyny 98 wynosi 6,55 zł, a oleju napędowego 6,91 zł. Od stycznia program Ceny Paliw Niżej ma obowiązywać na nowych zasadach.",
+      "why_it_matters": "Zmiany w programie Ceny Paliw Niżej od stycznia wpłyną na koszty tankowania kierowców w całym kraju.",
+      "source_count": 4,
       "sources": [
         {
           "name": "Interia — Biznes",
@@ -301,6 +307,12 @@
           "url": "https://energetyka24.com/surowce/ropa/maksymalne-ceny-paliw-w-srode-ile-zaplacimy-na-stacjach"
         },
         {
+          "name": "TVN24 — Biznes",
+          "profile": "liberalne",
+          "original_title": "Ceny paliw w środę. Ile zapłacimy za tankowanie",
+          "url": "https://tvn24.pl/biznes/pieniadze/ceny-paliw-w-srode-30-grudnia-2026-ile-zaplacimy-za-pb95-pb98-i-on-st9408820"
+        },
+        {
           "name": "Niezależna.pl",
           "profile": "konserwatywne",
           "original_title": "Ile dziś zapłacimy za paliwo? Nowe ceny maksymalne",
@@ -309,39 +321,123 @@
       ]
     },
     {
-      "id": "swiat-zderzenie-mysliwcow-f-16-na-lotnisku-w-usa-maszyny-staney",
+      "id": "swiat-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosa-li",
       "category": "Świat",
-      "title": "Zderzenie myśliwców F-16 na lotnisku w USA. Maszyny stanęły w ogniu",
-      "what_happened": "Na płycie lotniska Tucson w Arizonie zderzyły się, a następnie zapaliły dwa samoloty F-16 - przekazały amerykańskie siły zbrojne. Piloci bezpiecznie ewakuowali się z myśliwców. Do wypadku doszło w pobliżu bazy lotniczej Gwardii Narodowej.",
+      "title": "Katastrofa budowlana w Leverkusen w Niemczech: osiem osób nie żyje",
+      "what_happened": "Do ośmiu wzrosła liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen w zachodnich Niemczech. Służby ratunkowe kontynuują działania na miejscu zdarzenia. Według policji i prokuratury eksplozja, która doprowadziła do katastrofy, mogła zostać wywołana celowo.",
       "why_it_matters": null,
       "source_count": 3,
       "sources": [
         {
-          "name": "Onet — Świat",
+          "name": "Interia — Świat",
           "profile": "centrum",
-          "original_title": "Zderzenie myśliwców F-16 na lotnisku w USA. Maszyny stanęły w ogniu",
-          "url": "https://wiadomosci.onet.pl/swiat/zderzenie-mysliwcow-f-16-na-lotnisku-w-usa-maszyny-stanely-w-ogniu/gg6qbmj"
+          "original_title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
+          "url": "https://wydarzenia.interia.pl/zagranica/news-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosla-lic,nId,23594436"
         },
         {
-          "name": "Polsat News — Świat",
+          "name": "Onet — Świat",
           "profile": "centrum",
-          "original_title": "Zderzenie dwóch F-16 na lotnisku w Arizonie. Myśliwce stanęły w płomieniach",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/zderzenie-f-16-na-lotnisku-w-arizonie-mysliwce-stanely-w-plomieniach/"
+          "original_title": "Rośnie liczba ofiar po katastrofie budowlanej w Niemczech. Służby wciąż są na miejscu",
+          "url": "https://wiadomosci.onet.pl/swiat/katastrofa-budowlana-w-leverkusen-rosnie-liczba-ofiar/tsf9zx5"
         },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "liberalne",
+          "original_title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
+          "url": "https://tvn24.pl/swiat/niemcy-wybuch-w-leverkusen-mogl-zostac-wywolany-celowo-st9409969"
+        }
+      ]
+    },
+    {
+      "id": "swiat-wamanie-do-googlea-wykradziono-kody-najnowszych-modeli-ai",
+      "category": "Świat",
+      "title": "Cyberatak na Google: wykradziono kody modeli AI",
+      "what_happened": "Firma Google poinformowała o włamaniu hakerskim, w wyniku którego skradziono kody dwóch modeli sztucznej inteligencji: Gemini 4 Hydrogen i Gemini 4 Carbon. Przedsiębiorstwo zapewniło, że zdarzenie nie objęło danych klientów. Sprawę bada Federalne Biuro Śledcze.",
+      "why_it_matters": "To pierwszy ujawniony przypadek kradzieży kodu wiodących modeli sztucznej inteligencji z czołowej firmy technologicznej.",
+      "source_count": 3,
+      "sources": [
         {
           "name": "RMF24 — Świat",
           "profile": "centrum",
-          "original_title": "USA: Dwa myśliwce F-16 zderzyły się na lotnisku",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-usa-dwa-mysliwce-f-16-zderzyly-sie-na-lotnisku,nIdn,1032190"
+          "original_title": "Włamanie do Google’a. Wykradziono kody najnowszych modeli AI",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-wlamanie-do-googlea-wykradziono-kody-najnowszych-modeli-ai,nIdn,1032213"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "liberalne",
+          "original_title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
+          "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekly-kody-wiodacych-modeli-ai-gemini-4-hydrogen-i-gemini-4-carbon-st9410018"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "konserwatywne",
+          "original_title": "Poważny cyberatak na Google’a. Sprawą zajęło się FBI",
+          "url": "https://niezalezna.pl/swiat/powazny-cyberatak-na-google-a-sprawa-zajelo-sie-fbi/587439"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-haker-wama-sie-do-systemow-google-wykrad-kod-modeli-s",
+      "category": "Gospodarka",
+      "title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
+      "what_happened": "Alphabet jest we wtorek najmocniej taniejącym technologicznym blue chipem z tzw. wspaniałej siódemki. To reakcja na ogłoszenie przez należące do tej spółki Google, że ​​haker wykradł kopie kodu modeli sztucznej inteligencji Gemini, informuje Bloomberg.",
+      "why_it_matters": null,
+      "source_count": 3,
+      "sources": [
+        {
+          "name": "Business Insider Polska",
+          "profile": "centrum",
+          "original_title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
+          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/cyberatak-na-google-hakerzy-ukradli-wazny-kod/34ks783"
+        },
+        {
+          "name": "Puls Biznesu",
+          "profile": "branzowe",
+          "original_title": "Google wykryło kradzież kodu związanego z modelami Gemini",
+          "url": "https://www.pb.pl/google-poinformowalo-o-kradziezy-kodu-sztucznej-inteligencji-gemini-1272853"
+        },
+        {
+          "name": "Spider's Web",
+          "profile": "branzowe",
+          "original_title": "Ktoś włamał się do Google'a. Ukradł kod Gemini 4",
+          "url": "https://spidersweb.pl/2026/12/ukradl-kod-gemini-4-google.html"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-nowy-rekord-w-polskiej-energetyce-takiego-wyniku-jesz",
+      "category": "Gospodarka",
+      "title": "Nowy rekord produkcji energii z farm wiatrowych w Polsce",
+      "what_happened": "Polskie farmy wiatrowe ustanowiły nowy rekord generacji energii elektrycznej, przekraczając we wtorek nad ranem 9,3 GW mocy. Wiatr pokrył około 62 procent krajowego zapotrzebowania na moc, co zdaniem resortu klimatu przyczyniło się do spadku cen energii. W ciągu roku moc zainstalowana źródeł wiatrowych w Polsce wzrosła o blisko 10 procent.",
+      "why_it_matters": "Wzrost produkcji energii z odnawialnych źródeł ma kluczowe znaczenie dla stabilizacji cen prądu dla odbiorców w kolejnych latach.",
+      "source_count": 3,
+      "sources": [
+        {
+          "name": "Interia — Biznes",
+          "profile": "centrum",
+          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
+          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
+        },
+        {
+          "name": "Puls Biznesu",
+          "profile": "branzowe",
+          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
+          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "liberalne",
+          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
+          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
         }
       ]
     },
     {
       "id": "gospodarka-rzad-przeduza-pakiet-cpn-ministerstwo-finansow-ujawni",
       "category": "Gospodarka",
-      "title": "Rząd przedłuża pakiet CPN. Ministerstwo Finansów ujawnia koszt dla budżetu",
-      "what_happened": "Ministerstwo Finansów szacuje, że koszt częściowego przedłużenia pakietu Ceny Paliwa Niżej do 31 stycznia 2027 r. wyniesie ponad 1,2 mld zł - poinformowało PAP Biznes biuro prasowe resortu finansów. W styczniu obowiązywać będzie cena maksymalna i obniżony VAT na paliwa, a wzrośnie akcyza.",
-      "why_it_matters": null,
+      "title": "Rząd przedłuża pakiet Ceny Paliwa Niżej do stycznia 2027 roku",
+      "what_happened": "Ministerstwo Finansów szacuje, że koszt przedłużenia pakietu Ceny Paliwa Niżej do 31 stycznia 2027 roku wyniesie ponad 1,2 mld zł. W styczniu ma obowiązywać cena maksymalna oraz obniżony VAT na paliwa przy jednoczesnym wzroście akcyzy.",
+      "why_it_matters": "Decyzja ta bezpośrednio wpływa na wydatki budżetu państwa oraz ceny paliw płatne przez konsumentów.",
       "source_count": 2,
       "sources": [
         {
@@ -355,72 +451,6 @@
           "profile": "branzowe",
           "original_title": "Ponad miliard na stół. Ile kosztuje przedłużenie CPN?",
           "url": "https://energetyka24.com/polityka/prawo/ponad-miliard-na-stol-ile-kosztuje-przedluzenie-cpn"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-tak-korea-ponocna-ukrada-6-5-mld-euro-sa-nowe-dane",
-      "category": "Gospodarka",
-      "title": "Tak Korea Północna ukradła 6,5 mld euro. Są nowe dane",
-      "what_happened": "Korea Północna w 2026 roku ukradła aktywa wirtualne o wartości blisko 7 mld dolarów – wynika z ustaleń południowokoreańskiego wywiadu. To najwyższa odnotowana dotychczas kwota. Za zdecydowaną większość tej sumy odpowiada październikowy cyberatak na giełdę kryptowalut Binance.",
-      "why_it_matters": null,
-      "source_count": 2,
-      "sources": [
-        {
-          "name": "Business Insider Polska",
-          "profile": "centrum",
-          "original_title": "Tak Korea Północna ukradła 6,5 mld euro. Są nowe dane",
-          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/tak-korea-polnocna-ukradla-65-mld-euro/k53wdc1"
-        },
-        {
-          "name": "CyberDefence24",
-          "profile": "branzowe",
-          "original_title": "Korea Północna bije rekord. Hakerzy ukradli niemal 7 mld dolarów",
-          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/korea-polnocna-bije-rekord-hakerzy-ukradli-niemal-7-mld-dolarow"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-38-z-za-papierowy-list-kurierzy-odpalaja-podwyzki-na",
-      "category": "Gospodarka",
-      "title": "38 zł za papierowy list. Kurierzy odpalają podwyżki na 2027",
-      "what_happened": "Na początku 2027 roku firmy kurierskie zaktualizują swoje cenniki. Nowe stawki wprowadzą m.in. DHL i FedEx, natomiast w drugiej połowie stycznia wzrosną ceny wybranych usług InPost obejmujących przesyłki z Allegro - podaje portal dlahandlu.pl.",
-      "why_it_matters": null,
-      "source_count": 2,
-      "sources": [
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "original_title": "38 zł za papierowy list. Kurierzy odpalają podwyżki na 2027",
-          "url": "https://www.bankier.pl/wiadomosc/nowy-rok-wyzsze-ceny-kurierzy-pokazuja-cenniki-na-2027-9244524.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "Spider's Web",
-          "profile": "branzowe",
-          "original_title": "Uwaga. Od stycznia duże podwyżki usług kurierskich",
-          "url": "https://spidersweb.pl/2026/12/ceny-uslug-kurierskich-2027.html"
-        }
-      ]
-    },
-    {
-      "id": "swiat-nocny-atak-rosji-uderzya-tuz-przed-rozpoczeciem-zawieszeni",
-      "category": "Świat",
-      "title": "Nocny atak Rosji. Uderzyła tuż przed rozpoczęciem zawieszenia broni",
-      "what_happened": "Na kilka godzin przed rozpoczęciem noworocznego zawieszenia broni Rosja przeprowadziła kolejną falę ataków na Ukrainę. W wyniku nocnych uderzeń na Kijów i obwód kijowski zginęła jedna osoba, a pięć zostało rannych. Ataki na infrastrukturę krytyczną doprowadziły również do rozległych przerw w dostawach energii elektrycznej, obejmujących m.in.",
-      "why_it_matters": null,
-      "source_count": 2,
-      "sources": [
-        {
-          "name": "Onet — Świat",
-          "profile": "centrum",
-          "original_title": "Nocny atak Rosji. Uderzyła tuż przed rozpoczęciem zawieszenia broni",
-          "url": "https://wiadomosci.onet.pl/swiat/wolodymyr-zelenski-ostrzegal-przed-70-rakietami-w-nocy-rosja-zaatakowala/jycngbq"
-        },
-        {
-          "name": "Defence24",
-          "profile": "branzowe",
-          "original_title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
-          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-pradu"
         }
       ]
     }
