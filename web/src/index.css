@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --sedno-bg: #f7f5f0;
+}
+
+html.dark {
+  --sedno-bg: #141413;
+}
+
 @layer base {
   html,
   body {
@@ -13,13 +21,13 @@
 
   body {
     margin: 0;
-    background-color: #f7f5f0;
+    background-color: var(--sedno-bg);
     color: #1c1b19;
     transition: background-color 200ms ease, color 200ms ease;
   }
 
   html.dark body {
-    background-color: #141413;
+    background-color: var(--sedno-bg);
     color: #eae6df;
   }
 }
@@ -88,6 +96,83 @@ html.sedno-large .sedno-source-title {
 
 .animate-modal-in {
   animation: modalFadeIn 160ms ease-out both;
+}
+
+.completion-veil {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: calc(100% + 220px);
+  background: linear-gradient(
+    to right,
+    transparent 0px,
+    var(--sedno-bg) 220px,
+    var(--sedno-bg) 100%
+  );
+  will-change: transform, opacity;
+}
+
+.completion-veil--entering {
+  opacity: 0;
+  transform: translateX(85%);
+  transition: none;
+}
+
+@media (min-width: 1024px) {
+  .completion-veil--entering {
+    transform: translateX(52%);
+  }
+}
+
+.completion-veil--visible {
+  opacity: 1;
+  transform: translateX(0%);
+  transition:
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+
+.completion-veil--exiting {
+  opacity: 0;
+  transform: translateX(30%);
+  transition:
+    transform 340ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 280ms ease-in;
+}
+
+.completion-veil--immediate {
+  opacity: 1;
+  transform: translateX(0%);
+  transition: none;
+}
+
+.completion-content--entering {
+  opacity: 0;
+  transform: translateX(22px);
+  transition: none;
+}
+
+.completion-content--visible {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) 140ms,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 100ms;
+}
+
+.completion-content--exiting {
+  opacity: 0;
+  transform: translateX(12px);
+  transition:
+    opacity 200ms ease-in,
+    transform 240ms ease-in;
+}
+
+.completion-content--immediate {
+  opacity: 1;
+  transform: translateX(0);
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
