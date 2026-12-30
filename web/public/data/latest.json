@@ -1,86 +1,16 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T11:58:51+01:00",
+  "generated_at": "2026-12-30T12:47:31+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
     {
-      "id": "polska-wadysaw-teofil-bartoszewski-traci-stanowisko-premier-przy",
-      "category": "Polska",
-      "title": "Sąd zdecydował w sprawie Władysława Teofila Bartoszewskiego",
-      "what_happened": "Premier Donald Tusk przyjął dymisję Władysława Teofila Bartoszewskiego z funkcji sekretarza stanu w Ministerstwie Spraw Zagranicznych - przekazał rzecznik rządu Adam Szłapka. Wcześniej Sąd Apelacyjny w Warszawie oddalił apelację Bartoszewskiego w sprawie wielomilionowych roszczeń Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie.",
-      "why_it_matters": null,
-      "source_count": 10,
-      "sources": [
-        {
-          "name": "Interia — Kraj",
-          "profile": "centrum",
-          "original_title": "Władysław Teofil Bartoszewski traci stanowisko. Premier przyjął dymisję",
-          "url": "https://wydarzenia.interia.pl/kraj/news-wladyslaw-teofil-bartoszewski-traci-stanowisko-premier-przyj,nId,23594439"
-        },
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "centrum",
-          "original_title": "Sąd zdecydował w sprawie Władysława Teofila Bartoszewskiego",
-          "url": "https://wiadomosci.onet.pl/kraj/sad-zdecydowal-w-sprawie-wladyslawa-teofila-bartoszewskiego-nieoficjalne-doniesienia/0rsd6kd"
-        },
-        {
-          "name": "Polsat News — Polska",
-          "profile": "centrum",
-          "original_title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/wladyslaw-teofil-bartoszewski-zdymisjonowany-poklosie-wyroku-sadu/"
-        },
-        {
-          "name": "Rzeczpospolita",
-          "profile": "centrum",
-          "original_title": "Władysław Teofil Bartoszewski przegrał w sądzie. Donald Tusk przyjął jego dymisję",
-          "url": "https://www.rp.pl/polityka/art45698651-wladyslaw-teofil-bartoszewski-przegral-w-sadzie-donald-tusk-przyjal-jego-dymisje"
-        },
-        {
-          "name": "WP Wiadomości",
-          "profile": "centrum",
-          "original_title": "Wyrok ws. Bartoszewskiego. Złożył rezygnację",
-          "url": "https://wiadomosci.wp.pl/wyrok-ws-bartoszewskiego-zlozyl-rezygnacje-7367176638802336a"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "original_title": "Apelacja Bartoszewskiego odrzucona. Wiceszef MSZ musi zwrócić ponad 13 mln zł",
-          "url": "https://www.bankier.pl/wiadomosc/apelacja-bartoszewskiego-odrzucona-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-9244532.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "Puls Biznesu",
-          "profile": "branzowe",
-          "original_title": "Jest wyrok w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ musi zwrócić ponad 13 mln zł",
-          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Sąd apelacyjny podtrzymał wyrok. Bartoszewski musi oddać kilkanaście milionów",
-          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198298,sad-apelacyjny-podtrzymal-wyrok-bartoszewski-musi-oddac-kilkanascie.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "Sąd zdecydował ws. wiceministra z PSL. Bartoszewski musi oddać ponad 13 mln zł",
-          "url": "https://dorzeczy.pl/kraj/993981/wiceminister-z-psl-musi-zwrocic-ponad-13-mln-zl-zapadl-wyrok.html"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
-          "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
-        }
-      ]
-    },
-    {
       "id": "polska-konfederacja-traci-posa-konrad-berkowicz-ogasza-powrot-do",
       "category": "Polska",
-      "title": "Konrad Berkowicz odchodzi z Konfederacji. \"W domu najlepiej\"",
-      "what_happened": "Poseł Konrad Berkowicz opuszcza Nową Nadzieję Sławomira Mentzena i dołącza do Radykalnej Prawicy Janusza Korwin-Mikkego. Swoją decyzję ogłosił w nagraniu, w którym wystąpili także Korwin-Mikke i lider Konfederacji Korony Polskiej Grzegorz Braun. Berkowicz tłumaczył, że wraca do politycznego domu.",
+      "title": "Konrad Berkowicz dołącza do nowego ugrupowania. \"W domu najlepiej\"",
+      "what_happened": "Konrad Berkowicz dołączył do Radykalnej Prawicy Janusza Korwin-Mikkego. - Radykalna Prawica potrzebuje skrzydła umiarkowanego - mówił polityk na nagraniu opublikowanym w sieci. W rozmowie z PAP wskazał jednocześnie, że nie złożył rezygnacji ani z pełnienia funkcji wiceprezesa w Nowej Nadziei, ani z członkostwa w Radzie Liderów Konfederacji, ani z członkostwa w Klubie Konfederacji w Sejmie.",
       "why_it_matters": null,
-      "source_count": 9,
+      "source_count": 10,
       "sources": [
         {
           "name": "Interia — Kraj",
@@ -97,20 +27,26 @@
         {
           "name": "Polsat News — Polska",
           "profile": "centrum",
-          "original_title": "Konrad Berkowicz odchodzi z Konfederacji. \"W domu najlepiej\"",
+          "original_title": "Konrad Berkowicz dołącza do nowego ugrupowania. \"W domu najlepiej\"",
           "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/konrad-berkowicz-odchodzi-z-konfederacji-wracam-do-domu/"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "centrum",
+          "original_title": "Berkowicz „opuścił Konfederację” i dołączył do Korwin-Mikkego. „Wraca do rodziny”",
+          "url": "https://www.rmf24.pl/fakty/polityka/news-berkowicz-opuscil-konfederacje-i-dolaczyl-do-korwin-mikkego-,nIdn,1032255"
         },
         {
           "name": "Rzeczpospolita",
           "profile": "centrum",
-          "original_title": "Konrad Berkowicz odchodzi z Konfederacji. Dołącza do Korwin-Mikkego i Brauna",
-          "url": "https://www.rp.pl/polityka/art45698921-konrad-berkowicz-odchodzi-z-konfederacji-dolacza-do-korwin-mikkego-i-brauna"
+          "original_title": "Konrad Berkowicz dołącza do Janusza Korwin-Mikkego i Grzegorza Brauna",
+          "url": "https://www.rp.pl/polityka/art45698921-konrad-berkowicz-dolacza-do-janusza-korwin-mikkego-i-grzegorza-brauna"
         },
         {
           "name": "WP Wiadomości",
           "profile": "centrum",
-          "original_title": "Berkowicz dołącza do Radykalnej Prawicy. \"Powrót do domu\"",
-          "url": "https://wiadomosci.wp.pl/berkowicz-dolacza-do-frontu-gasnicowego-powrot-do-domu-7367160516041120a"
+          "original_title": "Berkowicz tłumaczy WP swój polityczny transfer. Zapisał się do nowej partii, ale ze starej nie odszedł",
+          "url": "https://wiadomosci.wp.pl/berkowicz-tlumaczy-wp-swoj-polityczny-transfer-zapisal-sie-do-nowej-partii-ale-nie-zamierza-odchodzic-ze-starej-7367168540166624a"
         },
         {
           "name": "Bankier.pl",
@@ -121,20 +57,84 @@
         {
           "name": "Gazeta.pl — Wiadomości",
           "profile": "liberalne",
-          "original_title": "Konrad Berkowicz odchodzi z Konfederacji i zaczyna współpracę z Braunem",
+          "original_title": "Berkowicz dołączył do partii Korwin-Mikkego. \"Nie złożyłem rezygnacji w funkcji wiceprezesa Nowej Nadziei\"",
           "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198364,konrad-berkowicz-odchodzi-z-konfederacji-i-zaczyna-wspolprce.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "Konfederacja traci posła. Berkowicz ogłasza \"powrót do domu\"",
-          "url": "https://dorzeczy.pl/kraj/994020/konrad-berkowicz-dolacza-do-radykalnej-prawicy-korwin-mikkego.html"
+          "name": "OKO.press",
+          "profile": "liberalne",
+          "original_title": "Konrad Berkowicz w partii Korwina-Mikkego. „Powrót do domu”",
+          "url": "https://oko.press/na-zywo/na-zywo-relacja/konrad-berkowicz-w-partii-korwina-mikkego-powrot-do-domu"
         },
         {
           "name": "Niezależna.pl",
           "profile": "konserwatywne",
           "original_title": "Transfer na politycznej scenie. Przeszedł od Mentzena do Brauna i Korwin-Mikke",
           "url": "https://niezalezna.pl/polityka/transfer-na-politycznej-scenie-przeszedl-od-mentzena-do-brauna-i-korwin-mikke/587475"
+        }
+      ]
+    },
+    {
+      "id": "polska-dymisja-po-wyroku-sadu-zdymisjonowany-taki-majatek-ma-wad",
+      "category": "Polska",
+      "title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
+      "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie. W związku z wyrokiem premier tego samego dnia przyjął dymisję Bartoszewskiego z funkcji wiceministra spraw zagranicznych.",
+      "why_it_matters": null,
+      "source_count": 9,
+      "sources": [
+        {
+          "name": "Business Insider Polska",
+          "profile": "centrum",
+          "original_title": "Dymisja po wyroku sądu zdymisjonowany. Taki majątek ma Władysław T. Bartoszewski",
+          "url": "https://businessinsider.com.pl/wiadomosci/wladyslaw-bartoszewski-odchodzi-z-rzadu-co-ma-w-majatku/64tr51p"
+        },
+        {
+          "name": "Interia — Kraj",
+          "profile": "centrum",
+          "original_title": "Władysław Teofil Bartoszewski traci stanowisko. Premier przyjął dymisję",
+          "url": "https://wydarzenia.interia.pl/kraj/news-wladyslaw-teofil-bartoszewski-traci-stanowisko-premier-przyj,nId,23594439"
+        },
+        {
+          "name": "Onet — Wiadomości",
+          "profile": "centrum",
+          "original_title": "Zapadła decyzja. Dymisja w rządzie po wyroku sądu",
+          "url": "https://wiadomosci.onet.pl/kraj/zapadla-decyzja-dymisja-w-rzadzie-po-wyroku-sadu/l446xxl"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "centrum",
+          "original_title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/wladyslaw-teofil-bartoszewski-zdymisjonowany-poklosie-wyroku-sadu/"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "centrum",
+          "original_title": "Wyrok ws. Bartoszewskiego. Złożył rezygnację",
+          "url": "https://wiadomosci.wp.pl/wyrok-ws-bartoszewskiego-zlozyl-rezygnacje-7367176638802336a"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "original_title": "Apelacja Bartoszewskiego odrzucona. Premier przyjął dymisję wiceszefa MSZ",
+          "url": "https://www.bankier.pl/wiadomosc/apelacja-bartoszewskiego-odrzucona-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-9244532.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Puls Biznesu",
+          "profile": "branzowe",
+          "original_title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "liberalne",
+          "original_title": "Sąd apelacyjny podtrzymał wyrok. Bartoszewski musi oddać kilkanaście milionów",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198298,sad-apelacyjny-podtrzymal-wyrok-bartoszewski-musi-oddac-kilkanascie.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "konserwatywne",
+          "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
+          "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
         }
       ]
     },
@@ -185,116 +185,104 @@
       ]
     },
     {
-      "id": "gospodarka-haker-wama-sie-do-systemow-google-wykrad-kod-modeli-s",
-      "category": "Gospodarka",
-      "title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
-      "what_happened": "Wykradziono kod dwóch modeli Gemini. Atakujący znaleźli podatność związaną z danymi jednego z pracowników, dzięki czemu dostali się do środowiska testowego w chmurze i przechwycili kod do dwóch „powszechnie dostępnych modeli”. Według CISO oraz Google Cloud, nie jest to jedyny tego rodzaju incydent – odnotowano szereg prób mających na celu uzyskanie dostępu do kodu AI Google’a oraz innych firm technologicznych.",
-      "why_it_matters": null,
-      "source_count": 5,
-      "sources": [
-        {
-          "name": "Business Insider Polska",
-          "profile": "centrum",
-          "original_title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
-          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/cyberatak-na-google-hakerzy-ukradli-wazny-kod/34ks783"
-        },
-        {
-          "name": "CyberDefence24",
-          "profile": "branzowe",
-          "original_title": "Kradzież kodu modeli Gemini. Atakujący włamali się do chmury Google'a",
-          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/kradziez-kodu-modeli-gemini-atakujacy-wlamali-sie-do-chmury-googlea"
-        },
-        {
-          "name": "Puls Biznesu",
-          "profile": "branzowe",
-          "original_title": "Google wykryło kradzież kodu związanego z modelami Gemini",
-          "url": "https://www.pb.pl/google-poinformowalo-o-kradziezy-kodu-sztucznej-inteligencji-gemini-1272853"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "liberalne",
-          "original_title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
-          "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekly-kody-wiodacych-modeli-ai-gemini-4-hydrogen-i-gemini-4-carbon-st9410018"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "Cyberatak na Google. Skradziono kod dwóch modeli Al",
-          "url": "https://dorzeczy.pl/swiat/993807/cyberatak-na-google-hakerzy-wykradli-kod-dwoch-modeli-al.html"
-        }
-      ]
-    },
-    {
-      "id": "polska-rosnie-liczba-ofiar-po-katastrofie-budowlanej-w-niemczech",
-      "category": "Polska",
-      "title": "Tragedia w Leverkusen: Nie żyje osiem osób. Prokuratura bada sprawę eksplozji",
-      "what_happened": "Do ośmiu wzrosła liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen w zachodnich Niemczech - podaje Reuters, powołując się na niemiecką straż pożarną. Możliwe, że kolejne osoby znajdują się jeszcze pod gruzami. Ratownicy kontynuują działania.",
-      "why_it_matters": null,
-      "source_count": 5,
-      "sources": [
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "centrum",
-          "original_title": "Rośnie liczba ofiar po katastrofie budowlanej w Niemczech. Służby wciąż są na miejscu",
-          "url": "https://wiadomosci.onet.pl/swiat/katastrofa-budowlana-w-leverkusen-rosnie-liczba-ofiar/tsf9zx5"
-        },
-        {
-          "name": "Rzeczpospolita",
-          "profile": "centrum",
-          "original_title": "Tragedia w Leverkusen: Nie żyje osiem osób. Prokuratura bada sprawę eksplozji",
-          "url": "https://www.rp.pl/spoleczenstwo/art45698741-tragedia-w-leverkusen-nie-zyje-osiem-osob-prokuratura-bada-sprawe-eksplozji"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Osiem ofiar pod gruzami domu w Leverkusen. Śledczy sprawdzają, czy motywem była zazdrość",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198134,piata-ofiara-pod-gruzami-domu-w-leverkusen-sledczy-sprawdzaja.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
-          "url": "https://tvn24.pl/swiat/niemcy-wybuch-w-leverkusen-mogl-zostac-wywolany-celowo-st9409969"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "konserwatywne",
-          "original_title": "Katastrofa w Leverkusen. Spod gruzów wydobyto ciało ósmej ofiary",
-          "url": "https://niezalezna.pl/swiat/katastrofa-w-leverkusen-spod-gruzow-wydobyto-cialo-osmej-ofiary/587450"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-mz-ujawnio-dane-o-finansach-szpitali-ogromny-wzrost-z",
-      "category": "Gospodarka",
-      "title": "MZ ujawniło dane o finansach szpitali. Ogromny wzrost zadłużenia",
-      "what_happened": "Ministerstwo Zdrowia opublikowało dane dotyczące stanu zadłużenia szpitali. Wynika z nich, że długi placówek na koniec trzeciego kwartału wyniosły 33,58 mld zł, czyli o blisko 6 mld zł więcej niż w analogicznym okresie roku poprzedniego.",
+      "id": "swiat-zmasowany-atak-rosji-na-ukraine-wielu-gornikow-byo-uwiezio",
+      "category": "Świat",
+      "title": "Ewakuowano 223 górników uwięzionych pod ziemią po rosyjskich atakach",
+      "what_happened": "Na kilka godzin przed planowanym rozpoczęciem noworocznego rozejmu Rosja przeprowadziła ataki rakietami balistycznymi i dronami na Kijów oraz inne ukraińskie miasta. W efekcie Krzywy Róg został całkowicie pozbawiony prądu, a z powodu blackoutu pod ziemią utknęło 223 górników. Wszyscy zostali już wyprowadzeni na powierzchnię.",
       "why_it_matters": null,
       "source_count": 4,
       "sources": [
         {
-          "name": "Interia — Biznes",
+          "name": "Onet — Świat",
           "profile": "centrum",
-          "original_title": "MZ ujawniło dane o finansach szpitali. Ogromny wzrost zadłużenia",
-          "url": "https://biznes.interia.pl/finanse/news-finanse-szpitali-w-fatalnym-stanie-ogromny-wzrost-zadluzenia,nId,23594248"
+          "original_title": "Zmasowany atak Rosji na Ukrainę. Wielu górników było uwięzionych pod ziemią",
+          "url": "https://wiadomosci.onet.pl/swiat/nocny-atak-rosji-na-ukraine-wielu-gornikow-uwiezionych-pod-ziemia/p4r7eqs"
         },
         {
-          "name": "WP Wiadomości",
+          "name": "RMF24 — Świat",
           "profile": "centrum",
-          "original_title": "Zadłużenie szpitali w pięć lat się podwoiło. Astronomiczna liczba",
-          "url": "https://wiadomosci.wp.pl/nowe-dane-o-zadluzeniu-polskich-szpitali-liczby-sa-porazajace-7367142828173792a"
+          "original_title": "Ewakuowano 223 górników uwięzionych pod ziemią po rosyjskich atakach",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-ewakuowano-223-gornikow-uwiezionych-pod-ziemia-po-rosyjskich,nIdn,1032214"
         },
         {
           "name": "Bankier.pl",
           "profile": "branzowe",
-          "original_title": "Polskie szpitale toną. Długi niemal podwoiły się w pięć lat",
-          "url": "https://www.bankier.pl/wiadomosc/polskie-szpitale-tona-dlugi-niemal-podwoily-sie-w-piec-lat-9244506.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+          "original_title": "Ponad 200 górników utknęło pod ziemią. Efekt zmasowanego ataku na sieć",
+          "url": "https://www.bankier.pl/wiadomosc/ponad-200-gornikow-utknelo-pod-ziemia-efekt-zmasowanego-ataku-na-siec-9244569.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
           "name": "Niezależna.pl",
           "profile": "konserwatywne",
-          "original_title": "Gigantyczne zadłużenie polskich szpitali. Tak wzrosło za rządów koalicji 13 grudnia",
-          "url": "https://niezalezna.pl/polska/szpitale-tona-w-dlugach-najnowsze-dane-resortu-zdrowia-nie-pozostawiaja-zludzen/587449"
+          "original_title": "Blackout po rosyjskim ataku! 223 górników uwięzionych pod ziemią",
+          "url": "https://niezalezna.pl/swiat/blackout-po-rosyjskim-ataku-223-gornikow-uwiezionych-pod-ziemia/587484"
+        }
+      ]
+    },
+    {
+      "id": "swiat-trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu",
+      "category": "Świat",
+      "title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
+      "what_happened": "Na kilka godzin przed rozpoczęciem noworocznego zawieszenia broni Rosja przeprowadziła kolejną falę ataków na Ukrainę. W wyniku nocnych uderzeń na Kijów i obwód kijowski zginęła jedna osoba, a pięć zostało rannych. Ataki na infrastrukturę krytyczną doprowadziły również do rozległych przerw w dostawach energii elektrycznej, obejmujących m.in.",
+      "why_it_matters": null,
+      "source_count": 4,
+      "sources": [
+        {
+          "name": "Polsat News — Świat",
+          "profile": "centrum",
+          "original_title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu/"
+        },
+        {
+          "name": "Defence24",
+          "profile": "branzowe",
+          "original_title": "Rosja uderza tuż przed rozejmem. Ukraińskie miasta bez prądu",
+          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/rosja-uderza-tuz-przed-rozejmem-ukrainskie-miasta-bez-pradu"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "liberalne",
+          "original_title": "Atak Rosji na Ukrainę w przeddzień zawieszenia broni. Rakiety spadły też na Kijów",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198200,atak-rosji-na-ukraine-w-przeddzien-zawieszenia-broni-rakiety.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "liberalne",
+          "original_title": "Rosyjski atak tuż przed rozejmem. Są ofiary",
+          "url": "https://tvn24.pl/swiat/ukraina-nocny-atak-na-kijow-tuz-przed-kolejnym-rozejmem-sa-ofiary-st9410254"
+        }
+      ]
+    },
+    {
+      "id": "polska-rosja-wzmacnia-siy-w-krolewcu-genera-nato-mowi-o-konkretn",
+      "category": "Polska",
+      "title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
+      "what_happened": "Rosja zamierza zwiększyć liczebność swoich wojsk w obwodzie królewieckim o kilka tysięcy żołnierzy, odbudowując stacjonujące tam siły do poziomu około 10 tys. wojskowych. Taką ocenę przedstawił w opublikowanym w środę wywiadzie dla litewskiego portalu 15min dyrektor generalny Międzynarodowego Sztabu Wojskowego NATO gen.",
+      "why_it_matters": null,
+      "source_count": 4,
+      "sources": [
+        {
+          "name": "Onet — Wiadomości",
+          "profile": "centrum",
+          "original_title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
+          "url": "https://wiadomosci.onet.pl/swiat/obwod-krolewiecki-na-celowniku-putina-moskwa-zwiekszy-liczbe-zolnierzy/tj8ns0l"
+        },
+        {
+          "name": "Rzeczpospolita",
+          "profile": "centrum",
+          "original_title": "Przy granicy z Polską mają się pojawić tysiące nowych rosyjskich żołnierzy",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45698541-przy-granicy-z-polska-maja-sie-pojawic-tysiace-nowych-rosyjskich-zolnierzy"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "centrum",
+          "original_title": "Putin śle wojsko do Królewca. Gen. Baltrenas: Pokaz dla mafii i oligarchów",
+          "url": "https://wiadomosci.wp.pl/putin-sle-wojsko-do-krolewca-nato-to-tylko-pokaz-dla-mafii-7367174628694432a"
+        },
+        {
+          "name": "Defence24",
+          "profile": "branzowe",
+          "original_title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
+          "url": "https://defence24.pl/polityka-obronna/tysiace-zolnierzy-ma-trafic-do-krolewca-general-nato-ocenia-plany-moskwy"
         }
       ]
     },
@@ -333,40 +321,6 @@
       ]
     },
     {
-      "id": "swiat-cierpliwosc-nie-jest-nieograniczona-trump-ostrzega-kube-ru",
-      "category": "Świat",
-      "title": "\"Cierpliwość nie jest nieograniczona\". Trump ostrzega Kubę, Rubio negocjuje",
-      "what_happened": "Chcemy zobaczyć wolną Kubę i to się stanie - oświadczył prezydent USA Donald Trump. Powiedział też, że amerykańska cierpliwość wobec kubańskich władz \"nie jest nieograniczona\". Reuters podał, że w 2025 roku na biurko Trumpa trafiły informacje izraelskiego wywiadu na temat wsparcia dla Kuby ze strony Iranu.",
-      "why_it_matters": null,
-      "source_count": 4,
-      "sources": [
-        {
-          "name": "Onet — Świat",
-          "profile": "centrum",
-          "original_title": "\"Cierpliwość nie jest nieograniczona\". Trump ostrzega Kubę, Rubio negocjuje",
-          "url": "https://wiadomosci.onet.pl/swiat/trump-ostrzega-kube-rubio-negocjuje-nigdy-nie-bedziemy-przepraszac/qr1q9zy"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "original_title": "Trump nie odpuszcza Kubie. Ujawnił, co robi Marco Rubio",
-          "url": "https://www.bankier.pl/wiadomosc/trump-nie-odpuszcza-kubie-ujawnil-co-robi-marco-rubio-9244497.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "\"Cierpliwość Ameryki nie jest nieograniczona\". Trump: doprowadzimy do tego",
-          "url": "https://tvn24.pl/swiat/donald-trump-o-kubie-reuters-o-informacjach-wywiadowczych-z-izraela-na-temat-wsparcia-ze-strony-iranu-dla-hawany-st9410255"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "\"Cierpliwość Ameryki nie jest nieograniczona\". Trump wciąż grozi",
-          "url": "https://dorzeczy.pl/opinie/993891/trump-cierpliwosc-ameryki-nie-jest-nieograniczona.html"
-        }
-      ]
-    },
-    {
       "id": "swiat-zderzenie-mysliwcow-f-16-na-lotnisku-w-usa-maszyny-staney",
       "category": "Świat",
       "title": "Zderzenie myśliwców F-16 na lotnisku w USA. Maszyny stanęły w ogniu",
@@ -401,92 +355,102 @@
       ]
     },
     {
-      "id": "gospodarka-uokik-10-mln-z-kary-dla-wasciciela-rtv-euro-agd-za-ut",
-      "category": "Gospodarka",
-      "title": "UOKiK: 10 mln zł kary dla właściciela RTV Euro AGD za utrudnianie kontroli",
-      "what_happened": "Urząd Ochrony Konkurencji i Konsumentów (UOKiK) nałożył 10 mln zł kary na spółkę Euro-net, która posiada sieć sklepów RTV Euro AGD. Przedsiębiorca utrudniał przeszukanie UOKiK, które odbyło się w związku z podejrzeniem niedozwolonego ustalania cen produktów marki Electrolux i AEG, co mogło zakłócić zebranie dowodów w toczącym się postępowaniu.",
+      "id": "swiat-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosa-li",
+      "category": "Świat",
+      "title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
+      "what_happened": "Do ośmiu wzrosła liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen w zachodnich Niemczech - podaje Reuters, powołując się na niemiecką straż pożarną. Możliwe, że kolejne osoby znajdują się jeszcze pod gruzami. Ratownicy kontynuują działania.",
       "why_it_matters": null,
-      "source_count": 4,
+      "source_count": 3,
+      "sources": [
+        {
+          "name": "Interia — Świat",
+          "profile": "centrum",
+          "original_title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
+          "url": "https://wydarzenia.interia.pl/zagranica/news-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosla-lic,nId,23594436"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "centrum",
+          "original_title": "Rośnie liczba ofiar po katastrofie budowlanej w Niemczech. Służby wciąż są na miejscu",
+          "url": "https://wiadomosci.onet.pl/swiat/katastrofa-budowlana-w-leverkusen-rosnie-liczba-ofiar/tsf9zx5"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "liberalne",
+          "original_title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
+          "url": "https://tvn24.pl/swiat/niemcy-wybuch-w-leverkusen-mogl-zostac-wywolany-celowo-st9409969"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-nowy-rekord-w-polskiej-energetyce-takiego-wyniku-jesz",
+      "category": "Gospodarka",
+      "title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
+      "what_happened": "Polskie farmy wiatrowe osiągnęły rekordową moc produkcji energii, co pozwoliło pokryć około 62 proc. krajowego zapotrzebowania na moc. Według ministry klimatu Pauliny Hennig-Kloski rosnąca produkcja energii z wiatru i słońca pozwoli utrzymać ceny prądu dla odbiorców w 2027 roku na niezmienionym poziomie, mimo wysokich cen gazu i napięć na rynkach surowców energetycznych.",
+      "why_it_matters": null,
+      "source_count": 3,
       "sources": [
         {
           "name": "Interia — Biznes",
           "profile": "centrum",
-          "original_title": "UOKiK: 10 mln zł kary dla właściciela RTV Euro AGD za utrudnianie kontroli",
-          "url": "https://biznes.interia.pl/gospodarka/news-10-mln-zl-kary-uokik-na-wlasciciela-rtv-euro-agd-utrudnianie,nId,23594004"
-        },
-        {
-          "name": "300Gospodarka",
-          "profile": "branzowe",
-          "original_title": "Nie wydali telefonów na czas. Właściciel RTV Euro AGD dostał 10 mln zł kary",
-          "url": "https://300gospodarka.pl/news/nie-wydali-telefonow-na-czas-wlasciciel-rtv-euro-agd-dostal-10-mln-zl-kary"
-        },
-        {
-          "name": "Antyweb",
-          "profile": "branzowe",
-          "original_title": "Poważne problemy właściciela RTV Euro AGD. UOKiK nałożył ogromną karę",
-          "url": "https://antyweb.pl/powazne-problemy-wlasciciela-rtv-euro-agd-uokik-nalozyl-ogromna-kare"
+          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
+          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
         },
         {
           "name": "Puls Biznesu",
           "profile": "branzowe",
-          "original_title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
-          "url": "https://www.pb.pl/uokik-ukaral-wlasciciela-rtv-euro-agd-10-mln-zl-za-utrudnianie-przeszukania-1272818"
+          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
+          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "liberalne",
+          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
+          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
         }
       ]
     },
     {
-      "id": "swiat-trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu",
-      "category": "Świat",
-      "title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
-      "what_happened": "W wyniku nocnych rosyjskich ataków na Kijów i obwód kijowski zginęła jedna osoba, a pięć zostało rannych. Ostrzał obiektów infrastruktury krytycznej pozbawił prądu obwód charkowski i Charków, Odessę i Krzywy Róg. Wkrótce ma rozpocząć się kolejny etap zawieszenia broni w związku z Nowym Rokiem.",
+      "id": "gospodarka-rzad-przeduza-pakiet-cpn-ministerstwo-finansow-ujawni",
+      "category": "Gospodarka",
+      "title": "Rząd przedłuża pakiet CPN. Ministerstwo Finansów ujawnia koszt dla budżetu",
+      "what_happened": "Ministerstwo Finansów szacuje, że koszt częściowego przedłużenia pakietu Ceny Paliwa Niżej do 31 stycznia 2027 r. wyniesie ponad 1,2 mld zł - poinformowało PAP Biznes biuro prasowe resortu finansów. W styczniu obowiązywać będzie cena maksymalna i obniżony VAT na paliwa, a wzrośnie akcyza.",
       "why_it_matters": null,
-      "source_count": 3,
+      "source_count": 2,
       "sources": [
         {
-          "name": "Polsat News — Świat",
-          "profile": "centrum",
-          "original_title": "Trwa zmasowany atak na Ukrainę. Wiele regionów bez prądu",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/trwa-zmasowany-atak-na-ukraine-wiele-regionow-bez-pradu/"
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "original_title": "Rząd przedłuża pakiet CPN. Ministerstwo Finansów ujawnia koszt dla budżetu",
+          "url": "https://www.bankier.pl/wiadomosc/rzad-przedluza-pakiet-cpn-ministerstwo-finansow-ujawnia-koszt-dla-budzetu-9244576.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "liberalne",
-          "original_title": "Atak Rosji na Ukrainę w przeddzień zawieszenia broni. Rakiety spadły też na Kijów",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198200,atak-rosji-na-ukraine-w-przeddzien-zawieszenia-broni-rakiety.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Rosyjski atak tuż przed rozejmem. Są ofiary",
-          "url": "https://tvn24.pl/swiat/ukraina-nocny-atak-na-kijow-tuz-przed-kolejnym-rozejmem-sa-ofiary-st9410254"
+          "name": "Energetyka24",
+          "profile": "branzowe",
+          "original_title": "Ponad miliard na stół. Ile kosztuje przedłużenie CPN?",
+          "url": "https://energetyka24.com/polityka/prawo/ponad-miliard-na-stol-ile-kosztuje-przedluzenie-cpn"
         }
       ]
     },
     {
-      "id": "swiat-prezydent-finlandii-apeluje-o-zmiane-trzeba-rozmawiac-z-pu",
-      "category": "Świat",
-      "title": "Prezydent Finlandii apeluje o zmianę. \"Trzeba rozmawiać z Putinem\"",
-      "what_happened": "Aby zakończyć wojnę Rosji z Ukrainą, trzeba rozmawiać z Władimirem Putinem – powiedział prezydent Finlandii w wywiadzie dla szwedzkiej telewizji publicznej SVT. Podczas rozmowy Alexander Stubb ocenił, że zachowanie rosyjskiego przywódcy, który przeprosił za incydent z pociskiem, który wleciał nad terytorium Finlandii, było nietypowe.",
+      "id": "gospodarka-tak-korea-ponocna-ukrada-6-5-mld-euro-sa-nowe-dane",
+      "category": "Gospodarka",
+      "title": "Tak Korea Północna ukradła 6,5 mld euro. Są nowe dane",
+      "what_happened": "Korea Północna w 2026 roku ukradła aktywa wirtualne o wartości blisko 7 mld dolarów – wynika z ustaleń południowokoreańskiego wywiadu. To najwyższa odnotowana dotychczas kwota. Za zdecydowaną większość tej sumy odpowiada październikowy cyberatak na giełdę kryptowalut Binance.",
       "why_it_matters": null,
-      "source_count": 3,
+      "source_count": 2,
       "sources": [
         {
-          "name": "Polsat News — Świat",
+          "name": "Business Insider Polska",
           "profile": "centrum",
-          "original_title": "Prezydent Finlandii apeluje o zmianę. \"Trzeba rozmawiać z Putinem\"",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-29/prezydent-finlandii-apeluje-o-zmiane-trzeba-rozmawiac-z-putinem/"
+          "original_title": "Tak Korea Północna ukradła 6,5 mld euro. Są nowe dane",
+          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/tak-korea-polnocna-ukradla-65-mld-euro/k53wdc1"
         },
         {
-          "name": "TVN24 — Świat",
-          "profile": "liberalne",
-          "original_title": "Prezydent Finlandii o \"nietypowym\" zachowaniu Władimira Putina. \"Ufam faktom\"",
-          "url": "https://tvn24.pl/swiat/wladimir-putin-przeprosil-za-rakiete-prezydent-finlandii-ufam-faktom-st9410244"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "konserwatywne",
-          "original_title": "Stubb: Aby zakończyć wojnę Rosji z Ukrainą, trzeba rozmawiać z Putinem",
-          "url": "https://dorzeczy.pl/opinie/993864/stubb-aby-zakonczyc-wojne-rosji-z-ukraina-trzeba-rozmawiac-z-putinem.html"
+          "name": "CyberDefence24",
+          "profile": "branzowe",
+          "original_title": "Korea Północna bije rekord. Hakerzy ukradli niemal 7 mld dolarów",
+          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/korea-polnocna-bije-rekord-hakerzy-ukradli-niemal-7-mld-dolarow"
         }
       ]
     }
