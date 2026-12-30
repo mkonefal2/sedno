@@ -7,6 +7,7 @@ import calendar
 import html
 import logging
 import re
+import time
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass
@@ -44,6 +45,7 @@ from models import (
     ArticleCluster,
     Category,
     Edition,
+    EditionMode,
     RawArticle,
     SourceConfig,
     SourceItem,
@@ -106,6 +108,8 @@ class BuildStats:
     multi_source_clusters: int
     selected_cards: int
     cards_by_category: dict[str, int]
+    llm_cards: int = 0
+    deterministic_fallback_cards: int = 0
 
 
 def clean_text(text: str, is_title: bool = False) -> str:
@@ -539,9 +543,15 @@ def build_edition_with_stats(
     cards_payload: list[dict] = []
     used_ids: set[str] = set()
     category_counter: Counter[str] = Counter()
+    llm_cards = 0
+    deterministic_fallback_cards = 0
 
     for idx, cluster in enumerate(chosen_clusters, start=1):
         content = summarizer.summarize_cluster(cluster)
+        if content.generated_by == "llm":
+            llm_cards += 1
+        else:
+            deterministic_fallback_cards += 1
 
         # Linki i lista źródeł ZAWSZE pochodzą deterministycznie z obiektów RSS.
         sources = [
@@ -572,12 +582,18 @@ def build_edition_with_stats(
             }
         )
 
+        # Pauza anty-429 między kartami (bez pauzy po ostatniej karcie).
+        if idx < len(chosen_clusters) and summarizer.request_delay_seconds > 0:
+            time.sleep(summarizer.request_delay_seconds)
+
+    edition_mode: EditionMode = "llm" if llm_cards > 0 else "deterministic"
+
     edition = Edition.model_validate(
         {
             "edition_date": current_local.date().isoformat(),
             "generated_at": current_local.isoformat(timespec="seconds"),
             "next_edition_at": next_morning.isoformat(timespec="seconds"),
-            "mode": summarizer.mode,
+            "mode": edition_mode,
             "cards": cards_payload,
         }
     )
@@ -593,6 +609,8 @@ def build_edition_with_stats(
         cards_by_category={
             cat: category_counter.get(cat, 0) for cat in CATEGORIES_ORDER
         },
+        llm_cards=llm_cards,
+        deterministic_fallback_cards=deterministic_fallback_cards,
     )
     return edition, stats
 
@@ -689,6 +707,9 @@ def _print_summary(stats: BuildStats, threshold: float, output_path: Path) -> No
         f"Powstałe klastry (wieloźr.):  {stats.total_clusters} ({stats.multi_source_clusters})"
     )
     print(f"Wybrane karty do wydania:     {stats.selected_cards} [{cats}]")
+    print(
+        f"LLM: {stats.llm_cards} kart | Fallback deterministyczny: {stats.deterministic_fallback_cards} kart"
+    )
     print(f"Zapisano do:                  {output_path}")
 
 

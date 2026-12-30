@@ -35,9 +35,13 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: pip install -r pipeline/requirements.txt
 
-      - name: Wygeneruj dzienne wydanie (tryb deterministyczny)
+      - name: Wygeneruj dzienne wydanie (LLM z fallbackiem deterministycznym)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: python pipeline/build_edition.py
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python pipeline/build_edition.py --use-llm
 
       - name: Zweryfikuj dane testami pytest
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

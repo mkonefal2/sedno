@@ -17,6 +17,7 @@ if str(PIPELINE_DIR) not in sys.path:
 import build_edition  # noqa: E402
 from build_edition import (  # noqa: E402
     build_edition_from_articles,
+    build_edition_with_stats,
     clean_text,
     cluster_articles,
     fetch_all_articles,
@@ -338,15 +339,299 @@ def test_get_summarizer_activation_rules(monkeypatch: pytest.MonkeyPatch) -> Non
     for var in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"):
         monkeypatch.delenv(var, raising=False)
 
+    # Bez --use-llm zawsze tryb deterministyczny, nawet gdy zmienne LLM_* istnieją.
     assert isinstance(get_summarizer(use_llm=False), DeterministicSummarizer)
 
-    with pytest.raises(ValueError):
-        get_summarizer(use_llm=True)
+    # Z --use-llm bez klucza API i konfiguracji — bezpieczny fallback bez crashu.
+    assert isinstance(get_summarizer(use_llm=True), DeterministicSummarizer)
 
-    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    # Brak LLM_API_KEY dla chmurowego endpointu — nadal bezpieczny fallback.
     monkeypatch.setenv("LLM_BASE_URL", "https://api.example.com/v1")
     monkeypatch.setenv("LLM_MODEL", "test-model")
-    assert isinstance(get_summarizer(use_llm=False), OpenAICompatibleSummarizer)
+    assert isinstance(get_summarizer(use_llm=True), DeterministicSummarizer)
+
+    # Komplet zmiennych z --use-llm aktywuje OpenAICompatibleSummarizer.
+    monkeypatch.setenv("LLM_API_KEY", "test-key")
+    assert isinstance(get_summarizer(use_llm=False), DeterministicSummarizer)
+    assert isinstance(get_summarizer(use_llm=True), OpenAICompatibleSummarizer)
+
+    # Lokalna Ollama (localhost) działa z --use-llm również bez LLM_API_KEY.
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.setenv("LLM_BASE_URL", "http://localhost:11434/v1")
+    assert isinstance(get_summarizer(use_llm=True), OpenAICompatibleSummarizer)
+
+
+def test_llm_summarizer_parses_json_with_code_fence_and_why_it_matters() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert str(request.url) == "https://api.example.com/v1/chat/completions"
+        assert request.headers.get("Authorization") == "Bearer test-key"
+        body = json.loads(request.content.decode("utf-8"))
+        assert body["response_format"] == {"type": "json_object"}
+        assert body["temperature"] == 0.2
+        raw_json = json.dumps(
+            {
+                "headline": "Sejm przyjął ustawę o rynku energii",
+                "summary": "Posłowie uchwalili nowelizację ustawy regulującej taryfy energii elektrycznej. Przepisy trafią teraz do rozpatrzenia przez Senat.",
+                "why_it_matters": "Zmiana wpływa na sposób wyliczania rachunków za prąd dla gospodarstw domowych.",
+            },
+            ensure_ascii=False,
+        )
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": f"```json\n{raw_json}\n```"}}]},
+        )
+
+    cluster = ArticleCluster(
+        cluster_id="energia",
+        category="Gospodarka",
+        articles=[
+            _make_article(
+                "PAP",
+                "Gospodarka",
+                "agencja",
+                "Sejm przyjął nowelizację ustawy o energii",
+                "Nowelizacja ustawy regulującej taryfy energii trafi do Senatu.",
+                "https://pap.pl/energia",
+            )
+        ],
+    )
+    summarizer = OpenAICompatibleSummarizer(
+        api_key="test-key",
+        base_url="https://api.example.com/v1",
+        model="test-model",
+        delay_seconds=0.0,
+        retry_delay_seconds=0.0,
+        transport=httpx.MockTransport(handler),
+    )
+
+    content = summarizer.summarize_cluster(cluster)
+    assert content.generated_by == "llm"
+    assert content.title == "Sejm przyjął ustawę o rynku energii"
+    assert "Posłowie uchwalili nowelizację" in content.what_happened
+    assert (
+        content.why_it_matters
+        == "Zmiana wpływa na sposób wyliczania rachunków za prąd dla gospodarstw domowych."
+    )
+
+
+def test_llm_summarizer_parses_null_why_it_matters() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        raw_json = json.dumps(
+            {
+                "headline": "Dwa myśliwce F-16 zderzyły się na lotnisku w Arizonie",
+                "summary": "Do kolizji dwóch samolotów F-16 doszło na płycie lotniska w Tucson w stanie Arizona. Obaj piloci bezpiecznie opuścili maszyny przed pożarem.",
+                "why_it_matters": None,
+            },
+            ensure_ascii=False,
+        )
+        return httpx.Response(
+            200, json={"choices": [{"message": {"content": raw_json}}]}
+        )
+
+    cluster = ArticleCluster(
+        cluster_id="f16",
+        category="Świat",
+        articles=[
+            _make_article(
+                "RMF24",
+                "Świat",
+                "centrum",
+                "Zderzenie F-16 w Arizonie",
+                "Dwa myśliwce zderzyły się na płycie lotniska w Tucson.",
+                "https://rmf24.pl/f16",
+            )
+        ],
+    )
+    summarizer = OpenAICompatibleSummarizer(
+        api_key="test-key",
+        base_url="https://api.example.com/v1",
+        model="test-model",
+        delay_seconds=0.0,
+        retry_delay_seconds=0.0,
+        transport=httpx.MockTransport(handler),
+    )
+
+    content = summarizer.summarize_cluster(cluster)
+    assert content.generated_by == "llm"
+    assert content.why_it_matters is None
+
+
+def test_llm_summarizer_retries_once_on_429_and_succeeds(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import summarizer as summarizer_mod
+
+    sleep_calls: list[float] = []
+    monkeypatch.setattr(summarizer_mod.time, "sleep", sleep_calls.append)
+
+    attempts = {"count": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            return httpx.Response(429, json={"error": "rate_limit"})
+        raw_json = json.dumps(
+            {
+                "headline": "GUS podał wstępny odczyt inflacji za grudzień",
+                "summary": "Według szybkiego szacunku GUS ceny towarów i usług wzrosły w grudniu. Pełne dane zostaną opublikowane w połowie stycznia.",
+                "why_it_matters": None,
+            },
+            ensure_ascii=False,
+        )
+        return httpx.Response(
+            200, json={"choices": [{"message": {"content": raw_json}}]}
+        )
+
+    cluster = ArticleCluster(
+        cluster_id="inflacja",
+        category="Gospodarka",
+        articles=[
+            _make_article(
+                "Bankier.pl",
+                "Gospodarka",
+                "branzowe",
+                "Wstępny odczyt inflacji GUS",
+                "GUS opublikował wstępny odczyt inflacji CPI za grudzień.",
+                "https://bankier.pl/inflacja",
+            )
+        ],
+    )
+    summarizer = OpenAICompatibleSummarizer(
+        api_key="test-key",
+        base_url="https://api.example.com/v1",
+        model="test-model",
+        delay_seconds=0.0,
+        retry_delay_seconds=15.0,
+        transport=httpx.MockTransport(handler),
+    )
+
+    content = summarizer.summarize_cluster(cluster)
+    assert attempts["count"] == 2
+    assert sleep_calls == [15.0]
+    assert content.generated_by == "llm"
+
+
+@pytest.mark.parametrize(
+    "case",
+    ["rate_limit_429", "timeout", "broken_json", "short_summary"],
+)
+def test_llm_summarizer_fallback_on_errors(
+    case: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import summarizer as summarizer_mod
+
+    monkeypatch.setattr(summarizer_mod.time, "sleep", lambda _: None)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if case == "rate_limit_429":
+            return httpx.Response(429, json={"error": "rate_limit"})
+        if case == "timeout":
+            raise httpx.ReadTimeout("timeout")
+        if case == "broken_json":
+            return httpx.Response(
+                200, json={"choices": [{"message": {"content": "{not valid json"}}]}
+            )
+        raw_json = json.dumps(
+            {"headline": "Testowy nagłówek", "summary": "Za krótkie.", "why_it_matters": None}
+        )
+        return httpx.Response(
+            200, json={"choices": [{"message": {"content": raw_json}}]}
+        )
+
+    cluster = ArticleCluster(
+        cluster_id="fallback-case",
+        category="Polska",
+        articles=[
+            _make_article(
+                "PAP",
+                "Polska",
+                "agencja",
+                "Rząd przyjął projekt ustawy o bezpieczeństwie sieci",
+                "Dokument wprowadza nowe wymogi raportowania incydentów przez operatorów infrastruktury krytycznej.",
+                "https://pap.pl/cyber",
+            )
+        ],
+    )
+    summarizer = OpenAICompatibleSummarizer(
+        api_key="test-key",
+        base_url="https://api.example.com/v1",
+        model="test-model",
+        delay_seconds=0.0,
+        retry_delay_seconds=0.0,
+        transport=httpx.MockTransport(handler),
+    )
+
+    content = summarizer.summarize_cluster(cluster)
+    assert content.generated_by == "deterministic"
+    assert content.title == "Rząd przyjął projekt ustawy o bezpieczeństwie sieci"
+    assert content.why_it_matters is None
+
+
+def test_build_edition_with_stats_tracks_llm_and_fallback_and_sleeps_between_cards(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sleep_calls: list[float] = []
+    monkeypatch.setattr(build_edition.time, "sleep", sleep_calls.append)
+
+    class _MixedSummarizer:
+        mode = "llm"
+
+        @property
+        def request_delay_seconds(self) -> float:
+            return 5.0
+
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def summarize_cluster(self, cluster: ArticleCluster):
+            from models import CardContent
+
+            self.calls += 1
+            if self.calls == 1:
+                return CardContent(
+                    title="Nagłówek LLM",
+                    what_happened="Pierwsza karta została poprawnie opracowana przez model językowy z faktów źródłowych.",
+                    why_it_matters="Znaczenie praktyczne pierwszej karty.",
+                    generated_by="llm",
+                )
+            return CardContent(
+                title="Nagłówek fallback",
+                what_happened="Druga karta powstała w trybie deterministycznym po błędzie API.",
+                why_it_matters=None,
+                generated_by="deterministic",
+            )
+
+    articles = [
+        _make_article(
+            "PAP",
+            "Polska",
+            "agencja",
+            "Pierwsze zupełnie odrębne wydarzenie polityczne w Warszawie",
+            "Opis pierwszego wydarzenia dotyczącego posiedzenia rządu w Warszawie.",
+            "https://pap.pl/1",
+        ),
+        _make_article(
+            "Bankier.pl",
+            "Gospodarka",
+            "branzowe",
+            "Drugie odrębne wydarzenie gospodarcze na GPW w grudniu",
+            "Notowania indeksów giełdowych i komentarz spółek surowcowych.",
+            "https://bankier.pl/2",
+        ),
+    ]
+
+    edition, stats = build_edition_with_stats(
+        articles=articles,
+        summarizer=_MixedSummarizer(),  # type: ignore[arg-type]
+        threshold=0.32,
+        min_cards=2,
+        max_cards=12,
+    )
+    assert edition.mode == "llm"
+    assert stats.llm_cards == 1
+    assert stats.deterministic_fallback_cards == 1
+    # Pauza wyłącznie między kartami (N - 1 = 1), nigdy po ostatniej karcie.
+    assert sleep_calls == [5.0]
 
 
 def test_build_edition_from_articles_validates_pydantic_contract() -> None:
@@ -405,9 +690,12 @@ def test_sources_yaml_and_latest_json_are_valid() -> None:
 
     mock_data = json.loads(DEFAULT_OUTPUT_PATH.read_text(encoding="utf-8"))
     edition = Edition.model_validate(mock_data)
-    assert edition.mode == "deterministic"
+    assert edition.mode in ("deterministic", "llm")
     assert 1 <= len(edition.cards) <= 12
-    assert all(card.why_it_matters is None for card in edition.cards)
+    assert all(
+        card.why_it_matters is None or isinstance(card.why_it_matters, str)
+        for card in edition.cards
+    )
     assert all(card.source_count == len(card.sources) for card in edition.cards)
 
 

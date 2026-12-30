@@ -110,6 +110,7 @@ class CardContent(BaseModel):
     title: str = Field(min_length=1)
     what_happened: str = Field(min_length=1)
     why_it_matters: Optional[str] = None
+    generated_by: EditionMode = "deterministic"
 
 
 class SourceItem(BaseModel):

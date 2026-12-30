@@ -17,6 +17,12 @@ NEXT_EDITION_HOUR = 7
 HTTP_TIMEOUT_SECONDS = 10.0
 USER_AGENT = "Mozilla/5.0 (compatible; SednoBot/1.1; +https://sedno-2t1.pages.dev)"
 
+LLM_TIMEOUT_SECONDS = 30.0
+LLM_TEMPERATURE = 0.2
+LLM_DEFAULT_DELAY_SECONDS = 5.0
+LLM_RETRY_DELAY_SECONDS = 15.0
+LLM_MIN_SUMMARY_CHARS = 30
+
 BASE_DIR = Path(__file__).resolve().parent
 SOURCES_PATH = BASE_DIR / "sources.yaml"
 DEFAULT_OUTPUT_PATH = BASE_DIR.parent / "web" / "public" / "data" / "latest.json"
