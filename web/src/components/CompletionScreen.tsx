@@ -4,11 +4,15 @@ import { formatEditionTime } from '../utils/formatDate';
 
 interface CompletionScreenProps {
   nextEditionAt: string;
+  alreadyCompletedToday?: boolean;
+  isFilteredCategory?: boolean;
   onReviewAgain: () => void;
 }
 
 export function CompletionScreen({
   nextEditionAt,
+  alreadyCompletedToday = false,
+  isFilteredCategory = false,
   onReviewAgain,
 }: CompletionScreenProps) {
   const { hours, minutes, seconds } = useCountdown(nextEditionAt);
@@ -26,6 +30,12 @@ export function CompletionScreen({
       <h1 className="font-serif text-3xl lg:text-[36px] leading-[1.15] tracking-[-0.02em] font-medium text-paper-ink dark:text-night-ink">
         To wszystko na dziś. Jesteś na bieżąco.
       </h1>
+
+      {alreadyCompletedToday && !isFilteredCategory && (
+        <p className="mt-4 text-[15px] leading-[1.6] text-paper-muted dark:text-night-muted">
+          Dzisiejsze wydanie masz już za sobą.
+        </p>
+      )}
 
       <div className="mt-10 pt-8 border-t border-[#DDD8CE] dark:border-[#2A2926]">
         <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted">
@@ -45,7 +55,7 @@ export function CompletionScreen({
           onClick={onReviewAgain}
           className="font-mono text-xs uppercase tracking-[0.12em] text-paper-ink dark:text-night-ink border-b border-paper-ink/40 dark:border-night-ink/40 pb-1 hover:border-paper-accent hover:text-paper-accent dark:hover:border-night-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
         >
-          ← Przejrzyj ponownie
+          {isFilteredCategory ? '← Wróć do wszystkich faktów' : '← Przejrzyj ponownie'}
         </button>
       </div>
     </section>

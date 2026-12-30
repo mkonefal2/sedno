@@ -117,9 +117,27 @@ _TECH_CATEGORY_RE = re.compile(
     r"ransomware|malware|phishing\w*|podatnoś\w*\s+w\s+system\w*|"
     r"sztuczn\w*\s+inteligencj\w*|model\w*\s+(?:ai|gemini|gpt|claude|llm)|"
     r"chmur\w*\s+(?:google|microsoft|aws)|openai|anthropic|"
-    r"półprzewodnik\w*|satelit\w*|nasa"
+    r"półprzewodnik\w*|satelit\w*|nasa|"
+    r"teleskop\w*|egzoplanet\w*|szczepionk\w*|badani\w*\s+kliniczn\w*|"
+    r"fuzj\w*\s+jądrow\w*|komputer\w*\s+kwantow\w*"
     r")\b",
     flags=re.IGNORECASE,
+)
+_CANONICAL_SYNONYMS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bzawieszeni\w*\s+broni\b", re.IGNORECASE), "rozejm"),
+    (re.compile(r"\bolej\w*\s+napędow\w*\b", re.IGNORECASE), "diesel"),
+    (re.compile(r"\bsztuczn\w*\s+inteligencj\w*\b", re.IGNORECASE), "ai_tech"),
+    (re.compile(r"\bai\b", re.IGNORECASE), "ai_tech"),
+    (re.compile(r"\bwyciek\w*\s+danych\b", re.IGNORECASE), "naruszenie_danych"),
+    (re.compile(r"\bkradzie[żz]\w*\s+danych\b", re.IGNORECASE), "naruszenie_danych"),
+    (re.compile(r"\b(?:stopy?\s+procentow\w*|stop\w*\s+referencyjn\w*)\b", re.IGNORECASE), "stopy_nbp"),
+    (
+        re.compile(
+            r"\b(?:zdymisjonowan\w*|złożył\s+rezygnacj\w*|stracił\s+stanowisk\w*|przyjął\s+dymisj\w*)\b",
+            re.IGNORECASE,
+        ),
+        "dymisja",
+    ),
 )
 _WORLD_CATEGORY_RE = re.compile(
     r"\b(?:"
@@ -153,6 +171,7 @@ _CLICKBAIT_PREFIX_RE = re.compile(
     r")+",
     flags=re.IGNORECASE,
 )
+_CLICKBAIT_SUFFIX_RE = re.compile(r"\s*\[[^\]]{2,28}\]\s*$")
 
 _RSS_TRAILER_RE = re.compile(
     r"\s*(?:Czytaj więcej.*|Zobacz więcej.*|Artykuł .* pojawił się najpierw.*|"
@@ -291,6 +310,7 @@ def clean_text(text: str, is_title: bool = False) -> str:
     value = _MULTI_MIX_RE.sub("?", value)
 
     if is_title:
+        value = _CLICKBAIT_SUFFIX_RE.sub("", value).strip()
         value = value.rstrip("!").strip()
         value = value.rstrip(" -–—|").strip()
 
@@ -905,9 +925,17 @@ def _deduplicate_by_source(articles: list[RawArticle]) -> list[RawArticle]:
     )
 
 
+def _canonicalize_synonyms(text: str) -> str:
+    """Normalizuje najczęstsze polskie synonimy wyłącznie na potrzeby klastrowania TF-IDF."""
+    normalized = text
+    for pattern, replacement in _CANONICAL_SYNONYMS:
+        normalized = pattern.sub(replacement, normalized)
+    return normalized
+
+
 def _prepare_clustering_text(title: str, lead: str) -> str:
     """Usuwa polskie stopwords i generyczne wypełniacze datowe na potrzeby TF-IDF."""
-    raw = f"{title} {title} {lead}"
+    raw = _canonicalize_synonyms(f"{title} {title} {lead}")
     tokens = _WORD_TOKEN_RE.findall(raw.lower())
     filtered = [
         tok
@@ -920,23 +948,23 @@ def _prepare_clustering_text(title: str, lead: str) -> str:
 def _prepare_word_stem_text(title: str, lead: str) -> str:
     """Tworzy tekst pseudostemów (6 zn.) z podwójną wagą nazw własnych z tytułu."""
     stems: list[str] = []
-    title_tokens = _WORD_TOKEN_RE.findall(title)
+    title_tokens = _WORD_TOKEN_RE.findall(_canonicalize_synonyms(title))
     for tok in title_tokens:
         low = tok.lower()
         if len(low) < 3 or low in _STOPWORDS_SET or low in _GENERIC_TIME_FILLERS:
             continue
-        stem = low[:6]
+        stem = low if "_" in low else low[:6]
         stems.append(stem)
         stems.append(stem)
         # Podwójna waga dla nazw własnych (np. Lidl, Biedronka, Gemini, Bartoszewski).
-        if tok[0].isupper() and not tok.isupper():
+        if tok[0].isupper() and not tok.isupper() and "_" not in low:
             stems.append(stem)
 
-    for tok in _WORD_TOKEN_RE.findall(lead):
+    for tok in _WORD_TOKEN_RE.findall(_canonicalize_synonyms(lead)):
         low = tok.lower()
         if len(low) < 3 or low in _STOPWORDS_SET or low in _GENERIC_TIME_FILLERS:
             continue
-        stems.append(low[:6])
+        stems.append(low if "_" in low else low[:6])
 
     return " ".join(stems)
 

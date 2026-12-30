@@ -1,16 +1,16 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T14:46:10+01:00",
+  "generated_at": "2026-12-30T15:03:39+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
     {
       "id": "tech-niezidentyfikowani-atakujacy-wykradli-kod-modeli-ai-od-goog",
       "category": "Tech",
-      "title": "Google wykryło kradzież kodu związanego z modelami Gemini",
-      "what_happened": "Alphabet jest we wtorek najmocniej taniejącym technologicznym blue chipem z tzw. wspaniałej siódemki. To reakcja na ogłoszenie przez należące do tej spółki Google, że haker wykradł kopie kodu modeli sztucznej inteligencji Gemini, informuje Bloomberg.",
-      "source_count": 10,
-      "publisher_count": 10,
+      "title": "Hakerzy wykradli kod modeli sztucznej inteligencji Google Gemini",
+      "what_happened": "Koncern Google potwierdził, że padł ofiarą cyberataku, w wyniku którego przestępcy zdobyli kopie kodu dwóch modeli AI z rodziny Gemini: 4 Hydrogen i 4 Carbon.",
+      "source_count": 11,
+      "publisher_count": 11,
       "sources": [
         {
           "name": "Sekurak",
@@ -25,13 +25,6 @@
           "publisher_group": "Grupa Defence24",
           "original_title": "Kradzież kodu modeli Gemini. Atakujący włamali się do chmury Google'a",
           "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/kradziez-kodu-modeli-gemini-atakujacy-wlamali-sie-do-chmury-googlea"
-        },
-        {
-          "name": "Puls Biznesu",
-          "profile": "dziennik",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Google wykryło kradzież kodu związanego z modelami Gemini",
-          "url": "https://www.pb.pl/google-poinformowalo-o-kradziezy-kodu-sztucznej-inteligencji-gemini-1272853"
         },
         {
           "name": "Rzeczpospolita — Ekonomia",
@@ -69,11 +62,25 @@
           "url": "https://businessinsider.com.pl/technologie/nowe-technologie/cyberatak-na-google-hakerzy-ukradli-wazny-kod/34ks783"
         },
         {
+          "name": "Antyweb",
+          "profile": "branzowe",
+          "publisher_group": "Antyweb",
+          "original_title": "Ktoś postanowił sprawić sobie nietypowy prezent na święta. Google potwierdza włamanie",
+          "url": "https://antyweb.pl/haker-wykradl-kod-modeli-gemini"
+        },
+        {
           "name": "Do Rzeczy",
           "profile": "portal",
           "publisher_group": "PMPG Polskie Media",
           "original_title": "Cyberatak na Google. Skradziono kod dwóch modeli Al",
           "url": "https://dorzeczy.pl/swiat/993807/cyberatak-na-google-hakerzy-wykradli-kod-dwoch-modeli-al.html"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Włamanie do Google’a. Wykradziono kody najnowszych modeli AI",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-wlamanie-do-googlea-wykradziono-kody-najnowszych-modeli-ai,nIdn,1032213"
         },
         {
           "name": "Spider's Web",
@@ -89,7 +96,7 @@
       "category": "Polska",
       "title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka",
       "what_happened": "Prokuratura Okręgowa w Warszawie umorzyła śledztwo dotyczące zakupu przez Daniela Obajtka mieszkania na warszawskim Bemowie po cenie niższej od rynkowej. Śledczy badali, czy korzystna transakcja z 2018 r. miała związek ze sponsoringiem Akademii Piłkarskiej Beniaminek Krosno przez Orlen, którym kierował wówczas Obajtek.",
-      "source_count": 10,
+      "source_count": 11,
       "publisher_count": 10,
       "sources": [
         {
@@ -126,6 +133,13 @@
           "publisher_group": "Bonnier Business Polska",
           "original_title": "Brak dowodów na łapówkarstwo. Prokuratura kończy sprawę zakupu lokalu Obajtka",
           "url": "https://www.bankier.pl/wiadomosc/brak-dowodow-na-lapowkarstwo-prokuratura-konczy-sprawe-zakupu-lokalu-obajtka-9244592.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Śledztwo ws. Daniela Obajtka. Jest decyzja prokuratury",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/sledztwo-ws-daniela-obajtka-jest-decyzja-prokuratury/"
         },
         {
           "name": "Onet — Wiadomości",
@@ -169,8 +183,8 @@
       "category": "Polska",
       "title": "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych. Sąd apelacyjny podjął decyzję",
       "what_happened": "Sąd Apelacyjny w Warszawie w środę w większości utrzymał w mocy wyrok, na podstawie którego wiceszef MSZ Władysław Teofil Bartoszewski ma zapłacić Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie kilkanaście milionów złotych wraz z odsetkami.",
-      "source_count": 10,
-      "publisher_count": 8,
+      "source_count": 11,
+      "publisher_count": 9,
       "sources": [
         {
           "name": "Puls Biznesu",
@@ -241,6 +255,79 @@
           "publisher_group": "Ringier Axel Springer Polska",
           "original_title": "Dymisja po wyroku sądu. Taki majątek ma Władysław T. Bartoszewski",
           "url": "https://businessinsider.com.pl/wiadomosci/wladyslaw-bartoszewski-odchodzi-z-rzadu-co-ma-w-majatku/64tr51p"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Sąd zdecydował w sprawie Bartoszewskiego",
+          "url": "https://tvn24.pl/polska/dymisja-wiceszefa-msz-przyjeta-przez-premiera-donalda-tuska-st9410512"
+        }
+      ]
+    },
+    {
+      "id": "polska-polityk-z-otoczenia-mentzena-ujawnia-kulisy-odejscia-berk",
+      "category": "Polska",
+      "title": "Zmiany w Konfederacji. Konrad Berkowicz opuszcza Mentzena",
+      "what_happened": "Poseł Konrad Berkowicz opuszcza Nową Nadzieję Sławomira Mentzena i dołącza do Radykalnej Prawicy Janusza Korwin-Mikkego. Swoją decyzję ogłosił w nagraniu, w którym wystąpili także Korwin-Mikke i lider Konfederacji Korony Polskiej Grzegorz Braun. Berkowicz tłumaczył, że wraca do politycznego domu.",
+      "source_count": 8,
+      "publisher_count": 7,
+      "sources": [
+        {
+          "name": "Onet — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Polityk z otoczenia Mentzena ujawnia kulisy odejścia Berkowicza. \"Postanowił się ratować\"",
+          "url": "https://wiadomosci.onet.pl/kraj/konrad-berkowicz-przechodzi-do-janusza-korwin-mikkego-znamy-kulisy/lmee429"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Konrad Berkowicz dołącza do nowego ugrupowania. \"W domu najlepiej\"",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/konrad-berkowicz-odchodzi-z-konfederacji-wracam-do-domu/"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Zmiany w Konfederacji. Konrad Berkowicz opuszcza Mentzena",
+          "url": "https://www.bankier.pl/wiadomosc/zmiany-w-konfederacji-konrad-berkowicz-opuszcza-mentzena-9244555.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Berkowicz dołączył do partii Korwin-Mikkego. \"Nie złożyłem rezygnacji z funkcji wiceprezesa Nowej Nadziei\"",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198364,konrad-berkowicz-odchodzi-z-konfederacji-i-zaczyna-wspolprce.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Poseł dołącza do nowej partii i twierdzi, że z dotychczasowej nie rezygnuje",
+          "url": "https://tvn24.pl/polska/posel-konrad-berkowicz-zmienil-partie-dolaczyl-do-korwin-mikkego-i-brauna-st9410794"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Konfederacja traci posła. Berkowicz ogłasza \"powrót do domu\"",
+          "url": "https://dorzeczy.pl/kraj/994020/konrad-berkowicz-dolacza-do-radykalnej-prawicy-korwin-mikkego.html"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Berkowicz „opuścił Konfederację” i dołączył do Korwin-Mikkego. „Wraca do rodziny”",
+          "url": "https://www.rmf24.pl/fakty/polityka/news-berkowicz-opuscil-konfederacje-i-dolaczyl-do-korwin-mikkego-,nIdn,1032255"
+        },
+        {
+          "name": "Interia — Kraj",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Konfederacja traci posła, Konrad Berkowicz ogłasza. \"Powrót do domu\"",
+          "url": "https://wydarzenia.interia.pl/kraj/news-konfederacja-traci-posla-konrad-berkowicz-oglasza-powrot-do,nId,23594394"
         }
       ]
     },
@@ -304,72 +391,6 @@
       ]
     },
     {
-      "id": "polska-konrad-berkowicz-doacza-do-nowego-ugrupowania-w-domu-najl",
-      "category": "Polska",
-      "title": "Zmiany w Konfederacji. Konrad Berkowicz opuszcza Mentzena",
-      "what_happened": "Poseł Konrad Berkowicz opuszcza Nową Nadzieję Sławomira Mentzena i dołącza do Radykalnej Prawicy Janusza Korwin-Mikkego. Swoją decyzję ogłosił w nagraniu, w którym wystąpili także Korwin-Mikke i lider Konfederacji Korony Polskiej Grzegorz Braun. Berkowicz tłumaczył, że wraca do politycznego domu.",
-      "source_count": 8,
-      "publisher_count": 7,
-      "sources": [
-        {
-          "name": "Polsat News — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Konrad Berkowicz dołącza do nowego ugrupowania. \"W domu najlepiej\"",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/konrad-berkowicz-odchodzi-z-konfederacji-wracam-do-domu/"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Zmiany w Konfederacji. Konrad Berkowicz opuszcza Mentzena",
-          "url": "https://www.bankier.pl/wiadomosc/zmiany-w-konfederacji-konrad-berkowicz-opuszcza-mentzena-9244555.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Grupa Agora",
-          "original_title": "Berkowicz dołączył do partii Korwin-Mikkego. \"Nie złożyłem rezygnacji z funkcji wiceprezesa Nowej Nadziei\"",
-          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198364,konrad-berkowicz-odchodzi-z-konfederacji-i-zaczyna-wspolprce.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Kulisy zmiany partyjnych barw przez Konrada Berkowicza. \"Taki to może być układ\"",
-          "url": "https://wiadomosci.onet.pl/kraj/kulisy-zmiany-partyjnych-barw-przez-konrada-berkowicza-taki-to-moze-byc-uklad/87stcqj"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Poseł dołącza do nowej partii i twierdzi, że z dotychczasowej nie rezygnuje",
-          "url": "https://tvn24.pl/polska/posel-konrad-berkowicz-zmienil-partie-dolaczyl-do-korwin-mikkego-i-brauna-st9410794"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "portal",
-          "publisher_group": "PMPG Polskie Media",
-          "original_title": "Konfederacja traci posła. Berkowicz ogłasza \"powrót do domu\"",
-          "url": "https://dorzeczy.pl/kraj/994020/konrad-berkowicz-dolacza-do-radykalnej-prawicy-korwin-mikkego.html"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Berkowicz „opuścił Konfederację” i dołączył do Korwin-Mikkego. „Wraca do rodziny”",
-          "url": "https://www.rmf24.pl/fakty/polityka/news-berkowicz-opuscil-konfederacje-i-dolaczyl-do-korwin-mikkego-,nIdn,1032255"
-        },
-        {
-          "name": "Interia — Kraj",
-          "profile": "portal",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Konfederacja traci posła, Konrad Berkowicz ogłasza. \"Powrót do domu\"",
-          "url": "https://wydarzenia.interia.pl/kraj/news-konfederacja-traci-posla-konrad-berkowicz-oglasza-powrot-do,nId,23594394"
-        }
-      ]
-    },
-    {
       "id": "gospodarka-nie-wydali-telefonow-na-czas-wasciciel-rtv-euro-agd-d",
       "category": "Gospodarka",
       "title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
@@ -418,6 +439,51 @@
           "publisher_group": "Antyweb",
           "original_title": "Poważne problemy właściciela RTV Euro AGD. UOKiK nałożył ogromną karę",
           "url": "https://antyweb.pl/powazne-problemy-wlasciciela-rtv-euro-agd-uokik-nalozyl-ogromna-kare"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-podwyzki-w-biedronce-od-1-stycznia-2027-roku-zmiany-o",
+      "category": "Gospodarka",
+      "title": "Podwyżki w Biedronce od 1 stycznia 2027 roku. Zmiany obejmą blisko 90 tys. osób",
+      "what_happened": "Biedronka poinformowała, że w 2027 roku wyda 381 mln zł na podwyżki dla pracowników oraz zmiany w obowiązującym systemie premiowym.",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Podwyżki w Biedronce od 1 stycznia 2027 roku. Zmiany obejmą blisko 90 tys. osób",
+          "url": "https://www.gazetaprawna.pl/biznes/artykuly/11423915,biedronka-zmiany-wynagrodzenia-premie-2027.html"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Biedronka podnosi pensje. Tyle zarobią kasjerzy i magazynierzy",
+          "url": "https://businessinsider.com.pl/finanse/handel/podwyzki-w-biedronce-od-stycznia-2027-nawet-750-zl-premii/g7gpy58"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Biedronka i Lidl szykują podwyżki od 2027 roku. Setki milionów złotych na zmiany",
+          "url": "https://tvn24.pl/biznes/z-kraju/podwyzki-w-biedronce-i-lidlu-od-2027-roku-ile-zarobia-pracownicy-st9411086"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Nowe zasady premiowania w Biedronce. Pracownicy zyskają do 750 zł",
+          "url": "https://www.bankier.pl/wiadomosc/nowe-zasady-premiowania-w-biedronce-pracownicy-zyskaja-do-750-zl-9244559.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Biedronka podnosi pensje pracowników. Nowe stawki od 1 stycznia",
+          "url": "https://dorzeczy.pl/ekonomia/994077/biedronka-wyda-381-mln-zl-na-podwyzki-i-premie-dla-pracownikow.html"
         }
       ]
     },
@@ -512,44 +578,6 @@
       ]
     },
     {
-      "id": "gospodarka-rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-ce",
-      "category": "Gospodarka",
-      "title": "Rekord w systemie elektroenergetycznym. Produkcja z farm wiatrowych z nowym wynikiem",
-      "what_happened": "We wtorek 29 grudnia 2026 r. Polskie Sieci Elektroenergetyczne odnotowały nowy rekord generacji wiatrowej, zaledwie trzy tygodnie po poprzednim rekordzie. Turbiny wiatrowe zapewniły ponad 60 proc. produkcji energii elektrycznej.",
-      "source_count": 4,
-      "publisher_count": 4,
-      "sources": [
-        {
-          "name": "Puls Biznesu",
-          "profile": "dziennik",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
-          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
-        },
-        {
-          "name": "Energetyka24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Rekord w systemie elektroenergetycznym. Produkcja z farm wiatrowych z nowym wynikiem",
-          "url": "https://energetyka24.com/energetyka/oze/rekord-w-systemie-elektroenergetycznym-produkcja-z-farm-wiatrowych-z-nowym-wynikiem"
-        },
-        {
-          "name": "Interia — Biznes",
-          "profile": "portal",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
-          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
-          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
-        }
-      ]
-    },
-    {
       "id": "tech-stan-wyjatkowy-w-wyoming-powodem-seria-cyberatakow",
       "category": "Tech",
       "title": "Stan wyjątkowy w Wyoming. Powodem seria cyberataków",
@@ -607,6 +635,14 @@
       "url": "https://wiadomosci.gazeta.pl"
     },
     {
+      "name": "Infor.pl — Prawo",
+      "category": "Polska",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Grupa Infor PL",
+      "url": "https://www.infor.pl"
+    },
+    {
       "name": "Interia — Kraj",
       "category": "Polska",
       "profile": "portal",
@@ -629,6 +665,14 @@
       "tier": 2,
       "publisher_group": "Ringier Axel Springer Polska",
       "url": "https://wiadomosci.onet.pl"
+    },
+    {
+      "name": "PAP — Samorząd",
+      "category": "Polska",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Polska Agencja Prasowa",
+      "url": "https://samorzad.pap.pl"
     },
     {
       "name": "Polsat News — Polska",
@@ -855,12 +899,28 @@
       "url": "https://www.chip.pl"
     },
     {
+      "name": "Crazy Nauka",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Crazy Nauka",
+      "url": "https://crazynauka.pl"
+    },
+    {
       "name": "CyberDefence24",
       "category": "Tech",
       "profile": "branzowe",
       "tier": 1,
       "publisher_group": "Grupa Defence24",
       "url": "https://cyberdefence24.pl"
+    },
+    {
+      "name": "KopalniaWiedzy.pl",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "KopalniaWiedzy.pl",
+      "url": "https://kopalniawiedzy.pl"
     },
     {
       "name": "Nauka w Polsce",

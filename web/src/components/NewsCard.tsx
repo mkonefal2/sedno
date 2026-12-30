@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ChevronDown, ExternalLink } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronDown, ExternalLink, Share2 } from 'lucide-react';
 import { Card, getProfileMeta } from '../types';
 import { SourceProfileBar } from './SourceProfileBar';
 
@@ -21,10 +21,58 @@ interface NewsCardProps {
 
 export function NewsCard({ card, index, total }: NewsCardProps) {
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setSourcesOpen(false);
+    setCopied(false);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
   }, [card.id]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleShare = async () => {
+    const shareUrl = `${window.location.origin}${window.location.pathname}#karta=${encodeURIComponent(card.id)}`;
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: card.title,
+          text: card.what_happened,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(`${card.title}\n${shareUrl}`);
+      setCopied(true);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
+    } catch {
+      // Ignore clipboard permission errors.
+    }
+  };
 
   const numberLabel = String(index + 1).padStart(2, '0');
   const totalLabel = String(total).padStart(2, '0');
@@ -48,16 +96,38 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
           </span>
         </div>
 
-        <span className="hidden lg:inline shrink-0 text-paper-muted dark:text-night-muted">
-          {numberLabel} / {totalLabel}
-        </span>
+        <div className="flex items-center gap-4 shrink-0">
+          <button
+            type="button"
+            onClick={() => void handleShare()}
+            className="inline-flex items-center gap-1.5 text-paper-muted hover:text-paper-accent dark:text-night-muted dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+            aria-label="Udostępnij tę depeszę"
+            title="Udostępnij tę depeszę"
+          >
+            {copied ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-paper-accent dark:text-night-accent" strokeWidth={2} aria-hidden="true" />
+                <span className="text-paper-accent dark:text-night-accent">Skopiowano</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>Udostępnij</span>
+              </>
+            )}
+          </button>
+
+          <span className="hidden lg:inline text-paper-muted dark:text-night-muted">
+            {numberLabel} / {totalLabel}
+          </span>
+        </div>
       </div>
 
-      <h1 className="mt-4 lg:mt-5 font-serif text-3xl lg:text-[36px] leading-[1.15] tracking-[-0.02em] font-medium text-paper-ink dark:text-night-ink">
+      <h1 className="sedno-card-title mt-4 lg:mt-5 font-serif text-3xl lg:text-[36px] leading-[1.15] tracking-[-0.02em] font-medium text-paper-ink dark:text-night-ink">
         {card.title}
       </h1>
 
-      <p className="mt-5 lg:mt-6 text-[17px] lg:text-[18px] leading-[1.7] text-[#2C2A26] dark:text-[#D4D0C8] max-w-[65ch]">
+      <p className="sedno-card-body mt-5 lg:mt-6 text-[17px] lg:text-[18px] leading-[1.7] text-[#2C2A26] dark:text-[#D4D0C8] max-w-[65ch]">
         {card.what_happened}
       </p>
 
@@ -111,7 +181,7 @@ export function NewsCard({ card, index, total }: NewsCardProps) {
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="mt-1 text-[13.5px] leading-[1.55] text-paper-muted dark:text-night-muted group-hover:text-paper-ink dark:group-hover:text-night-ink transition-colors">
+                    <p className="sedno-source-title mt-1 text-[13.5px] leading-[1.55] text-paper-muted dark:text-night-muted group-hover:text-paper-ink dark:group-hover:text-night-ink transition-colors">
                       {source.original_title}
                     </p>
                   </a>

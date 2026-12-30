@@ -93,6 +93,9 @@ def test_clean_text_removes_html_entities_and_clickbait() -> None:
     zwsp = "Google ogłosiło, że \u200b\u200bhaker\u00ad wykradł kod."
     assert clean_text(zwsp, is_title=False) == "Google ogłosiło, że haker wykradł kod."
 
+    suffix = "Putinowska teoria incydentu [GOWORIT MOSKWA]"
+    assert clean_text(suffix, is_title=True) == "Putinowska teoria incydentu"
+
 
 def test_truncate_sentences_caps_at_three_sentences() -> None:
     text = (
@@ -718,7 +721,7 @@ def test_build_edition_with_stats_and_registry() -> None:
 
 def test_sources_yaml_and_latest_json_are_valid() -> None:
     sources = load_sources(SOURCES_PATH)
-    assert 38 <= len(sources) <= 44
+    assert 40 <= len(sources) <= 48
     assert {s.category for s in sources} == {"Polska", "Świat", "Gospodarka", "Tech"}
     assert {s.profile for s in sources} == {
         "dziennik",
@@ -1123,6 +1126,22 @@ def test_filter_noise_drops_crime_blotter_and_daily_fuel_but_keeps_real_news() -
             "https://niezalezna.pl/paliwa",
         ),
         _make_article(
+            "DGP",
+            "Polska",
+            "dziennik",
+            "Rząd podał ceny paliwa na ostatni dzień roku. Tanieje olej napędowy",
+            "Jest nowe obwieszczenie Ministra Energii ustalające ceny maksymalne paliw na czwartek.",
+            "https://dgp.pl/paliwa-dzien",
+        ),
+        _make_article(
+            "Bankier",
+            "Gospodarka",
+            "branzowe",
+            "Kursy walut NBP na dziś",
+            "Tabela średnich kursów.",
+            "https://bankier.pl/waluty-dzis",
+        ),
+        _make_article(
             "Portal",
             "Polska",
             "portal",
@@ -1167,9 +1186,66 @@ def test_filter_noise_drops_crime_blotter_and_daily_fuel_but_keeps_real_news() -
             "https://cd24.pl/wyoming",
             tier=1,
         ),
+        _make_article(
+            "Puls Biznesu",
+            "Gospodarka",
+            "dziennik",
+            "Rząd przedłuża program CPN, ale zaczyna go wygaszać",
+            "Wraca poprzednia stawka akcyzy na paliwa od lutego.",
+            "https://pb.pl/cpn",
+            tier=1,
+        ),
     ]
     kept, _ = filter_noise_articles([*noisy, *real])
     assert {a.url for a in kept} == {a.url for a in real}
+
+
+def test_cluster_merges_polish_domain_synonyms() -> None:
+    articles = [
+        _make_article(
+            "Defence24",
+            "Świat",
+            "branzowe",
+            "Rosja uderza w infrastrukturę Ukrainy przed rozejmem",
+            "Ataki dronowe i rakietowe na Kijów tuż przed wejściem rozejmu.",
+            "https://d24.pl/ukr-rozejm",
+            tier=1,
+            publisher_group="Defence24",
+        ),
+        _make_article(
+            "Gazeta.pl",
+            "Świat",
+            "portal",
+            "Atak Rosji na infrastrukturę Ukrainy w przeddzień zawieszenia broni",
+            "Rakiety i drony uderzyły w Kijów przed zawieszeniem broni.",
+            "https://gazeta.pl/ukr-zb",
+            tier=2,
+            publisher_group="Agora",
+        ),
+        _make_article(
+            "Puls Biznesu",
+            "Tech",
+            "dziennik",
+            "Google prezentuje nowy model sztucznej inteligencji dla biznesu",
+            "Firma rozwija narzędzia oparte o sztuczną inteligencję.",
+            "https://pb.pl/si-model",
+            tier=1,
+            publisher_group="Bonnier",
+        ),
+        _make_article(
+            "Antyweb",
+            "Tech",
+            "branzowe",
+            "Nowy model AI od Google dla firm",
+            "Gigant ogłasza aktualizację narzędzi AI.",
+            "https://antyweb.pl/ai-model",
+            tier=2,
+            publisher_group="Antyweb",
+        ),
+    ]
+    clusters = cluster_articles(articles, threshold=0.32)
+    assert len(clusters) == 2
+    assert all(c.unique_publisher_count == 2 for c in clusters)
 
 
 def test_cluster_separates_lidl_and_biedronka_and_refines_categories() -> None:

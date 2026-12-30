@@ -28,6 +28,27 @@
   font-optical-sizing: auto;
 }
 
+html.sedno-large .sedno-card-title {
+  font-size: 2.15rem;
+  line-height: 1.16;
+}
+
+@media (min-width: 1024px) {
+  html.sedno-large .sedno-card-title {
+    font-size: 2.55rem;
+  }
+}
+
+html.sedno-large .sedno-card-body {
+  font-size: 1.22rem;
+  line-height: 1.72;
+}
+
+html.sedno-large .sedno-source-title {
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
 .safe-area-shell {
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);

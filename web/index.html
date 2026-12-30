@@ -29,6 +29,9 @@
             var meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute('content', '#141413');
           }
+          if (localStorage.getItem('sedno_font_size') === 'large') {
+            document.documentElement.classList.add('sedno-large');
+          }
           if ('serviceWorker' in navigator) {
             var hadController = !!navigator.serviceWorker.controller;
             var reloading = false;

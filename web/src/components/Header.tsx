@@ -1,4 +1,5 @@
 import { Info, List, Moon, Sun } from 'lucide-react';
+import { FontSize } from '../hooks/useFontSize';
 import { Theme } from '../hooks/useTheme';
 import { formatEditionDate, formatEditionTime } from '../utils/formatDate';
 
@@ -9,7 +10,9 @@ interface HeaderProps {
   totalCards: number;
   isCompleted: boolean;
   theme: Theme;
+  fontSize: FontSize;
   onToggleTheme: () => void;
+  onToggleFontSize: () => void;
   onOpenAbout: () => void;
   onOpenIndex?: () => void;
   onBrandClick: () => void;
@@ -22,7 +25,9 @@ export function Header({
   totalCards,
   isCompleted,
   theme,
+  fontSize,
   onToggleTheme,
+  onToggleFontSize,
   onOpenAbout,
   onOpenIndex,
   onBrandClick,
@@ -78,6 +83,22 @@ export function Header({
                 <span>Spis</span>
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={onToggleFontSize}
+              aria-pressed={fontSize === 'large'}
+              aria-label={fontSize === 'large' ? 'Zmniejsz rozmiar tekstu' : 'Powiększ rozmiar tekstu'}
+              title={fontSize === 'large' ? 'Standardowy rozmiar tekstu' : 'Większy rozmiar tekstu'}
+              className={[
+                'px-1.5 py-1 font-mono text-[12px] font-semibold leading-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent',
+                fontSize === 'large'
+                  ? 'text-paper-accent dark:text-night-accent'
+                  : 'text-paper-muted hover:text-paper-ink dark:text-night-muted dark:hover:text-night-ink',
+              ].join(' ')}
+            >
+              {fontSize === 'large' ? 'A' : 'A+'}
+            </button>
 
             <button
               type="button"

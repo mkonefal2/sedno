@@ -168,10 +168,12 @@ NEGATIVE_TITLE_PATTERNS: tuple[str, ...] = (
     r"\b(?:potrącił|potrącenie)\s+(?:pieszą|pieszego|dziecko|rowerzyst\w*)\b",
     r"\b(?:poszukiwan\w*|zaginął|zaginęła)\s+\d{1,2}-?lat\w*\b",
     r"\b(?:wyszedł|wyszła)\s+z\s+domu\s+i\s+nie\s+wrócił\w*\b",
-    # Codzienne komunikaty cen paliw, lotto i niedziele handlowe
-    r"\bmaksymalne\s+ceny\s+paliw\s+(?:w|na)\s+(?:poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę|dziś|dzisiaj|jutro|\d{1,2}\s+\w+)\b",
-    r"\bceny\s+paliw\s+(?:na|w)\s+(?:dziś|dzisiaj|jutro|sylwestra|weekend|poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę|\d{1,2}\s+\w+)\b",
+    # Codzienne komunikaty cen paliw, kursów walut, lotto i dni wolnych
+    r"\b(?:maksymalne\s+)?ceny\s+paliwa?\s+(?:w|na)\s+(?:poniedziałek|wtorek|środę|czwartek|piątek|sobotę|niedzielę|dziś|dzisiaj|jutro|sylwestra|weekend|ostatni\s+dzień\s+roku|\d{1,2}\s+\w+)\b",
+    r"\brząd\s+podał\s+ceny\s+paliwa?\b",
     r"\bile\s+(?:dziś|dzisiaj|jutro)\s+zapłacimy\s+za\s+(?:paliwo|tankowanie)\b",
+    r"\bkurs(?:y)?\s+walut\s+(?:nbp\s+)?(?:na|w)\s+(?:dziś|dzisiaj|poniedziałek|wtorek|środę|czwartek|piątek|\d{1,2}\s+\w+)\b",
+    r"\bkalendarz\s+(?:dni\s+wolnych|świąt|długich\s+weekendów)\b",
     r"\bwyniki\s+(?:lotto|eurojackpot|mini\s+lotto|multi\s+multi)\b",
     r"\bniedziel\w*\s+handlow\w*\b.*\b(?:kiedy|czy\s+sklepy|otwarte)\b",
 )
@@ -182,6 +184,8 @@ NEGATIVE_LEAD_PATTERNS: tuple[str, ...] = (
     r"\bquiz\s+(?:sprawdź|z|o)\b",
     r"\b(?:zobacz\s+zdjęcia|galeria\s+zdjęć)\b",
     r"\b(?:artykuł|materiał)\s+sponsorowan\w*\b",
+    r"\bobwieszczeni\w*\s+ministra\s+energii\b.*\bcen\w*\s+maksymaln\w*\s+paliw\b",
+    r"\bcen\w*\s+maksymaln\w*\s+paliw\b.*\b(?:benzyny|diesla|oleju\s+napędowego)\b",
 )
 
 # Podstawowa lista polskich stop-słów (zachowana dla kompatybilności).

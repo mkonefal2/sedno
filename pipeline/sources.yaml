@@ -1,4 +1,4 @@
-# Lista 41 polskich kanałów RSS monitorowanych przez Sedno.
+# Lista 45 polskich kanałów RSS monitorowanych przez Sedno.
 # Dozwolone kategorie: Polska, Świat, Gospodarka, Tech
 # Dozwolone profile (obiektywny typ medium, bez etykiet politycznych):
 #   dziennik, nadawca, portal, branzowe
@@ -92,6 +92,20 @@ sources:
     tier: 2
     publisher_group: "PMPG Polskie Media"
     rss_url: "https://dorzeczy.pl/feed/"
+
+  - name: "Infor.pl — Prawo"
+    category: "Polska"
+    profile: "branzowe"
+    tier: 1
+    publisher_group: "Grupa Infor PL"
+    rss_url: "https://www.infor.pl/prawo/.feed"
+
+  - name: "PAP — Samorząd"
+    category: "Polska"
+    profile: "branzowe"
+    tier: 1
+    publisher_group: "Polska Agencja Prasowa"
+    rss_url: "https://samorzad.pap.pl/rss.xml"
 
   # --- Świat (9) ---
   - name: "Deutsche Welle"
@@ -306,3 +320,17 @@ sources:
     tier: 2
     publisher_group: "Chip.pl"
     rss_url: "https://www.chip.pl/feed"
+
+  - name: "KopalniaWiedzy.pl"
+    category: "Tech"
+    profile: "branzowe"
+    tier: 1
+    publisher_group: "KopalniaWiedzy.pl"
+    rss_url: "https://kopalniawiedzy.pl/rss.xml"
+
+  - name: "Crazy Nauka"
+    category: "Tech"
+    profile: "branzowe"
+    tier: 1
+    publisher_group: "Crazy Nauka"
+    rss_url: "https://crazynauka.pl/feed/"

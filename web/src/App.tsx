@@ -5,6 +5,7 @@ import { CompletionScreen } from './components/CompletionScreen';
 import { EditionIndex, MobileEditionIndex } from './components/EditionIndex';
 import { Header } from './components/Header';
 import { NewsCard } from './components/NewsCard';
+import { useFontSize } from './hooks/useFontSize';
 import { useTheme } from './hooks/useTheme';
 import { Category, Edition } from './types';
 import {
@@ -24,6 +25,10 @@ function visitedStorageKey(editionDate: string): string {
   return `sedno_visited_${editionDate}`;
 }
 
+function completedStorageKey(editionDate: string): string {
+  return `sedno_completed_${editionDate}`;
+}
+
 function loadVisitedIds(editionDate: string | null): Set<string> {
   if (!editionDate) return new Set();
   try {
@@ -39,8 +44,41 @@ function loadVisitedIds(editionDate: string | null): Set<string> {
   return new Set();
 }
 
+function loadCompleted(editionDate: string | null): boolean {
+  if (!editionDate) return false;
+  try {
+    return window.localStorage.getItem(completedStorageKey(editionDate)) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function saveCompleted(editionDate: string, done: boolean): void {
+  try {
+    if (done) {
+      window.localStorage.setItem(completedStorageKey(editionDate), '1');
+    } else {
+      window.localStorage.removeItem(completedStorageKey(editionDate));
+    }
+  } catch {
+    // Ignore storage access errors.
+  }
+}
+
+function parseCardIdFromHash(hash: string): string | null {
+  if (!hash.startsWith('#karta=')) return null;
+  const raw = hash.slice('#karta='.length);
+  if (!raw) return null;
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 export function App() {
   const { theme, toggleTheme } = useTheme();
+  const { fontSize, toggleFontSize } = useFontSize();
 
   const [edition, setEdition] = useState<Edition | null>(null);
   const [loading, setLoading] = useState(true);
@@ -48,6 +86,7 @@ export function App() {
   const [selectedCategory, setSelectedCategory] =
     useState<SelectedCategory>('Wszystkie');
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [returnedCompleted, setReturnedCompleted] = useState(false);
   const [visitedIds, setVisitedIds] = useState<Set<string>>(() => new Set());
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isIndexOpen, setIsIndexOpen] = useState(false);
@@ -64,10 +103,25 @@ export function App() {
       }
       const data: Edition = await response.json();
       setEdition(data);
-      setSelectedCategory('Wszystkie');
-      setCurrentIndex(0);
-      setIsIndexOpen(false);
       setVisitedIds(loadVisitedIds(data.edition_date));
+      setIsIndexOpen(false);
+      setSelectedCategory('Wszystkie');
+
+      const hashCardId = parseCardIdFromHash(window.location.hash);
+      const matchedIdx = hashCardId
+        ? data.cards.findIndex((card) => card.id === hashCardId)
+        : -1;
+
+      if (matchedIdx >= 0) {
+        setCurrentIndex(matchedIdx);
+        setReturnedCompleted(false);
+      } else if (data.cards.length > 0 && loadCompleted(data.edition_date)) {
+        setCurrentIndex(data.cards.length);
+        setReturnedCompleted(true);
+      } else {
+        setCurrentIndex(0);
+        setReturnedCompleted(false);
+      }
     } catch {
       setError('Nie udało się wczytać dzisiejszego wydania.');
     } finally {
@@ -78,6 +132,25 @@ export function App() {
   useEffect(() => {
     void fetchEdition();
   }, [fetchEdition]);
+
+  // Handle opening another #karta=<id> link while the app is already loaded.
+  useEffect(() => {
+    if (!edition) return;
+    const onHashChange = () => {
+      const hashCardId = parseCardIdFromHash(window.location.hash);
+      if (!hashCardId) return;
+      const idx = edition.cards.findIndex((card) => card.id === hashCardId);
+      if (idx >= 0) {
+        setSelectedCategory('Wszystkie');
+        setCurrentIndex(idx);
+        setReturnedCompleted(false);
+        setIsIndexOpen(false);
+        window.scrollTo({ top: 0 });
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [edition]);
 
   const categoryCounts = useMemo<Record<Category, number>>(() => {
     const counts: Record<Category, number> = {
@@ -115,6 +188,18 @@ export function App() {
   const isStaleEdition =
     editionAgeHours !== null && editionAgeHours >= STALE_EDITION_HOURS;
 
+  // Persist completion of the full daily edition so reopening later shows the done screen.
+  useEffect(() => {
+    if (
+      edition &&
+      selectedCategory === 'Wszystkie' &&
+      totalCards > 0 &&
+      currentIndex >= totalCards
+    ) {
+      saveCompleted(edition.edition_date, true);
+    }
+  }, [edition, selectedCategory, totalCards, currentIndex]);
+
   // Persist currently viewed card as visited so the index can dim it subtly.
   useEffect(() => {
     if (!edition || !currentCard) return;
@@ -138,43 +223,64 @@ export function App() {
     window.scrollTo({ top: 0 });
   }, []);
 
+  const clearCardHash = useCallback(() => {
+    if (window.location.hash.startsWith('#karta=')) {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}`
+      );
+    }
+  }, []);
+
   const handleSelectCategory = useCallback(
     (category: SelectedCategory) => {
       setSelectedCategory(category);
       setCurrentIndex(0);
+      setReturnedCompleted(false);
       setIsIndexOpen(false);
+      clearCardHash();
       scrollTopInstant();
     },
-    [scrollTopInstant]
+    [clearCardHash, scrollTopInstant]
   );
 
   const handleSelectCard = useCallback(
     (index: number) => {
       if (index < 0 || index >= totalCards) return;
       setCurrentIndex(index);
+      setReturnedCompleted(false);
       setIsIndexOpen(false);
+      clearCardHash();
       scrollTopInstant();
     },
-    [totalCards, scrollTopInstant]
+    [totalCards, clearCardHash, scrollTopInstant]
   );
 
   const goNext = useCallback(() => {
     if (totalCards === 0) return;
     setCurrentIndex((prev) => (prev >= totalCards ? prev : prev + 1));
+    clearCardHash();
     scrollTopInstant();
-  }, [totalCards, scrollTopInstant]);
+  }, [totalCards, clearCardHash, scrollTopInstant]);
 
   const goPrev = useCallback(() => {
     setCurrentIndex((prev) => (prev <= 0 || prev >= totalCards ? prev : prev - 1));
+    clearCardHash();
     scrollTopInstant();
-  }, [totalCards, scrollTopInstant]);
+  }, [totalCards, clearCardHash, scrollTopInstant]);
 
   const handleReviewAgain = useCallback(() => {
+    if (edition && isCompleted) {
+      saveCompleted(edition.edition_date, false);
+    }
     setSelectedCategory('Wszystkie');
     setCurrentIndex(0);
+    setReturnedCompleted(false);
     setIsIndexOpen(false);
+    clearCardHash();
     scrollTopInstant();
-  }, [scrollTopInstant]);
+  }, [edition, isCompleted, clearCardHash, scrollTopInstant]);
 
   useEffect(() => {
     if (!edition || isAboutOpen || isIndexOpen || isCompleted || totalCards === 0) {
@@ -306,7 +412,9 @@ export function App() {
         totalCards={totalCards}
         isCompleted={isCompleted}
         theme={theme}
+        fontSize={fontSize}
         onToggleTheme={toggleTheme}
+        onToggleFontSize={toggleFontSize}
         onOpenAbout={() => setIsAboutOpen(true)}
         onOpenIndex={totalCards > 0 ? () => setIsIndexOpen(true) : undefined}
         onBrandClick={handleReviewAgain}
@@ -399,6 +507,8 @@ export function App() {
               {isCompleted ? (
                 <CompletionScreen
                   nextEditionAt={edition.next_edition_at}
+                  alreadyCompletedToday={returnedCompleted}
+                  isFilteredCategory={selectedCategory !== 'Wszystkie'}
                   onReviewAgain={handleReviewAgain}
                 />
               ) : (
