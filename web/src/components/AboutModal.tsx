@@ -94,24 +94,86 @@ export function AboutModal({
 
           <div className="mt-5 pt-5 border-t border-[#DDD8CE] dark:border-[#2A2926]">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted">
-              Zasady bezstronności i doboru
+              Jak wybieramy 10 faktów
             </h3>
-            <ul className="mt-3 space-y-2.5 text-[14px] leading-[1.6] text-[#2C2A26] dark:text-[#D4D0C8] list-disc pl-5">
-              <li>
-                <strong>Brak etykiet politycznych, publicystyki i AI:</strong> nie
-                przypisujemy mediom ocen ideologicznych, nie wrzucamy jednoźródłowych
-                felietonów i nie przepisujemy depesz przez LLM. Źródła oznaczane są
-                wyłącznie obiektywnym typem redakcji (<em>Dziennik</em>,{' '}
-                <em>Nadawca</em>, <em>Portal</em>, <em>Branżowe</em>), a portale i
-                nadawcy mają równe wagi w rankingu.
+            <ol className="mt-3 space-y-2.5 text-[14px] leading-[1.6] text-[#2C2A26] dark:text-[#D4D0C8]">
+              <li className="flex gap-3">
+                <span className="shrink-0 pt-0.5 font-mono text-[11px] text-paper-accent dark:text-night-accent tabular-nums">
+                  01
+                </span>
+                <span>
+                  <strong>Świeże RSS-y bez szumu:</strong> pobieramy wyłącznie
+                  publiczne nagłówki i leady z ostatnich 30 godzin. Przed oceną
+                  odrzucamy materiały sponsorowane, plotki, horoskopy, pogodę,
+                  wyniki pojedynczych meczów, lokalne wypadki i codzienne
+                  zapychacze (np. dzienne ceny paliw czy tabele kursów walut).
+                </span>
               </li>
-              <li>
-                <strong>Deduplikacja grup kapitałowych:</strong> kilka serwisów
-                należących do jednego wydawcy (np. Onet i Business Insider, Polsat
-                News i Interia) liczy się jako <strong>jeden głos</strong> przy
-                ocenie wagi wydarzenia.
+              <li className="flex gap-3">
+                <span className="shrink-0 pt-0.5 font-mono text-[11px] text-paper-accent dark:text-night-accent tabular-nums">
+                  02
+                </span>
+                <span>
+                  <strong>Łączenie relacji w jedno wydarzenie:</strong> artykuły
+                  różnych redakcji o tym samym fakcie są grupowane
+                  deterministycznie według zbieżności treści. Każda redakcja
+                  trafia do tematu tylko raz.
+                </span>
               </li>
-            </ul>
+              <li className="flex gap-3">
+                <span className="shrink-0 pt-0.5 font-mono text-[11px] text-paper-accent dark:text-night-accent tabular-nums">
+                  03
+                </span>
+                <span>
+                  <strong>Ranking według niezależnych wydawców:</strong> o
+                  pozycji decyduje liczba niezależnych grup wydawniczych
+                  opisujących temat (z wyższą wagą redakcji głównych i
+                  branżowych) oraz świeżość. Kilka serwisów jednego właściciela
+                  (np. Onet i Business Insider, Polsat News i Interia) liczy się
+                  jako <strong>jeden głos</strong>.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span className="shrink-0 pt-0.5 font-mono text-[11px] text-paper-accent dark:text-night-accent tabular-nums">
+                  04
+                </span>
+                <span>
+                  <strong>Równowaga kategorii i brak powtórek:</strong>{' '}
+                  wybieramy 10 tematów — od 1 do 4 z każdej z czterech kategorii
+                  (<em>Polska</em>, <em>Świat</em>, <em>Gospodarka</em>,{' '}
+                  <em>Tech</em>). Zbliżone wątki nie dublują się w jednym
+                  wydaniu, a tematy z wczoraj dostają niższą wagę, by nie
+                  blokować nowych wydarzeń.
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <span className="shrink-0 pt-0.5 font-mono text-[11px] text-paper-accent dark:text-night-accent tabular-nums">
+                  05
+                </span>
+                <span>
+                  <strong>Najspokojniejszy nagłówek (bez AI):</strong> z każdego
+                  tematu wybieramy gotowy, najmniej sensacyjny tytuł i krótki
+                  lead z grupy źródeł (system obniża ocenę nagłówkom z
+                  clickbaitem, wykrzyknikami czy pytaniami retorycznymi). Nic nie
+                  jest przepisywane przez LLM.
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div className="mt-5 pt-5 border-t border-[#DDD8CE] dark:border-[#2A2926]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted">
+              Zasady bezstronności
+            </h3>
+            <p className="mt-3 text-[14px] leading-[1.6] text-[#2C2A26] dark:text-[#D4D0C8]">
+              Nie przypisujemy mediom etykiet politycznych ani ideologicznych i
+              nie wrzucamy jednoźródłowych felietonów. Źródła oznaczane są
+              wyłącznie obiektywnym typem redakcji (<em>Dziennik</em>,{' '}
+              <em>Nadawca</em>, <em>Portal</em>, <em>Branżowe</em>), portale
+              ogólnoinformacyjne i nadawcy mają równe wagi w rankingu, a pod
+              każdą kartą znajdziesz pełną listę źródeł do porównania różnych
+              ujęć.
+            </p>
           </div>
 
           <div className="mt-5 py-3 border-t border-b border-[#DDD8CE] dark:border-[#2A2926] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-paper-muted dark:text-night-muted">

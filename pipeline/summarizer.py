@@ -101,11 +101,13 @@ _CURIOSITY_GAP_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bujawnil\w*,?\s+(?:kto|co|jak|ile)\b", re.IGNORECASE),
     re.compile(r"\bsą\s+pierwsze\s+ustalenia\b", re.IGNORECASE),
     re.compile(
-        r"(?:^|[.!?–—-]\s*)(?:jest|zapadła)\s+(?:decyzja|ruch|wyrok|odpowiedź|reakcja|komentarz)\b",
+        r"\b(?:jest|zapadła|podjął|podjęła)\s+(?:decyzja|decyzję|ruch|wyrok|odpowiedź|reakcja|komentarz)"
+        r"(?:\s+(?:prokuratury|sądu|uokik|rządu|premiera|prezydenta|trybunału|komisji))?\s*$",
         re.IGNORECASE,
     ),
     re.compile(
-        r"\b(?:jest|zapadła)\s+(?:decyzja|ruch|wyrok|odpowiedź|reakcja|komentarz)\s*$",
+        r"^\s*(?:sąd|prokuratura|rząd|premier|prezydent|uokik)\s+"
+        r"(?:zdecydował\w*|podjął\w*\s+decyzję)\s+w\s+sprawie\b[^.!?]{0,45}$",
         re.IGNORECASE,
     ),
     re.compile(
@@ -266,6 +268,26 @@ def _title_proper_stems(title: str) -> set[str]:
     return stems
 
 
+def _dominant_entity_stems(cluster: ArticleCluster) -> set[str]:
+    """Zwraca pseudostemy nazw własnych występujących w większości tytułów klastra."""
+    articles = cluster.articles
+    if len(articles) < 3:
+        return set()
+    proper_counts: dict[str, int] = {}
+    for article in articles:
+        title = article.cleaned_title or article.original_title
+        for stem in _title_proper_stems(title):
+            proper_counts[stem] = proper_counts.get(stem, 0) + 1
+    majority = max(2, (len(articles) // 2) + 1)
+    return {stem for stem, count in proper_counts.items() if count >= majority}
+
+
+def _title_misses_dominant_entity(title: str, dominant_entities: set[str]) -> bool:
+    if not dominant_entities:
+        return False
+    return not bool(_title_content_stems(title) & dominant_entities)
+
+
 def _cluster_outlier_flags(cluster: ArticleCluster) -> dict[int, bool]:
     """Oznacza artykuły, których tytuł nie pokrywa się z głównym podmiotem/tematem klastra."""
     articles = cluster.articles
@@ -274,15 +296,7 @@ def _cluster_outlier_flags(cluster: ArticleCluster) -> dict[int, bool]:
 
     titles = [a.cleaned_title or a.original_title for a in articles]
     # 1. Jeśli większość tytułów dzieli ten sam podmiot (nazwę własną), artykuły bez niego są outlierami.
-    proper_counts: dict[str, int] = {}
-    for title in titles:
-        for stem in _title_proper_stems(title):
-            proper_counts[stem] = proper_counts.get(stem, 0) + 1
-
-    majority = max(2, (len(articles) // 2) + 1)
-    dominant_entities = {
-        stem for stem, count in proper_counts.items() if count >= majority
-    }
+    dominant_entities = _dominant_entity_stems(cluster)
     if dominant_entities:
         entity_flags: dict[int, bool] = {}
         for idx, article in enumerate(articles):
@@ -325,12 +339,15 @@ class DeterministicSummarizer:
     """Jedyny, w 100% deterministyczny silnik wyboru tytułu i leada (bez AI/LLM)."""
 
     def _article_rank_key(
-        self, article: RawArticle, is_outlier: bool = False
-    ) -> tuple[bool, int, int, int, bool, int, float]:
+        self,
+        article: RawArticle,
+        is_outlier: bool = False,
+        misses_entity: bool = False,
+    ) -> tuple[bool, int, int, bool, int, bool, int, float]:
         penalty = title_clickbait_penalty(
             article.cleaned_title or article.original_title,
             article.original_title,
-        )
+        ) + (2 if misses_entity else 0)
         effective_tier = article.tier + (1 if penalty >= 3 else 0)
         lead_len = len(article.cleaned_lead.strip())
         has_good_lead = lead_len >= 60
@@ -338,21 +355,43 @@ class DeterministicSummarizer:
             is_outlier,
             effective_tier,
             penalty,
+            misses_entity,
             PROFILE_PRIORITY.get(article.profile, 99),
             not has_good_lead,
             -min(lead_len, 300),
             -article.published_at.timestamp(),
         )
 
+    def _select_best_index(
+        self, cluster: ArticleCluster, outlier_flags: dict[int, bool]
+    ) -> int:
+        dominant_entities = _dominant_entity_stems(cluster)
+        any_non_outlier_has_entity = bool(dominant_entities) and any(
+            not outlier_flags[idx]
+            and not _title_misses_dominant_entity(
+                article.cleaned_title or article.original_title,
+                dominant_entities,
+            )
+            for idx, article in enumerate(cluster.articles)
+        )
+        return min(
+            range(len(cluster.articles)),
+            key=lambda idx: self._article_rank_key(
+                cluster.articles[idx],
+                is_outlier=outlier_flags[idx],
+                misses_entity=any_non_outlier_has_entity
+                and _title_misses_dominant_entity(
+                    cluster.articles[idx].cleaned_title
+                    or cluster.articles[idx].original_title,
+                    dominant_entities,
+                ),
+            ),
+        )
+
     def select_representative(self, cluster: ArticleCluster) -> RawArticle:
         """Wybiera artykuł reprezentujący klaster wg spójności, tieru i niskiej kary za clickbait."""
         outlier_flags = _cluster_outlier_flags(cluster)
-        best_idx = min(
-            range(len(cluster.articles)),
-            key=lambda idx: self._article_rank_key(
-                cluster.articles[idx], is_outlier=outlier_flags[idx]
-            ),
-        )
+        best_idx = self._select_best_index(cluster, outlier_flags)
         return cluster.articles[best_idx]
 
     def _lead_for_article(self, article: RawArticle, fallback_title: str) -> str:
@@ -365,12 +404,7 @@ class DeterministicSummarizer:
     def summarize_cluster(self, cluster: ArticleCluster) -> CardContent:
         """Wybiera tytuł i lead reprezentanta; przy braku lub bardzo krótkim leadzie dobiera lepszy z klastra."""
         outlier_flags = _cluster_outlier_flags(cluster)
-        best_idx = min(
-            range(len(cluster.articles)),
-            key=lambda idx: self._article_rank_key(
-                cluster.articles[idx], is_outlier=outlier_flags[idx]
-            ),
-        )
+        best_idx = self._select_best_index(cluster, outlier_flags)
         rep = cluster.articles[best_idx]
         title = rep.cleaned_title or rep.original_title
 

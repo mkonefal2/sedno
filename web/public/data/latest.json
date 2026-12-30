@@ -1,124 +1,103 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T15:03:39+01:00",
+  "generated_at": "2026-12-30T16:31:43+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
     {
-      "id": "tech-niezidentyfikowani-atakujacy-wykradli-kod-modeli-ai-od-goog",
-      "category": "Tech",
-      "title": "Hakerzy wykradli kod modeli sztucznej inteligencji Google Gemini",
-      "what_happened": "Koncern Google potwierdził, że padł ofiarą cyberataku, w wyniku którego przestępcy zdobyli kopie kodu dwóch modeli AI z rodziny Gemini: 4 Hydrogen i 4 Carbon.",
-      "source_count": 11,
-      "publisher_count": 11,
+      "id": "swiat-trump-po-rozmowie-z-putinem-czuje-ze-chciaby-zakonczyc-woj",
+      "category": "Świat",
+      "title": "Trump po rozmowie z Putinem: Czuję, że chciałby zakończyć wojnę",
+      "what_happened": "Donald Trump poinformował o rozmowie z Władimirem Putinem i zapowiedział uwolnienie kolejnych jeńców oraz wymianę więźniów między Rosją a Ukrainą. Amerykański prezydent ocenił, że rosyjski przywódca chce zakończenia wojny. Kilka dni wcześniej Putin mówił o szczególnej „chemii” w ich relacjach.",
+      "source_count": 10,
+      "publisher_count": 9,
       "sources": [
         {
-          "name": "Sekurak",
-          "profile": "branzowe",
-          "publisher_group": "Securitum",
-          "original_title": "Niezidentyfikowani atakujący wykradli kod modeli AI od Google (Gemini 4 Hydrogen oraz Gemini 4 Carbon).",
-          "url": "https://sekurak.pl/niezydentyfikowani-atakujacy-wykradli-kod-modeli-ai-od-google-gemini-4-hydrogen-oraz-gemini-4-carbon/"
-        },
-        {
-          "name": "CyberDefence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Kradzież kodu modeli Gemini. Atakujący włamali się do chmury Google'a",
-          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/kradziez-kodu-modeli-gemini-atakujacy-wlamali-sie-do-chmury-googlea"
-        },
-        {
-          "name": "Rzeczpospolita — Ekonomia",
+          "name": "Rzeczpospolita",
           "profile": "dziennik",
           "publisher_group": "Gremi Media",
-          "original_title": "Hakerzy wykradli kod modeli sztucznej inteligencji Google Gemini",
-          "url": "https://cyfrowa.rp.pl/sztuczna-inteligencja/art45696861-hakerzy-wykradli-kod-modeli-sztucznej-inteligencji-google-gemini"
+          "original_title": "Trump po rozmowie z Putinem: Czuję, że chciałby zakończyć wojnę",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45700521-trump-po-rozmowie-z-putinem-czuje-ze-chcialby-zakonczyc-wojne"
         },
         {
-          "name": "PurePC",
-          "profile": "branzowe",
-          "publisher_group": "PurePC",
-          "original_title": "Google potwierdza kradzież kodu Gemini 4 Hydrogen i Carbon. Włamywacz wykorzystał lukę związaną z danymi pracownika",
-          "url": "https://www.purepc.pl/google-kradziez-kodu-gemini-4-hydrogen-gemini-4-carbon-wlamanie"
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Trump rozmawiał z Putinem o wojnie w Ukrainie. „Mam silne przeczucie”",
+          "url": "https://www.gazetaprawna.pl/wiadomosci/swiat/artykuly/11424105,trump-rozmawial-z-putinem-o-wojnie-w-ukrainie.html"
         },
         {
-          "name": "TVN24 — Biznes",
+          "name": "WP Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Wirtualna Polska Holding",
+          "original_title": "Trump rozmawiał z Putinem. Jest komunikat prezydenta USA",
+          "url": "https://wiadomosci.wp.pl/trump-rozmawial-z-putinem-jest-komunikat-prezydenta-usa-7367227386067360a"
+        },
+        {
+          "name": "Polsat News — Świat",
           "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
-          "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekly-kody-wiodacych-modeli-ai-gemini-4-hydrogen-i-gemini-4-carbon-st9410018"
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "\"Chciałby zakończyć wojnę\". Trump po rozmowie z Putinem",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/chcialby-zakonczyc-wojne-trump-po-rozmowie-z-putinem/"
         },
         {
           "name": "Niezależna.pl",
           "profile": "portal",
           "publisher_group": "Słowo Niezależne",
-          "original_title": "Poważny cyberatak na Google’a. Sprawą zajęło się FBI",
-          "url": "https://niezalezna.pl/swiat/powazny-cyberatak-na-google-a-sprawa-zajelo-sie-fbi/587439"
+          "original_title": "„Mam przeczucie, że chce zakończyć wojnę”. Trump poinformował o nowej rozmowie z Putinem",
+          "url": "https://niezalezna.pl/swiat/mam-przeczucie-ze-chce-zakonczyc-wojne-trump-poinformowal-o-nowej-rozmowie-z-putinem/587495"
         },
         {
-          "name": "Business Insider Polska",
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Trump chwali Putina za „silne przeczucie” pokoju. Tymczasem Moskwa bombarduje Ukrainę",
+          "url": "https://www.bankier.pl/wiadomosc/trump-chwali-putina-za-silne-przeczucie-pokoju-tymczasem-moskwa-bombarduje-ukraine-9244651.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Trump rozmawiał z Putinem. \"Mam silne przeczucie, że chciałby zakończyć wojnę\"",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33199012,trump-rozmawial-z-putinem-mam-silne-przeczucie-ze-chcialby.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Onet — Wiadomości",
           "profile": "portal",
           "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Haker włamał się do systemów Google. Wykradł kod modeli sztucznej inteligencji Gemini",
-          "url": "https://businessinsider.com.pl/technologie/nowe-technologie/cyberatak-na-google-hakerzy-ukradli-wazny-kod/34ks783"
+          "original_title": "Donald Trump rozmawiał z Putinem o wojnie w Ukrainie. \"Mam silne przekonanie\"",
+          "url": "https://wiadomosci.onet.pl/swiat/donald-trump-rozmawial-z-wladimirem-putinem-mam-przekonanie-ze-chcialby-zakonczyc/tz2xzzn"
         },
         {
-          "name": "Antyweb",
-          "profile": "branzowe",
-          "publisher_group": "Antyweb",
-          "original_title": "Ktoś postanowił sprawić sobie nietypowy prezent na święta. Google potwierdza włamanie",
-          "url": "https://antyweb.pl/haker-wykradl-kod-modeli-gemini"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "portal",
-          "publisher_group": "PMPG Polskie Media",
-          "original_title": "Cyberatak na Google. Skradziono kod dwóch modeli Al",
-          "url": "https://dorzeczy.pl/swiat/993807/cyberatak-na-google-hakerzy-wykradli-kod-dwoch-modeli-al.html"
-        },
-        {
-          "name": "RMF24 — Świat",
+          "name": "TVN24 — Świat",
           "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Włamanie do Google’a. Wykradziono kody najnowszych modeli AI",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-wlamanie-do-googlea-wykradziono-kody-najnowszych-modeli-ai,nIdn,1032213"
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Trump ma poczucie, że Putin chce zakończyć wojnę. A w Polsce w ciągu dnia dwa alerty o atakach w Ukrainie",
+          "url": "https://tvn24.pl/swiat/donald-trump-rozmawial-z-wladimirem-putinem-mowili-o-pokoju-w-tym-czasie-rosja-zaatakowala-ukraine-st9411203"
         },
         {
-          "name": "Spider's Web",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Spider's Web",
-          "original_title": "Ktoś włamał się do Google'a. Ukradł kod Gemini 4",
-          "url": "https://spidersweb.pl/2026/12/ukradl-kod-gemini-4-google.html"
+          "name": "Interia — Świat",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Trump zdradza szczegóły rozmowy z Putinem. \"Mam silne przeczucie\"",
+          "url": "https://wydarzenia.interia.pl/ukraina-rosja/news-trump-zdradza-szczegoly-rozmowy-z-putinem-mam-silne-przeczuc,nId,23594586"
         }
       ]
     },
     {
       "id": "polska-prokuratura-umorzya-sledztwo-w-sprawie-mieszkania-daniela",
       "category": "Polska",
-      "title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka",
-      "what_happened": "Prokuratura Okręgowa w Warszawie umorzyła śledztwo dotyczące zakupu przez Daniela Obajtka mieszkania na warszawskim Bemowie po cenie niższej od rynkowej. Śledczy badali, czy korzystna transakcja z 2018 r. miała związek ze sponsoringiem Akademii Piłkarskiej Beniaminek Krosno przez Orlen, którym kierował wówczas Obajtek.",
-      "source_count": 11,
-      "publisher_count": 10,
+      "title": "Brak dowodów na łapówkarstwo. Prokuratura kończy sprawę zakupu lokalu Obajtka",
+      "what_happened": "Prokuratura Okręgowa w Warszawie umorzyła śledztwo w sprawie nabycia w 2018 r. poniżej wartości mieszkania przez ówczesnego prezesa zarządu PKN Orlen Daniela Obajtka w zamian za sponsoring - poinformował w środę rzecznik tej prokuratury prok. Piotr Antoni Skiba.",
+      "source_count": 10,
+      "publisher_count": 9,
       "sources": [
-        {
-          "name": "Rzeczpospolita",
-          "profile": "dziennik",
-          "publisher_group": "Gremi Media",
-          "original_title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka",
-          "url": "https://www.rp.pl/prawo-karne/art45699751-prokuratura-umorzyla-sledztwo-w-sprawie-mieszkania-daniela-obajtka"
-        },
         {
           "name": "Dziennik Gazeta Prawna",
           "profile": "dziennik",
           "publisher_group": "Grupa Infor PL",
           "original_title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka. Jest decyzja",
           "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424000,obajtek-zakup-mieszkania-prof-bud-umorzenie-sledztwa.html"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Kapiszon zamiast afery! Prokuratura umarza śledztwo ws. Obajtka. \"To było totalne kłamstwo!\"",
-          "url": "https://niezalezna.pl/polska/kapiszon-zamiast-afery-prokuratura-umarza-sledztwo-ws-obajtka-to-bylo-totalne-klamstwo/587489"
         },
         {
           "name": "WP Wiadomości",
@@ -175,16 +154,23 @@
           "publisher_group": "Grupa RMF",
           "original_title": "Śledztwo ws. mieszkania Daniela Obajtka umorzone. Nie wykazano powiązań",
           "url": "https://www.rmf24.pl/regiony/warszawa/news-sledztwo-ws-mieszkania-daniela-obajtka-umorzone-nie-wykazano,nIdn,1032262"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Śledztwo w sprawie mieszkania Daniela Obajtka umorzone",
+          "url": "https://tvn24.pl/polska/daniel-obajtek-i-sprawa-zakupu-mieszkania-w-warszawie-prokuratura-umorzyla-sledztwo-st9410849"
         }
       ]
     },
     {
       "id": "polska-jest-wyrok-sadu-w-sprawie-wadysawa-teofila-bartoszewskieg",
       "category": "Polska",
-      "title": "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych. Sąd apelacyjny podjął decyzję",
-      "what_happened": "Sąd Apelacyjny w Warszawie w środę w większości utrzymał w mocy wyrok, na podstawie którego wiceszef MSZ Władysław Teofil Bartoszewski ma zapłacić Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie kilkanaście milionów złotych wraz z odsetkami.",
-      "source_count": 11,
-      "publisher_count": 9,
+      "title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+      "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie. W związku z wyrokiem premier tego samego dnia przyjął dymisję Bartoszewskiego z funkcji wiceministra spraw zagranicznych.",
+      "source_count": 10,
+      "publisher_count": 8,
       "sources": [
         {
           "name": "Puls Biznesu",
@@ -208,25 +194,11 @@
           "url": "https://www.bankier.pl/wiadomosc/apelacja-bartoszewskiego-odrzucona-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-9244532.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
-          "name": "WP Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "13 mln zł do oddania. Sprawdziliśmy oświadczenie majątkowe Bartoszewskiego",
-          "url": "https://wiadomosci.wp.pl/dymisja-w-rzadzie-skad-bartoszewski-wezmie-13-milionow-7367199270955424a"
-        },
-        {
           "name": "Niezależna.pl",
           "profile": "portal",
           "publisher_group": "Słowo Niezależne",
           "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
           "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
-        },
-        {
-          "name": "Interia — Biznes",
-          "profile": "portal",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Małe oszczędności i drogi zegarek. Oświadczenie majątkowe Bartoszewskiego",
-          "url": "https://biznes.interia.pl/polityka/news-skromne-oszczednosci-i-drogi-zegarek-oto-majatek-bartoszewsk,nId,23594475"
         },
         {
           "name": "Do Rzeczy",
@@ -262,6 +234,138 @@
           "publisher_group": "Warner Bros. Discovery",
           "original_title": "Sąd zdecydował w sprawie Bartoszewskiego",
           "url": "https://tvn24.pl/polska/dymisja-wiceszefa-msz-przyjeta-przez-premiera-donalda-tuska-st9410512"
+        },
+        {
+          "name": "Interia — Kraj",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Władysław Teofil Bartoszewski traci stanowisko. Premier przyjął dymisję",
+          "url": "https://wydarzenia.interia.pl/kraj/news-wladyslaw-teofil-bartoszewski-traci-stanowisko-premier-przyj,nId,23594439"
+        }
+      ]
+    },
+    {
+      "id": "tech-hakerzy-wykradli-kod-modeli-sztucznej-inteligencji-google-g",
+      "category": "Tech",
+      "title": "Hakerzy wykradli kod modeli sztucznej inteligencji Google Gemini",
+      "what_happened": "Koncern Google potwierdził, że padł ofiarą cyberataku, w wyniku którego przestępcy zdobyli kopie kodu dwóch modeli AI z rodziny Gemini: 4 Hydrogen i 4 Carbon.",
+      "source_count": 8,
+      "publisher_count": 8,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Ekonomia",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Hakerzy wykradli kod modeli sztucznej inteligencji Google Gemini",
+          "url": "https://cyfrowa.rp.pl/sztuczna-inteligencja/art45696861-hakerzy-wykradli-kod-modeli-sztucznej-inteligencji-google-gemini"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Cyberatak na Google. Wyciekły kody wiodących modeli AI",
+          "url": "https://tvn24.pl/biznes/tech/cyberatak-na-google-wyciekly-kody-wiodacych-modeli-ai-gemini-4-hydrogen-i-gemini-4-carbon-st9410018"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Poważny cyberatak na Google’a. Sprawą zajęło się FBI",
+          "url": "https://niezalezna.pl/swiat/powazny-cyberatak-na-google-a-sprawa-zajelo-sie-fbi/587439"
+        },
+        {
+          "name": "Antyweb",
+          "profile": "branzowe",
+          "publisher_group": "Antyweb",
+          "original_title": "Ktoś postanowił sprawić sobie nietypowy prezent na święta. Google potwierdza włamanie",
+          "url": "https://antyweb.pl/haker-wykradl-kod-modeli-gemini"
+        },
+        {
+          "name": "Euronews PL",
+          "profile": "nadawca",
+          "publisher_group": "Euronews",
+          "original_title": "Google: haker ukradł kod dwóch modeli AI Gemini 4. Firma współpracuje z organami ścigania",
+          "url": "https://pl.euronews.com/2026/12/30/google-haker-ukradl-kod-dwoch-modeli-ai-gemini-4-firma-wspolpracuje-z-organami-scigania"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Cyberatak na Google. Skradziono kod dwóch modeli Al",
+          "url": "https://dorzeczy.pl/swiat/993807/cyberatak-na-google-hakerzy-wykradli-kod-dwoch-modeli-al.html"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Włamanie do Google’a. Wykradziono kody najnowszych modeli AI",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-wlamanie-do-googlea-wykradziono-kody-najnowszych-modeli-ai,nIdn,1032213"
+        },
+        {
+          "name": "Spider's Web",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Spider's Web",
+          "original_title": "Ktoś włamał się do Google'a. Ukradł kod Gemini 4",
+          "url": "https://spidersweb.pl/2026/12/ukradl-kod-gemini-4-google.html"
+        }
+      ]
+    },
+    {
+      "id": "polska-putin-nie-chce-polski-przy-stole-rozmow-o-ukrainie-ft-uja",
+      "category": "Polska",
+      "title": "Putin nie chce Polski przy stole rozmów o Ukrainie. „FT” ujawnia jego stanowisko",
+      "what_happened": "Władimir Putin dopuszcza rozmowy o wojnie w Ukrainie i bezpieczeństwie Europy z udziałem doradców Wielkiej Brytanii, Francji i Niemiec – podaje „Financial Times”. Europejczycy chcą jednak, by przy stole znaleźli się także przedstawiciele Polski, Włoch, UE i NATO. Nie ma również zgody co do miejsca spotkania.",
+      "source_count": 7,
+      "publisher_count": 7,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Putin nie chce Polski przy stole rozmów o Ukrainie. „FT” ujawnia jego stanowisko",
+          "url": "https://www.rp.pl/polityka/art45699411-putin-nie-chce-polski-przy-stole-rozmow-o-ukrainie-ft-ujawnia-jego-stanowisko"
+        },
+        {
+          "name": "Polsat News — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Rozmowy z Rosją w martwym punkcie. Media: Sprzeciw Kremla wobec Polski",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/rozmowy-z-rosja-w-martwym-punkcie-media-sprzeciw-kremla-wobec-polski/"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Putin nie chce Polski przy stole negocjacyjnym. Spór dzieli Europę i NATO",
+          "url": "https://businessinsider.com.pl/polityka/putin-nie-chce-polski-przy-stole-negocjacyjnym-spor-dzieli-europe-i-nato/c40leb1"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Putin blokuje udział Polski w rozmowach. Tusk ostrzega liderów NATO",
+          "url": "https://www.bankier.pl/wiadomosc/putin-blokuje-udzial-polski-w-rozmowach-tusk-ostrzega-liderow-nato-9244587.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Kreml nie chce przy stole Polski. Rozmowy o pokoju z Ukrainą utknęły w martwym punkcie",
+          "url": "https://niezalezna.pl/polska/kreml-nie-chce-przy-stole-polski-rozmowy-o-pokoju-z-ukraina-utknely-w-martwym-punkcie/587487"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Wirtualna Polska Holding",
+          "original_title": "Putin mówi \"nie\". Nie chce Polski przy stole negocjacyjnym ws. Ukrainy",
+          "url": "https://wiadomosci.wp.pl/putin-mowi-nie-nie-chce-polski-przy-stole-negocjacyjnym-ws-ukrainy-7367212447566304a"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "\"FT\": Rosja stawia warunek. Nie chce Polski przy rozmowach ws. Ukrainy",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198705,ft-rosja-stawia-warunek-nie-chce-polski-przy-rozmowach-ws.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         }
       ]
     },
@@ -332,65 +436,6 @@
       ]
     },
     {
-      "id": "polska-putin-nie-chce-polski-przy-stole-negocjacyjnym-spor-dziel",
-      "category": "Polska",
-      "title": "Putin blokuje udział Polski w rozmowach. Tusk ostrzega liderów NATO",
-      "what_happened": "Starania państw i instytucji europejskich, dotyczące włączenia się w proces pokojowy ws. Ukrainy, utknęły w martwym punkcie m.in. z powodu sprzeciwu Rosji, by w rozmowach doradców ds. bezpieczeństwa uczestniczyli przedstawiciele Polski i Włoch – poinformował w środę „Financial Times”, powołując się na własne źródła.",
-      "source_count": 7,
-      "publisher_count": 7,
-      "sources": [
-        {
-          "name": "Business Insider Polska",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Putin nie chce Polski przy stole negocjacyjnym. Spór dzieli Europę i NATO",
-          "url": "https://businessinsider.com.pl/polityka/putin-nie-chce-polski-przy-stole-negocjacyjnym-spor-dzieli-europe-i-nato/c40leb1"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Putin blokuje udział Polski w rozmowach. Tusk ostrzega liderów NATO",
-          "url": "https://www.bankier.pl/wiadomosc/putin-blokuje-udzial-polski-w-rozmowach-tusk-ostrzega-liderow-nato-9244587.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Kreml nie chce przy stole Polski. Rozmowy o pokoju z Ukrainą utknęły w martwym punkcie",
-          "url": "https://niezalezna.pl/polska/kreml-nie-chce-przy-stole-polski-rozmowy-o-pokoju-z-ukraina-utknely-w-martwym-punkcie/587487"
-        },
-        {
-          "name": "WP Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "Putin mówi \"nie\". Nie chce Polski przy stole negocjacyjnym ws. Ukrainy",
-          "url": "https://wiadomosci.wp.pl/putin-mowi-nie-nie-chce-polski-przy-stole-negocjacyjnym-ws-ukrainy-7367212447566304a"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Grupa Agora",
-          "original_title": "\"FT\": Rosja stawia warunek. Nie chce Polski przy rozmowach ws. Ukrainy",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198705,ft-rosja-stawia-warunek-nie-chce-polski-przy-rozmowach-ws.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "portal",
-          "publisher_group": "PMPG Polskie Media",
-          "original_title": "Putin nie chce, aby Polska uczestniczyła w negocjacjach pokojowych",
-          "url": "https://dorzeczy.pl/opinie/994134/putin-nie-chce-polski-przy-stole-rozmow-o-ukrainie.html"
-        },
-        {
-          "name": "RMF24 — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Rosja nie chce Polski i Włoch przy stole negocjacyjnym. Sprzeciw Putina",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-rosja-nie-chce-polski-i-wloch-przy-stole-negocjacyjnym-sprze,nIdn,1032261"
-        }
-      ]
-    },
-    {
       "id": "gospodarka-nie-wydali-telefonow-na-czas-wasciciel-rtv-euro-agd-d",
       "category": "Gospodarka",
       "title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
@@ -443,168 +488,137 @@
       ]
     },
     {
-      "id": "gospodarka-podwyzki-w-biedronce-od-1-stycznia-2027-roku-zmiany-o",
+      "id": "gospodarka-rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-ce",
       "category": "Gospodarka",
-      "title": "Podwyżki w Biedronce od 1 stycznia 2027 roku. Zmiany obejmą blisko 90 tys. osób",
-      "what_happened": "Biedronka poinformowała, że w 2027 roku wyda 381 mln zł na podwyżki dla pracowników oraz zmiany w obowiązującym systemie premiowym.",
+      "title": "PSE: Rekord farm wiatrowych. Zasiliły ponad połowę Polski",
+      "what_happened": "Farmy wiatrowe w Polsce osiągnęły w nocy z 28 na 29 grudnia 2026 r. najwyższą dotychczas moc, 9366 MW – przekazały Polskie Sieci Elektroenergetyczne (PSE). Wynik jest o ok. 200 MW wyższy od poprzedniego szczytu z 8 grudnia.",
       "source_count": 5,
       "publisher_count": 5,
       "sources": [
         {
+          "name": "Puls Biznesu",
+          "profile": "dziennik",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
+          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
+        },
+        {
+          "name": "Energetyka24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Rekord w systemie elektroenergetycznym. Produkcja z farm wiatrowych z nowym wynikiem",
+          "url": "https://energetyka24.com/energetyka/oze/rekord-w-systemie-elektroenergetycznym-produkcja-z-farm-wiatrowych-z-nowym-wynikiem"
+        },
+        {
           "name": "Dziennik Gazeta Prawna",
           "profile": "dziennik",
           "publisher_group": "Grupa Infor PL",
-          "original_title": "Podwyżki w Biedronce od 1 stycznia 2027 roku. Zmiany obejmą blisko 90 tys. osób",
-          "url": "https://www.gazetaprawna.pl/biznes/artykuly/11423915,biedronka-zmiany-wynagrodzenia-premie-2027.html"
+          "original_title": "PSE: Rekord farm wiatrowych. Zasiliły ponad połowę Polski",
+          "url": "https://biznesiklimat.gazetaprawna.pl/energetyka-i-przemysl/artykuly/11424066,pse-rekord-farm-wiatrowych-zasilily-ponad-polowe-polski.html"
         },
         {
-          "name": "Business Insider Polska",
+          "name": "Interia — Biznes",
           "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Biedronka podnosi pensje. Tyle zarobią kasjerzy i magazynierzy",
-          "url": "https://businessinsider.com.pl/finanse/handel/podwyzki-w-biedronce-od-stycznia-2027-nawet-750-zl-premii/g7gpy58"
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
+          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
         },
         {
           "name": "TVN24 — Biznes",
           "profile": "nadawca",
           "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Biedronka i Lidl szykują podwyżki od 2027 roku. Setki milionów złotych na zmiany",
-          "url": "https://tvn24.pl/biznes/z-kraju/podwyzki-w-biedronce-i-lidlu-od-2027-roku-ile-zarobia-pracownicy-st9411086"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Nowe zasady premiowania w Biedronce. Pracownicy zyskają do 750 zł",
-          "url": "https://www.bankier.pl/wiadomosc/nowe-zasady-premiowania-w-biedronce-pracownicy-zyskaja-do-750-zl-9244559.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "portal",
-          "publisher_group": "PMPG Polskie Media",
-          "original_title": "Biedronka podnosi pensje pracowników. Nowe stawki od 1 stycznia",
-          "url": "https://dorzeczy.pl/ekonomia/994077/biedronka-wyda-381-mln-zl-na-podwyzki-i-premie-dla-pracownikow.html"
+          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
+          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
         }
       ]
     },
     {
-      "id": "swiat-rosnie-liczba-ofiar-wybuchu-w-niemczech-suzby-mog-zostac-w",
+      "id": "swiat-tysiace-zonierzy-ma-trafic-do-krolewca-genera-nato-ocenia",
       "category": "Świat",
-      "title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
-      "what_happened": "Do ośmiu wzrosła liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen w zachodnich Niemczech - podaje Reuters, powołując się na niemiecką straż pożarną. Możliwe, że kolejne osoby znajdują się jeszcze pod gruzami. Ratownicy kontynuują działania.",
+      "title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
+      "what_happened": "Rosja zamierza zwiększyć liczebność swoich wojsk w obwodzie królewieckim o kilka tysięcy żołnierzy, odbudowując stacjonujące tam siły do poziomu około 10 tys. wojskowych. Taką ocenę przedstawił w opublikowanym w środę wywiadzie dla litewskiego portalu 15min dyrektor generalny Międzynarodowego Sztabu Wojskowego NATO gen. Remigijus Baltrėnas.",
       "source_count": 5,
       "publisher_count": 5,
       "sources": [
         {
-          "name": "TVN24 — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Rośnie liczba ofiar wybuchu w Niemczech. Służby: mógł zostać wywołany celowo",
-          "url": "https://tvn24.pl/swiat/niemcy-wybuch-w-leverkusen-mogl-zostac-wywolany-celowo-st9409969"
+          "name": "Defence24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
+          "url": "https://defence24.pl/polityka-obronna/tysiace-zolnierzy-ma-trafic-do-krolewca-general-nato-ocenia-plany-moskwy"
+        },
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Przy granicy z Polską mają się pojawić tysiące nowych rosyjskich żołnierzy",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45698541-przy-granicy-z-polska-maja-sie-pojawic-tysiace-nowych-rosyjskich-zolnierzy"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
           "profile": "portal",
           "publisher_group": "Grupa Agora",
-          "original_title": "Osiem ofiar pod gruzami domu w Leverkusen. Śledczy sprawdzają, czy motywem była zazdrość",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198134,piata-ofiara-pod-gruzami-domu-w-leverkusen-sledczy-sprawdzaja.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+          "original_title": "Generał NATO: Rosja odbuduje swoje siły w obwodzie królewieckim",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198714,general-nato-rosja-odbuduje-swoje-sily-w-obwodzie-krolewieckim.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
           "name": "Onet — Świat",
           "profile": "portal",
           "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Rośnie liczba ofiar po katastrofie budowlanej w Niemczech. Służby wciąż są na miejscu",
-          "url": "https://wiadomosci.onet.pl/swiat/katastrofa-budowlana-w-leverkusen-rosnie-liczba-ofiar/tsf9zx5"
-        },
-        {
-          "name": "Deutsche Welle",
-          "profile": "nadawca",
-          "publisher_group": "Deutsche Welle (ARD)",
-          "original_title": "Zawalony dom w Leverkusen. Liczba ofiar wzrosła do ośmiu",
-          "url": "https://www.dw.com/pl/zawalony-dom-w-leverkusen-liczba-ofiar-wzrosła-do-ośmiu/a-80320659?maca=pol-rss-pol-all-1492-rdf"
-        },
-        {
-          "name": "Interia — Świat",
-          "profile": "portal",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Nowe informacje ws. zawalenia budynku w Niemczech. Wzrosła liczba ofiar",
-          "url": "https://wydarzenia.interia.pl/zagranica/news-nowe-informacje-ws-zawalenia-budynku-w-niemczech-wzrosla-lic,nId,23594436"
-        }
-      ]
-    },
-    {
-      "id": "swiat-rozbiezne-relacje-z-posiedzenia-rzadu-chodzi-o-amerykanska",
-      "category": "Świat",
-      "title": "Rozbieżne relacje z posiedzenia rządu. Chodzi o amerykańską bazę w Polsce",
-      "what_happened": "O wymianie zdań na posiedzeniu rządu ws. kosztów amerykańskiej bazy w Polsce mówił sam Radosław Sikorski. Teraz rzecznik zaprzecza, żeby temat w ogóle padł podczas obrad. - Dziś rzecznik rządu Premiera Donalda Tuska, powołując się na szczegółową analizę zapisu obrad, stwierdził, że temat ten w ogóle się nie pojawił - zauważył szef BBN Bartosz Grodecki.",
-      "source_count": 5,
-      "publisher_count": 5,
-      "sources": [
-        {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Rozbieżne relacje z posiedzenia rządu. Chodzi o amerykańską bazę w Polsce",
-          "url": "https://niezalezna.pl/polska/rozbiezne-relacje-z-posiedzenia-rzadu-chodzi-o-amerykanska-baze-w-polsce/587448"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Grupa Agora",
-          "original_title": "Szłapka: Na posiedzeniu rządu nie było rozmowy o bazie wojsk USA. Sikorski mówił inaczej",
-          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198144,szlapka-na-posiedzeniu-rzadu-nie-bylo-rozmowy-o-bazie-wojsk.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "Polsat News — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "\"Rozbieżne relacje\". Szef BBN komentuje słowa Sikorskiego",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-29/rozbiezne-relacje-szef-bbn-komentuje-slowa-sikorskiego/"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Sikorski przeciwny stałej bazie USA? Szłapka: tego tematu nie było na posiedzeniu",
-          "url": "https://tvn24.pl/polska/adam-szlapka-o-kulisach-posiedzenia-rzadu-nie-bylo-tego-tematu-st9410173"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "portal",
-          "publisher_group": "PMPG Polskie Media",
-          "original_title": "Szef BBN reaguje na słowa Sikorskiego. Chce poznać zapis posiedzenia rządu",
-          "url": "https://dorzeczy.pl/opinie/993915/sikorski-mowi-jedno-rzecznik-rzadu-drugie-szef-bbn-domaga-sie-wyjasnien.html"
-        }
-      ]
-    },
-    {
-      "id": "tech-stan-wyjatkowy-w-wyoming-powodem-seria-cyberatakow",
-      "category": "Tech",
-      "title": "Stan wyjątkowy w Wyoming. Powodem seria cyberataków",
-      "what_happened": "Władze amerykańskiego stanu Wyoming wprowadziły stan wyjątkowy w związku z serią cyberataków na infrastrukturę informatyczną administracji publicznej. Część usług elektronicznych pozostaje niedostępna, a hakerzy wykradli dane osobowe. W działania na rzecz usunięcia skutków incydentów zaangażowano Gwardię Narodową.",
-      "source_count": 3,
-      "publisher_count": 3,
-      "sources": [
-        {
-          "name": "CyberDefence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Stan wyjątkowy w Wyoming. Powodem seria cyberataków",
-          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/cyberataki/stan-wyjatkowy-w-wyoming-powodem-seria-cyberatakow"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Stan wyjątkowy i gwardia narodowa. Reakcja amerykańskiego gubernatora na cyberatak",
-          "url": "https://tvn24.pl/biznes/tech/usa-cyberataki-na-agencje-rzadowe-gubernator-wyoming-mark-gordon-wprowadza-stan-wyjatkowy-st9410095"
+          "original_title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
+          "url": "https://wiadomosci.onet.pl/swiat/obwod-krolewiecki-na-celowniku-putina-moskwa-zwiekszy-liczbe-zolnierzy/tj8ns0l"
         },
         {
           "name": "RMF24 — Świat",
           "profile": "nadawca",
           "publisher_group": "Grupa RMF",
-          "original_title": "Cyberataki sparaliżowały systemy Wyoming. Gubernator mobilizuje Gwardię Narodową",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-cyberataki-sparalizowaly-systemy-wyoming-gubernator-mobilizu,nIdn,1032169"
+          "original_title": "Putin wyśle tysiące żołnierzy do Królewca? Generał NATO mówi, jaki jest cel",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-putin-wysle-tysiace-zolnierzy-do-krolewca-general-nato-mowi-,nIdn,1032225"
+        }
+      ]
+    },
+    {
+      "id": "swiat-ukraincy-dotarli-do-granicy-z-rosja-odbili-trzy-wsie-ujawn",
+      "category": "Świat",
+      "title": "Ukraińcy dotarli do granicy z Rosją. Wojsko informuje o odbiciu kolejnych terenów",
+      "what_happened": "Korpus „Chartia” Gwardii Narodowej Ukrainy odbił ponad siedem kilometrów kwadratowych zajętych przez Rosjan terenów obwodu charkowskiego i dotarł do granicy państwowej – poinformowała w środę służba prasowa jednostki agencję Interfax-Ukraina. Działania przeprowadzono w ramach operacji o kryptonimie „Stychija”.",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Ukraińcy dotarli do granicy z Rosją, odbili trzy wsie. Ujawnili, kto brał udział w szturmie",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45699581-ukraincy-dotarli-do-granicy-z-rosja-odbili-trzy-wsie-ujawnili-kto-bral-udzial-w-szturmie"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Ukraińcy dotarli do granicy z Rosją. Wojsko informuje o odbiciu kolejnych terenów",
+          "url": "https://www.bankier.pl/wiadomosc/ukraincy-dotarli-do-granicy-z-rosja-wojsko-informuje-o-odbiciu-kolejnych-terenow-9244593.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Wirtualna Polska Holding",
+          "original_title": "Sukces ukraińskiej armii. Wyzwoliła trzy strategiczne miejscowości",
+          "url": "https://wiadomosci.wp.pl/sukces-ukrainskiej-armii-wyzwolila-trzy-strategiczne-miejscowosci-7367238091287008a"
+        },
+        {
+          "name": "Onet — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Sukces Ukrainy na froncie. Wyzwolono siedem kilometrów obwodu charkowskiego",
+          "url": "https://wiadomosci.onet.pl/swiat/korpus-chartia-dociera-do-granicy-ukraina-odzyskuje-wsie-w-obwodzie-charkowskim/c4vh2x4"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Ukraińska operacja „Stychija”. Skutecznie udaremniono natarcie Rosjan",
+          "url": "https://tvn24.pl/swiat/wojna-w-ukrainie-wyzwolone-siedem-kilometrow-obwodu-charkowskiego-wojsko-dotarlo-do-granicy-panstwowej-z-rosja-st9410823"
         }
       ]
     }
@@ -731,6 +745,14 @@
       "url": "https://www.dw.com/pl"
     },
     {
+      "name": "Euronews PL",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Euronews",
+      "url": "https://pl.euronews.com"
+    },
+    {
       "name": "Interia — Świat",
       "category": "Świat",
       "profile": "portal",
@@ -761,6 +783,14 @@
       "tier": 2,
       "publisher_group": "Grupa RMF",
       "url": "https://www.rmf24.pl"
+    },
+    {
+      "name": "Rzeczpospolita — Świat",
+      "category": "Świat",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.rp.pl"
     },
     {
       "name": "TVN24 — Świat",

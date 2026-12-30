@@ -1,4 +1,4 @@
-# Lista 45 polskich kanałów RSS monitorowanych przez Sedno.
+# Lista 47 polskich kanałów RSS monitorowanych przez Sedno.
 # Dozwolone kategorie: Polska, Świat, Gospodarka, Tech
 # Dozwolone profile (obiektywny typ medium, bez etykiet politycznych):
 #   dziennik, nadawca, portal, branzowe
@@ -14,7 +14,7 @@
 #   fallback_rss_url: "https://..." (opcjonalny adres zapasowy używany przy błędzie głównego RSS)
 
 sources:
-  # --- Polska (11) ---
+  # --- Polska (13) ---
   - name: "Rzeczpospolita"
     category: "Polska"
     profile: "dziennik"
@@ -107,7 +107,21 @@ sources:
     publisher_group: "Polska Agencja Prasowa"
     rss_url: "https://samorzad.pap.pl/rss.xml"
 
-  # --- Świat (9) ---
+  # --- Świat (11) ---
+  - name: "Rzeczpospolita — Świat"
+    category: "Świat"
+    profile: "dziennik"
+    tier: 1
+    publisher_group: "Gremi Media"
+    rss_url: "https://www.rp.pl/rss/141-swiat"
+
+  - name: "Euronews PL"
+    category: "Świat"
+    profile: "nadawca"
+    tier: 2
+    publisher_group: "Euronews"
+    rss_url: "https://pl.euronews.com/rss"
+
   - name: "Deutsche Welle"
     category: "Świat"
     profile: "nadawca"
@@ -257,7 +271,7 @@ sources:
     publisher_group: "Fratria"
     rss_url: "https://wpolityce.pl/rss/gospodarka.xml"
 
-  # --- Tech (9) ---
+  # --- Tech (11) ---
   - name: "Nauka w Polsce"
     category: "Tech"
     profile: "branzowe"

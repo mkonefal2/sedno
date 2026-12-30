@@ -32,6 +32,7 @@ from config import (
     ARCHIVE_RETENTION_DAYS,
     CARD_NEAR_DUPLICATE_THRESHOLD,
     CATEGORIES_ORDER,
+    CONCRETE_ACTION_PATTERNS,
     DEFAULT_OUTPUT_PATH,
     HTTP_HEADERS,
     HTTP_MAX_REDIRECTS,
@@ -53,6 +54,8 @@ from config import (
     STATE_REPEAT_SIMILARITY_THRESHOLD,
     TIER1_MIN_AVAILABILITY,
     TIMEZONE,
+    VERBAL_DISPUTE_PATTERNS,
+    VERBAL_DISPUTE_PENALTY_FACTOR,
 )
 from models import (
     ArticleCluster,
@@ -145,15 +148,19 @@ _WORLD_CATEGORY_RE = re.compile(
     r"kub[aęy]|hawan\w*|chin\w*|pekin\w*|rosj\w*|moskw\w*|"
     r"ukrain\w*|kij[oó]w\w*|izrael\w*|iran\w*|gaz[aęy]|"
     r"bliski\w*\s+wsch[oó]d|tajwan\w*|korea\s+północn\w*|"
-    r"wenezuel\w*|nato|kreml\w*"
+    r"wenezuel\w*|nato|kreml\w*|"
+    r"ue|unii\s+europejskiej|bruksel\w*|niemc\w*|niemieck\w*|"
+    r"francj\w*|paryż\w*|londyn\w*|wielk\w*\s+brytani\w*|onz"
     r")\b",
     flags=re.IGNORECASE,
 )
 _POLAND_ANCHOR_RE = re.compile(
     r"\b(?:"
-    r"polsk\w*|warszaw\w*|sejm\w*|senat\w*|rząd\w*\s+tuska|tusk\w*|"
+    r"pols[ck]\w*|warszaw\w*|sejm\w*|senat\w*|rząd\w*\s+tuska|tusk\w*|"
     r"nawrock\w*|trzaskowsk\w*|kaczyńsk\w*|pis|konfederacj\w*|"
-    r"msz|mon|nbp|uokik|tk|trybunał\w*"
+    r"msz|mon|nbp|uokik|tk|trybunał\w*|"
+    r"kprm|posiedzeni\w*\s+rządu|rzecznik\w*\s+rządu|premier\w*|"
+    r"sikorsk\w*|kosiniak\w*|mentzen\w*|bbn|mswia|cbśp|abw|skw"
     r")\b",
     flags=re.IGNORECASE,
 )
@@ -184,6 +191,12 @@ _NEGATIVE_TITLE_RES = tuple(
 )
 _NEGATIVE_LEAD_RES = tuple(
     re.compile(pattern, flags=re.IGNORECASE) for pattern in NEGATIVE_LEAD_PATTERNS
+)
+_VERBAL_DISPUTE_RES = tuple(
+    re.compile(pattern, flags=re.IGNORECASE) for pattern in VERBAL_DISPUTE_PATTERNS
+)
+_CONCRETE_ACTION_RES = tuple(
+    re.compile(pattern, flags=re.IGNORECASE) for pattern in CONCRETE_ACTION_PATTERNS
 )
 _NEGATIVE_URL_SEGMENTS_LOWER = tuple(seg.lower() for seg in NEGATIVE_URL_SEGMENTS)
 
@@ -1175,15 +1188,58 @@ def _compute_repeated_cluster_ids(
     return repeated_ids
 
 
+def is_verbal_dispute_cluster(cluster: ArticleCluster) -> bool:
+    """Wykrywa klastry będące czystą wymianą słów bez twardej decyzji lub działania."""
+    articles = cluster.articles
+    n = len(articles)
+    if n == 0:
+        return False
+
+    concrete_hits = sum(
+        1
+        for a in articles
+        if any(
+            r.search(t)
+            for t in (a.cleaned_title, a.original_title)
+            for r in _CONCRETE_ACTION_RES
+        )
+    )
+    if (n >= 3 and concrete_hits >= 2) or (n < 3 and concrete_hits >= 0.4 * n):
+        return False
+
+    if n == 1:
+        a = articles[0]
+        return any(
+            r.search(t)
+            for t in (a.cleaned_title, a.original_title)
+            for r in _VERBAL_DISPUTE_RES
+        )
+
+    verbal_hits = sum(
+        1
+        for a in articles
+        if any(
+            r.search(t)
+            for t in (a.cleaned_title, a.original_title, a.cleaned_lead[:160])
+            for r in _VERBAL_DISPUTE_RES
+        )
+    )
+    return verbal_hits >= 2 and verbal_hits >= 0.4 * n
+
+
 def _cluster_sort_key(
     cluster: ArticleCluster,
     repeated_ids: set[int],
     repeat_penalty: float,
+    verbal_dispute_ids: Optional[set[int]] = None,
+    verbal_dispute_penalty: float = VERBAL_DISPUTE_PENALTY_FACTOR,
 ) -> tuple[float, float, int]:
-    """Klucz sortowania Toru 1: waga grup wydawniczych (z karą za powtórkę), potem świeżość."""
+    """Klucz sortowania Toru 1: waga grup wydawniczych (z karą za powtórkę i spór słowny), potem świeżość."""
     score = cluster.weighted_score
     if id(cluster) in repeated_ids:
         score *= repeat_penalty
+    if verbal_dispute_ids and id(cluster) in verbal_dispute_ids:
+        score *= verbal_dispute_penalty
     return (
         -score,
         -cluster.newest_published_at.timestamp(),
@@ -1199,14 +1255,25 @@ def select_news_clusters(
     max_single_source_tier: int = MAX_SINGLE_SOURCE_TIER,
     prev_state: Optional[EditionState] = None,
     repeat_penalty: float = REPEAT_PENALTY_FACTOR,
+    verbal_dispute_penalty: float = VERBAL_DISPUTE_PENALTY_FACTOR,
     near_duplicate_threshold: float = CARD_NEAR_DUPLICATE_THRESHOLD,
 ) -> list[ArticleCluster]:
-    """Tor 1: do 12 kart z min. 2/kat., max 4/kat., karą za powtórki i blokadą near-duplikatów."""
+    """Wybiera do `max_cards` kart z gwarancją `min_per_category`, limitem `max_per_category`,
+    miękką karą za powtórki i spory słowne oraz blokadą near-duplikatów."""
     repeated_ids = _compute_repeated_cluster_ids(clusters, prev_state)
+    verbal_dispute_ids = {
+        id(c) for c in clusters if is_verbal_dispute_cluster(c)
+    }
     fingerprints = {id(c): _cluster_fingerprint(c) for c in clusters}
 
     def _sort_key(cluster: ArticleCluster) -> tuple[float, float, int]:
-        return _cluster_sort_key(cluster, repeated_ids, repeat_penalty)
+        return _cluster_sort_key(
+            cluster,
+            repeated_ids,
+            repeat_penalty,
+            verbal_dispute_ids=verbal_dispute_ids,
+            verbal_dispute_penalty=verbal_dispute_penalty,
+        )
 
     selected: list[ArticleCluster] = []
     selected_ids: set[int] = set()
@@ -1337,6 +1404,7 @@ def build_edition_with_stats(
     lookback_hours: int = LOOKBACK_HOURS,
     prev_state: Optional[EditionState] = None,
     repeat_penalty: float = REPEAT_PENALTY_FACTOR,
+    verbal_dispute_penalty: float = VERBAL_DISPUTE_PENALTY_FACTOR,
     now: Optional[datetime] = None,
     total_feeds: int = 0,
     ok_feeds: int = 0,
@@ -1373,6 +1441,7 @@ def build_edition_with_stats(
         max_per_category=max_per_category,
         prev_state=prev_state,
         repeat_penalty=repeat_penalty,
+        verbal_dispute_penalty=verbal_dispute_penalty,
     )
 
     repeated_ids = _compute_repeated_cluster_ids(chosen_clusters, prev_state)

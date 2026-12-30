@@ -17,13 +17,14 @@ STATE_REPEAT_SIMILARITY_THRESHOLD = float(
 )
 MAX_CARDS = 10
 NEWS_MAX_CARDS = 10
-MIN_CARDS_PER_CATEGORY = 2
+MIN_CARDS_PER_CATEGORY = 1
 MAX_CARDS_PER_CATEGORY = 4
 MAX_SINGLE_SOURCE_TIER = 2
 NEXT_EDITION_HOUR = 7
 
 ARCHIVE_RETENTION_DAYS = 30
 REPEAT_PENALTY_FACTOR = 0.45
+VERBAL_DISPUTE_PENALTY_FACTOR = float(os.getenv("SEDNO_VERBAL_PENALTY", "0.65"))
 TIER1_MIN_AVAILABILITY = 0.75
 QUALITY_MIN_CARDS = 6
 
@@ -186,6 +187,31 @@ NEGATIVE_LEAD_PATTERNS: tuple[str, ...] = (
     r"\b(?:artykuł|materiał)\s+sponsorowan\w*\b",
     r"\bobwieszczeni\w*\s+ministra\s+energii\b.*\bcen\w*\s+maksymaln\w*\s+paliw\b",
     r"\bcen\w*\s+maksymaln\w*\s+paliw\b.*\b(?:benzyny|diesla|oleju\s+napędowego)\b",
+)
+
+# Sygnały sporów słownych („kto co powiedział”) — miękka kara rankingowa, nie twardy ban.
+VERBAL_DISPUTE_PATTERNS: tuple[str, ...] = (
+    r"\brozbieżn\w*\s+relacj\w*\b",
+    r"\breaguj\w*\s+na\s+słowa\b",
+    r"\bkomentuj\w*\s+słowa\b",
+    r"\bodpowiad\w*\s+na\s+(?:słowa|zarzuty|atak)\b",
+    r"\b(?:ostre|mocne)\s+słowa\b",
+    r"\bspór\s+o\s+słowa\b",
+    r"\bwymian\w*\s+(?:zdań|ciosów)\b",
+    r"\b(?:mówi\s+jedno|zaprzecza,?\s+żeby|twierdzi\s+inaczej)\b",
+    r"\b(?:uderza|atakuje)\s+w\s+(?:rząd|premiera|prezydenta|opozycję|tuska|kaczyńskiego|mentzena)\b",
+    r"\bujawnia\s+kulisy\b",
+    r"\b(?:domaga\s+się\s+wyjaśnień|żąda\s+przeprosin)\b",
+)
+
+# Twarde fakty / decyzje chroniące klaster przed miękką karą za spory słowne.
+CONCRETE_ACTION_PATTERNS: tuple[str, ...] = (
+    r"\b(?:ustaw\w*|nowelizacj\w*|wyrok\w*|umorzy\w*|umorzeni\w*|dymisj\w*|"
+    r"zdymisjonowan\w*|odwołan\w*|stracił\s+stanowisk\w*|ukar\w*|uokik|"
+    r"prokuratur\w*|areszt\w*|cyberatak\w*|wyciek\w*\s+danych|stan\s+wyjątkow\w*|"
+    r"podwyżk\w*|obniżk\w*|stopy?\s+procentow\w*|inflacj\w*|budżet\w*|sankcj\w*|"
+    r"rozejm\w*|negocjacj\w*|traktat\w*|atak\w*\s+rakietow\w*|szczepionk\w*|"
+    r"badani\w*\s+kliniczn\w*)\b",
 )
 
 # Podstawowa lista polskich stop-słów (zachowana dla kompatybilności).

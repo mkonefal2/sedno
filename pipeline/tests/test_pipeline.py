@@ -18,6 +18,7 @@ import build_edition  # noqa: E402
 from build_edition import (  # noqa: E402
     _evaluate_warnings,
     _parse_entry_timestamp,
+    _resolve_cluster_category,
     build_edition_from_articles,
     build_edition_with_stats,
     build_sources_registry,
@@ -28,6 +29,7 @@ from build_edition import (  # noqa: E402
     fetch_all_articles,
     fetch_all_articles_with_report,
     filter_noise_articles,
+    is_verbal_dispute_cluster,
     load_sources,
     load_state,
     refine_category,
@@ -721,7 +723,7 @@ def test_build_edition_with_stats_and_registry() -> None:
 
 def test_sources_yaml_and_latest_json_are_valid() -> None:
     sources = load_sources(SOURCES_PATH)
-    assert 40 <= len(sources) <= 48
+    assert 40 <= len(sources) <= 52
     assert {s.category for s in sources} == {"Polska", "Świat", "Gospodarka", "Tech"}
     assert {s.profile for s in sources} == {
         "dziennik",
@@ -1457,5 +1459,553 @@ def test_state_repeat_detection_catches_rephrased_story_via_fingerprints(
         repeat_penalty=0.45,
     )
     assert [c.cluster_id for c in selected_equal] == ["day2-equal-fresh", "day2-cyber-rephrased"]
+
+
+def test_refine_category_handles_polish_declensions_and_world_signals() -> None:
+    # Polska odmiana "w Polsce" i krajowe instytucje muszą zatrzymać depeszę w kategorii Polska.
+    assert (
+        refine_category(
+            "Polska",
+            "Rozbieżne relacje z posiedzenia rządu. Chodzi o amerykańską bazę w Polsce",
+            "Szef BBN oraz rzecznik rządu komentują słowa Sikorskiego.",
+        )
+        == "Polska"
+    )
+    assert (
+        refine_category(
+            "Polska",
+            "Premier reaguje na propozycję USA w sprawie wydatków na NATO",
+            "Szef rządu zabrał głos po spotkaniu w KPRM.",
+        )
+        == "Polska"
+    )
+    assert (
+        refine_category(
+            "Polska",
+            "Szef BBN zwołał naradę w sprawie współpracy z Waszyngtonem",
+            "W posiedzeniu uczestniczyli przedstawiciele MON i MSZ.",
+        )
+        == "Polska"
+    )
+    # Autentyczne newsy zagraniczne i unijne bez polskiej kotwicy trafiają do Świat.
+    assert (
+        refine_category(
+            "Polska",
+            "Bruksela przedstawia nowy pakiet regulacji handlowych wobec Chin",
+            "Komisja Europejska zapowiada działania w odpowiedzi na cła.",
+        )
+        == "Świat"
+    )
+    assert (
+        refine_category(
+            "Polska",
+            "Niemcy zwiększają wydatki na obronność w przyszłorocznym budżecie",
+            "Rząd w Berlinie zatwierdził projekt ustawy finansowej.",
+        )
+        == "Świat"
+    )
+    assert (
+        refine_category(
+            "Polska",
+            "Nowe porozumienie pokojowe w Paryżu dotyczące Bliskiego Wschodu",
+            "Dyplomaci UE i ONZ spotkali się we Francji.",
+        )
+        == "Świat"
+    )
+    # Sygnały technologiczne i naukowe w tytule (lub >=2 łącznie w tytule+leadzie) -> Tech.
+    assert (
+        refine_category(
+            "Gospodarka",
+            "Przełom w pracach nad fuzją jądrową w europejskim laboratorium",
+            "Naukowcy utrzymali reakcję dłużej niż dotychczas.",
+        )
+        == "Tech"
+    )
+    assert (
+        refine_category(
+            "Świat",
+            "Nowa misja badawcza wystartowała nad ranem",
+            "Teleskop posłuży do obserwacji egzoplanet i badania ich atmosfer.",
+        )
+        == "Tech"
+    )
+
+
+def test_verbal_dispute_cluster_detection_and_concrete_action_safeguard() -> None:
+    # 1. Czysty spór słowny „kto co powiedział” (Sikorski/Szłapka/BBN) -> True.
+    dispute_cluster = ArticleCluster(
+        cluster_id="dispute-base",
+        category="Polska",
+        articles=[
+            _make_article(
+                "Niezależna.pl",
+                "Polska",
+                "portal",
+                "Rozbieżne relacje z posiedzenia rządu. Chodzi o amerykańską bazę w Polsce",
+                "Rzecznik zaprzecza, żeby temat padł podczas obrad.",
+                "https://niezalezna.pl/d1",
+                publisher_group="Słowo Niezależne",
+            ),
+            _make_article(
+                "Polsat News",
+                "Polska",
+                "nadawca",
+                "\"Rozbieżne relacje\". Szef BBN komentuje słowa Sikorskiego",
+                "Wymiana zdań w sprawie zapisu obrad rządu.",
+                "https://polsatnews.pl/d2",
+                publisher_group="Polsat",
+            ),
+            _make_article(
+                "Do Rzeczy",
+                "Polska",
+                "portal",
+                "Szef BBN reaguje na słowa Sikorskiego. Domaga się wyjaśnień",
+                "Sikorski mówi jedno, rzecznik rządu twierdzi inaczej.",
+                "https://dorzeczy.pl/d3",
+                publisher_group="PMPG",
+            ),
+        ],
+    )
+    assert is_verbal_dispute_cluster(dispute_cluster) is True
+
+    # 2. Jednoźródłowy artykuł z reakcją słowną w tytule -> True.
+    single_dispute = ArticleCluster(
+        cluster_id="single-dispute",
+        category="Polska",
+        articles=[
+            _make_article(
+                "Portal",
+                "Polska",
+                "portal",
+                "Polityk odpowiada na zarzuty i domaga się wyjaśnień",
+                "Krótki opis polemiki.",
+                "https://portal.pl/s1",
+            )
+        ],
+    )
+    assert is_verbal_dispute_cluster(single_dispute) is True
+
+    # 3. Twardy fakt (umorzenie/wyrok/dymisja/UOKiK) chroniony nawet przy słownych nagłówkach.
+    obajtek_cluster = ArticleCluster(
+        cluster_id="obajtek-concrete",
+        category="Polska",
+        articles=[
+            _make_article(
+                "Rzeczpospolita",
+                "Polska",
+                "dziennik",
+                "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka",
+                "Śledczy nie dopatrzyli się znamion przestępstwa.",
+                "https://rp.pl/ob1",
+                tier=1,
+            ),
+            _make_article(
+                "DGP",
+                "Polska",
+                "dziennik",
+                "Prokuratura umorzyła śledztwo w sprawie lokalu Obajtka",
+                "Decyzja kończy wielomiesięczne postępowanie.",
+                "https://dgp.pl/ob2",
+                tier=1,
+            ),
+            _make_article(
+                "Portal",
+                "Polska",
+                "portal",
+                "Polityk odpowiada na zarzuty i reaguje na słowa po decyzji",
+                "Ostre słowa w komentarzu po informacji z prokuratury.",
+                "https://portal.pl/ob3",
+            ),
+        ],
+    )
+    assert is_verbal_dispute_cluster(obajtek_cluster) is False
+
+    # 4. Zwykły news bez cech sporu słownego -> False.
+    plain_cluster = ArticleCluster(
+        cluster_id="plain-news",
+        category="Gospodarka",
+        articles=[
+            _make_article(
+                "Bankier.pl",
+                "Gospodarka",
+                "branzowe",
+                "Eksport polskich towarów wzrósł w IV kwartale",
+                "Najnowsze dane handlowe wskazują na poprawę salda.",
+                "https://bankier.pl/exp1",
+            ),
+            _make_article(
+                "Puls Biznesu",
+                "Gospodarka",
+                "dziennik",
+                "Wzrost eksportu w końcówce roku według analityków",
+                "Największy udział miały branża spożywcza i maszynowa.",
+                "https://pb.pl/exp2",
+                tier=1,
+            ),
+        ],
+    )
+    assert is_verbal_dispute_cluster(plain_cluster) is False
+
+
+def test_select_news_clusters_applies_soft_penalty_to_verbal_disputes_without_banning() -> None:
+    # 5 wydawców sporu słownego: 5.0 * 0.65 = 3.25
+    dispute = ArticleCluster(
+        cluster_id="dispute-5",
+        category="Polska",
+        articles=[
+            _make_article(
+                f"D{i}",
+                "Polska",
+                "portal",
+                f"Rozbieżne relacje z obrad. Polityk reaguje na słowa rywala",
+                "Rzecznik zaprzecza, żeby temat padł na spotkaniu.",
+                f"https://d{i}.pl/sp",
+                tier=2,
+                publisher_group=f"PubD{i}",
+            )
+            for i in range(5)
+        ],
+    )
+    # 4 wydawców twardego faktu: 4.0
+    factual = ArticleCluster(
+        cluster_id="factual-4",
+        category="Polska",
+        articles=[
+            _make_article(
+                f"F{i}",
+                "Polska",
+                "portal",
+                "Sejm przyjął nowelizację ustawy o cyfryzacji usług publicznych",
+                "Nowe przepisy ułatwią składanie wniosków elektronicznych w urzędach.",
+                f"https://f{i}.pl/ust",
+                tier=2,
+                publisher_group=f"PubF{i}",
+            )
+            for i in range(4)
+        ],
+    )
+
+    assert is_verbal_dispute_cluster(dispute) is True
+    assert is_verbal_dispute_cluster(factual) is False
+
+    # Gdy mieszczą się oba, twardy fakt (4.0) wygrywa kolejność ze sporem (3.25), ale spór nie jest zbanowany.
+    selected_both = select_news_clusters(
+        [dispute, factual],
+        max_cards=2,
+        min_per_category=1,
+        max_per_category=4,
+    )
+    assert [c.cluster_id for c in selected_both] == ["factual-4", "dispute-5"]
+
+    # Gdy jest tylko 1 miejsce, twardy fakt (4.0) wypycha spór słowny (3.25).
+    selected_one = select_news_clusters(
+        [dispute, factual],
+        max_cards=1,
+        min_per_category=1,
+        max_per_category=4,
+    )
+    assert [c.cluster_id for c in selected_one] == ["factual-4"]
+
+
+def test_select_news_clusters_flexible_min_one_quota_avoids_weak_filler() -> None:
+    def _mk_multi(cid: str, cat: str, pub_count: int, title: str, lead: str, tier: int = 2) -> ArticleCluster:
+        return ArticleCluster(
+            cluster_id=cid,
+            category=cat,  # type: ignore[arg-type]
+            articles=[
+                _make_article(
+                    f"Src{cid}{i}",
+                    cat,
+                    "portal",
+                    title,
+                    lead,
+                    f"https://{cid}{i}.pl/news",
+                    tier=tier,
+                    publisher_group=f"Pub{cid}{i}",
+                )
+                for i in range(pub_count)
+            ],
+        )
+
+    clusters = [
+        _mk_multi("p1", "Polska", 8, "Sejm uchwalił reformę podatkową dla przedsiębiorców", "Ustawa wprowadza nowe progi od 2027 roku."),
+        _mk_multi("p2", "Polska", 7, "Trybunał wydał orzeczenie w sprawie samorządów", "Wyrok dotyczy finansowania zadań zleconych."),
+        _mk_multi("p3", "Polska", 6, "Rząd przyjął strategię modernizacji kolei", "Inwestycje obejmą linie regionalne i dalekobieżne."),
+        _mk_multi("s1", "Świat", 7, "Szczyt NATO przyjął nowe plany obronne dla Europy", "Sojusznicy uzgodnili wspólne zakupy sprzętu."),
+        _mk_multi("s2", "Świat", 6, "Porozumienie handlowe między UE a Japonią wchodzi w życie", "Obniżono cła na przemysł samochodowy."),
+        _mk_multi("s3", "Świat", 5, "Parlament Niemiec zatwierdził budżet na kolejną dekadę", "Priorytetem są energetyka i infrastruktura."),
+        _mk_multi("g1", "Gospodarka", 7, "RPP obniżyła stopy procentowe o 25 punktów bazowych", "Decyzja zaskoczyła część ekonomistów rynkowych."),
+        _mk_multi("g2", "Gospodarka", 6, "UOKiK nałożył wysoką karę na operatora telekomunikacyjnego", "Powodem były niejasne zapisy w umowach."),
+        _mk_multi("g3", "Gospodarka", 5, "Biedronka ogłasza wzrost wynagrodzeń dla 90 tys. osób", "Zmiany wejdą w życie wraz z nowym rokiem."),
+        # Tech ma 1 mocny news i 1 słaby (tylko 2 wydawców).
+        _mk_multi("t1", "Tech", 8, "Cyberatak na chmurę Google ujawnił kod modeli Gemini", "Firma potwierdziła naruszenie bezpieczeństwa."),
+        _mk_multi("t2-weak", "Tech", 2, "Nowa aktualizacja komunikatora wprowadza ciemny motyw", "Niewielka zmiana interfejsu w aplikacji mobilnej."),
+    ]
+
+    selected = select_news_clusters(
+        clusters, max_cards=10, min_per_category=1, max_per_category=4
+    )
+    selected_ids = {c.cluster_id for c in selected}
+    assert len(selected) == 10
+    assert "t1" in selected_ids
+    assert "t2-weak" not in selected_ids
+    assert {"p1", "p2", "p3", "s1", "s2", "s3", "g1", "g2", "g3"}.issubset(selected_ids)
+    # Żadna kategoria nie przekracza max_per_category=4.
+    for cat in ("Polska", "Świat", "Gospodarka", "Tech"):
+        assert sum(1 for c in selected if c.category == cat) <= 4
+
+    # Jeśli Tech ma drugi MOCNY news (6 wydawców), oba wchodzą do dziesiątki kosztem słabszego 5-wydawcowegog3.
+    clusters_strong_tech = [
+        c for c in clusters if c.cluster_id != "t2-weak"
+    ] + [
+        _mk_multi("t2-strong", "Tech", 6, "Awaria globalnej chmury sparaliżowała usługi bankowe", "Operator potwierdził problem z konfiguracją sieci."),
+    ]
+    selected_strong = select_news_clusters(
+        clusters_strong_tech, max_cards=10, min_per_category=1, max_per_category=4
+    )
+    assert {"t1", "t2-strong"}.issubset({c.cluster_id for c in selected_strong})
+
+
+def test_title_clickbait_penalty_distinguishes_concrete_verdict_from_curiosity_gap() -> None:
+    # Konkretny tytuł zaczynający się od "Jest wyrok..." z pełną informacją w drugim zdaniu -> 0 kary.
+    concrete = "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko"
+    assert title_clickbait_penalty(concrete) == 0
+
+    # Typowe ucięte clickbait-gapy muszą dostać >= 3 kary.
+    teasers = [
+        "Śledztwo ws. Daniela Obajtka. Jest decyzja prokuratury",
+        "Kara dla właściciela sklepów RTV Euro AGD. Jest decyzja UOKiK",
+        "Sąd zdecydował w sprawie Bartoszewskiego",
+        "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych. Sąd apelacyjny podjął decyzję",
+    ]
+    for teaser in teasers:
+        assert title_clickbait_penalty(teaser) >= 3, f"Za niska kara dla: {teaser}"
+
+
+def test_summarizer_prefers_headline_naming_dominant_entity_over_anonymous_title() -> None:
+    # Reprodukcja realnego klastra Bartoszewskiego: anonimowy DGP vs konkretny Puls Biznesu i Bankier.
+    bartoszewski_cluster = ArticleCluster(
+        cluster_id="bartoszewski-real",
+        category="Polska",
+        articles=[
+            _make_article(
+                "Dziennik Gazeta Prawna",
+                "Polska",
+                "dziennik",
+                "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych. Sąd apelacyjny podjął decyzję",
+                "Sąd Apelacyjny w Warszawie utrzymał w mocy wyrok nakazujący Władysławowi Teofilowi Bartoszewskiemu zapłatę ponad 13 mln zł.",
+                "https://gazetaprawna.pl/b1",
+                tier=1,
+                publisher_group="Grupa Infor PL",
+            ),
+            _make_article(
+                "Puls Biznesu",
+                "Polska",
+                "dziennik",
+                "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+                "Sąd Apelacyjny w Warszawie podtrzymał wyrok. Władysław Teofil Bartoszewski musi zwrócić ponad 13 mln zł i odszedł z MSZ.",
+                "https://pb.pl/b2",
+                tier=1,
+                publisher_group="Bonnier",
+            ),
+            _make_article(
+                "Bankier.pl",
+                "Polska",
+                "branzowe",
+                "Apelacja Bartoszewskiego odrzucona. Premier przyjął dymisję wiceszefa MSZ",
+                "Donald Tusk przyjął dymisję Władysława Teofila Bartoszewskiego po wyroku sądu.",
+                "https://bankier.pl/b3",
+                tier=2,
+                publisher_group="Bonnier",
+            ),
+            _make_article(
+                "WP Wiadomości",
+                "Polska",
+                "portal",
+                "Sąd podtrzymał wyrok ws. Bartoszewskiego. Chodzi o ponad 13 mln zł",
+                "Prawomocny wyrok wobec wiceszefa MSZ Władysława Teofila Bartoszewskiego.",
+                "https://wp.pl/b4",
+                tier=2,
+                publisher_group="WP",
+            ),
+        ],
+    )
+    summarizer = DeterministicSummarizer()
+    rep = summarizer.select_representative(bartoszewski_cluster)
+    assert rep.source_name == "Puls Biznesu"
+    assert "Bartoszewskiego" in rep.cleaned_title
+    assert "stracił stanowisko" in rep.cleaned_title
+
+    # Anonimowy tytuł ("Poseł dołącza...") przegrywa z tytułem wymieniającym Berkowicza.
+    berkowicz_cluster = ArticleCluster(
+        cluster_id="berkowicz-entity",
+        category="Polska",
+        articles=[
+            _make_article(
+                "TVN24",
+                "Polska",
+                "nadawca",
+                "Poseł dołącza do nowej partii i twierdzi, że z dotychczasowej nie rezygnuje",
+                "Konrad Berkowicz ogłosił współpracę z nowym ugrupowaniem Janusza Korwin-Mikkego.",
+                "https://tvn24.pl/bk1",
+                tier=2,
+                publisher_group="WBD",
+            ),
+            _make_article(
+                "Bankier.pl",
+                "Polska",
+                "branzowe",
+                "Zmiany w Konfederacji. Konrad Berkowicz opuszcza Mentzena",
+                "Poseł Konrad Berkowicz opuszcza Nową Nadzieję i dołącza do ugrupowania Korwin-Mikkego.",
+                "https://bankier.pl/bk2",
+                tier=2,
+                publisher_group="Bonnier",
+            ),
+            _make_article(
+                "Do Rzeczy",
+                "Polska",
+                "portal",
+                "Konfederacja traci posła. Berkowicz zmienia ugrupowanie",
+                "Konrad Berkowicz ogłosił decyzję w nagraniu opublikowanym w sieci.",
+                "https://dorzeczy.pl/bk3",
+                tier=2,
+                publisher_group="PMPG",
+            ),
+        ],
+    )
+    rep_bk = summarizer.select_representative(berkowicz_cluster)
+    assert "Berkowicz" in rep_bk.cleaned_title
+
+
+def test_summarizer_lead_fallback_ignores_outlier_and_duplicate_title_lead() -> None:
+    cluster = ArticleCluster(
+        cluster_id="lead-fb",
+        category="Gospodarka",
+        articles=[
+            _make_article(
+                "DGP",
+                "Gospodarka",
+                "dziennik",
+                "UOKiK ukarał sieć Euro-net kwotą 10 mln zł za utrudnianie kontroli",
+                "UOKiK ukarał sieć Euro-net kwotą 10 mln zł za utrudnianie kontroli",  # identyczny z tytułem
+                "https://dgp.pl/u1",
+                tier=1,
+            ),
+            _make_article(
+                "Puls Biznesu",
+                "Gospodarka",
+                "dziennik",
+                "Kara 10 mln zł od UOKiK dla właściciela RTV Euro AGD",
+                "Prezes UOKiK nałożył 10 mln zł kary na spółkę Euro-net, właściciela sieci RTV Euro AGD, za utrudnianie przeszukania w siedzibie firmy.",
+                "https://pb.pl/u2",
+                tier=1,
+            ),
+            _make_article(
+                "RMF24",
+                "Gospodarka",
+                "nadawca",
+                "UOKiK nakłada 10 mln zł kary na właściciela RTV Euro AGD",
+                "Spółka nie przekazała na czas służbowych telefonów kontrolerom urzędu.",
+                "https://rmf24.pl/u3",
+                tier=2,
+            ),
+            _make_article(
+                "Outlier Dziennik",
+                "Gospodarka",
+                "dziennik",
+                "Nowe taryfy energetyczne dla odbiorców przemysłowych od maja",
+                "Bardzo długi lead o zupełnie innym temacie energetycznym, który jako outlier nie może być użyty jako fallback w klastrze UOKiK.",
+                "https://outlier.pl/energy",
+                tier=1,
+            ),
+        ],
+    )
+    content = DeterministicSummarizer().summarize_cluster(cluster)
+    assert "Euro-net" in content.what_happened or "RTV Euro AGD" in content.what_happened
+    assert "taryfy energetyczne" not in content.what_happened
+    assert "zupełnie innym temacie" not in content.what_happened
+
+
+def test_select_news_clusters_blocks_near_duplicate_cards_in_same_category() -> None:
+    dup_a = ArticleCluster(
+        cluster_id="dup-a",
+        category="Gospodarka",
+        articles=[
+            _make_article("S1", "Gospodarka", "dziennik", "Podwyżki w Biedronce od stycznia 2027 roku dla pracowników", "Sieć Biedronka wyda 381 mln zł na wzrost wynagrodzeń i premii kasjerów.", "https://s1.pl/b", tier=1, publisher_group="G1"),
+            _make_article("S2", "Gospodarka", "portal", "Biedronka podnosi pensje pracowników od stycznia 2027", "Zmiany obejmą blisko 90 tys. pracowników sklepów i magazynów.", "https://s2.pl/b", tier=2, publisher_group="G2"),
+            _make_article("S3", "Gospodarka", "portal", "Nowe stawki wynagrodzeń w Biedronce od nowego roku", "Premie i podwyżki dla kasjerów oraz magazynierów sieci.", "https://s3.pl/b", tier=2, publisher_group="G3"),
+        ],
+    )
+    dup_b = ArticleCluster(
+        cluster_id="dup-b",
+        category="Gospodarka",
+        articles=[
+            _make_article("S4", "Gospodarka", "portal", "Podwyżki w Biedronce od stycznia 2027 roku. Nowe premie", "Sieć Biedronka zwiększy wydatki na pensje pracowników o 381 mln zł.", "https://s4.pl/b", tier=2, publisher_group="G4"),
+            _make_article("S5", "Gospodarka", "portal", "Biedronka podnosi wynagrodzenia pracowników od 2027 roku", "Blisko 90 tys. osób otrzyma wyższe pensje i premie w sklepach.", "https://s5.pl/b", tier=2, publisher_group="G5"),
+        ],
+    )
+    distinct = ArticleCluster(
+        cluster_id="distinct-uokik",
+        category="Gospodarka",
+        articles=[
+            _make_article("U1", "Gospodarka", "dziennik", "UOKiK ukarał operatora telekomunikacyjnego karą 20 mln zł", "Urząd zakwestionował jednostronne zmiany w warunkach abonamentu.", "https://u1.pl/u", tier=1, publisher_group="G6"),
+            _make_article("U2", "Gospodarka", "portal", "Kara UOKiK dla firmy telekomunikacyjnej za klauzule", "Decyzja dotyczy nieuczciwych opłat naliczanych klientom.", "https://u2.pl/u", tier=2, publisher_group="G7"),
+        ],
+    )
+
+    selected = select_news_clusters(
+        [dup_a, dup_b, distinct],
+        max_cards=3,
+        min_per_category=1,
+        max_per_category=4,
+    )
+    ids = [c.cluster_id for c in selected]
+    assert "dup-a" in ids
+    assert "dup-b" not in ids
+    assert "distinct-uokik" in ids
+
+
+def test_resolve_cluster_category_tie_breaker_and_dedup_by_outlet() -> None:
+    articles_tie = [
+        _make_article(
+            "Portal Polska",
+            "Polska",
+            "portal",
+            "Nowe regulacje energetyczne dla przemysłu",
+            "Zmiany w opłatach sieciowych dla przedsiębiorstw.",
+            "https://portal.pl/en1",
+            tier=2,
+            publisher_group="P1",
+        ),
+        _make_article(
+            "Dziennik Gospodarka",
+            "Gospodarka",
+            "dziennik",
+            "Regulacje energetyczne dla przemysłu wchodzą w życie",
+            "Nowe zasady rozliczeń obejmą największych odbiorców energii.",
+            "https://dziennik.pl/en2",
+            tier=1,
+            publisher_group="P2",
+        ),
+    ]
+    assert _resolve_cluster_category(articles_tie) == "Gospodarka"
+
+
+def test_filter_noise_edge_cases_preserves_policy_and_drops_fillers() -> None:
+    fillers = [
+        _make_article("A", "Gospodarka", "portal", "Kalendarz dni wolnych od pracy w 2027 roku", "Kiedy wziąć urlop?", "https://a.pl/dni-wolne"),
+        _make_article("A", "Gospodarka", "portal", "Niedziela handlowa: czy sklepy są otwarte w ten weekend?", "Sprawdź listę.", "https://a.pl/niedziela"),
+        _make_article("A", "Gospodarka", "portal", "Ceny paliwa na piątek. Ile zapłacimy za tankowanie?", "Sprawdź stawki.", "https://a.pl/paliwa-pt"),
+        _make_article("A", "Gospodarka", "portal", "Kurs walut NBP na poniedziałek", "Średnie kursy walut.", "https://a.pl/nbp-kursy"),
+        _make_article("A", "Polska", "portal", "Poszukiwany 16-latek. Wyszedł z domu i nie wrócił", "Komunikat policji.", "https://a.pl/zaginiony"),
+    ]
+    keepers = [
+        _make_article("PB", "Gospodarka", "dziennik", "Rząd zmienia stawki akcyzy na paliwa od nowego roku", "Projekt ustawy zakłada stopniowe wygaszanie tarczy cenowej.", "https://pb.pl/akcyza", tier=1),
+        _make_article("Bankier", "Gospodarka", "branzowe", "RPP zdecydowała w sprawie stóp procentowych NBP", "Główna stopa referencyjna pozostała bez zmian.", "https://bankier.pl/stopy-nbp", tier=1),
+        _make_article("DW", "Świat", "nadawca", "Unia Europejska wprowadza nowe sankcje energetyczne wobec Rosji", "Decyzja obejmuje kolejne spółki transportowe i banki.", "https://dw.com/sankcje", tier=2),
+    ]
+    kept, _ = filter_noise_articles([*fillers, *keepers])
+    assert {a.url for a in kept} == {a.url for a in keepers}
+
 
 
