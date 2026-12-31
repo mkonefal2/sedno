@@ -1,0 +1,913 @@
+{
+  "edition_date": "2026-12-31",
+  "generated_at": "2026-12-31T06:08:52+01:00",
+  "next_edition_at": "2027-01-01T07:00:00+01:00",
+  "mode": "deterministic",
+  "cards": [
+    {
+      "id": "swiat-trump-po-rozmowie-z-putinem-czuje-ze-chciaby-zakonczyc-woj",
+      "category": "Świat",
+      "title": "Trump po rozmowie z Putinem: Czuję, że chciałby zakończyć wojnę",
+      "what_happened": "Donald Trump poinformował o rozmowie z Władimirem Putinem i zapowiedział uwolnienie kolejnych jeńców oraz wymianę więźniów między Rosją a Ukrainą. Amerykański prezydent ocenił, że rosyjski przywódca chce zakończenia wojny. Kilka dni wcześniej Putin mówił o szczególnej „chemii” w ich relacjach.",
+      "source_count": 9,
+      "publisher_count": 9,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Trump po rozmowie z Putinem: Czuję, że chciałby zakończyć wojnę",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45700521-trump-po-rozmowie-z-putinem-czuje-ze-chcialby-zakonczyc-wojne"
+        },
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Trump rozmawiał z Putinem o wojnie w Ukrainie. „Mam silne przeczucie”",
+          "url": "https://www.gazetaprawna.pl/wiadomosci/swiat/artykuly/11424105,trump-rozmawial-z-putinem-o-wojnie-w-ukrainie.html"
+        },
+        {
+          "name": "Defence24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Trump: Rozmawiałem z Putinem, mam poczucie, że chce zakończyć wojnę z Ukrainą",
+          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/trump-rozmawialem-z-putinem-mam-poczucie-ze-chce-zakonczyc-wojne-z-ukraina"
+        },
+        {
+          "name": "Polsat News — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "\"Chciałby zakończyć wojnę\". Trump po rozmowie z Putinem",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/chcialby-zakonczyc-wojne-trump-po-rozmowie-z-putinem/"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "„Mam przeczucie, że chce zakończyć wojnę”. Trump poinformował o nowej rozmowie z Putinem",
+          "url": "https://niezalezna.pl/swiat/mam-przeczucie-ze-chce-zakonczyc-wojne-trump-poinformowal-o-nowej-rozmowie-z-putinem/587495"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Trump chwali Putina za „silne przeczucie” pokoju. Tymczasem Moskwa bombarduje Ukrainę",
+          "url": "https://www.bankier.pl/wiadomosc/trump-chwali-putina-za-silne-przeczucie-pokoju-tymczasem-moskwa-bombarduje-ukraine-9244651.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Trump rozmawiał z Putinem. \"Mam silne przeczucie, że chciałby zakończyć wojnę\"",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33199012,trump-rozmawial-z-putinem-mam-silne-przeczucie-ze-chcialby.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Donald Trump rozmawiał z Putinem o wojnie w Ukrainie. \"Mam silne przekonanie\"",
+          "url": "https://wiadomosci.onet.pl/swiat/donald-trump-rozmawial-z-wladimirem-putinem-mam-przekonanie-ze-chcialby-zakonczyc/tz2xzzn"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Trump ma poczucie, że Putin chce zakończyć wojnę. A w Polsce w ciągu dnia dwa alerty o atakach w Ukrainie",
+          "url": "https://tvn24.pl/swiat/donald-trump-rozmawial-z-wladimirem-putinem-mowili-o-pokoju-w-tym-czasie-rosja-zaatakowala-ukraine-st9411203"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-prezydent-karol-nawrocki-powoa-dr-jarosawa-kujawskieg",
+      "category": "Gospodarka",
+      "title": "Prezydent Karol Nawrocki powołał dr. Jarosława Kujawskiego na członka RPP",
+      "what_happened": "Prezydent Karol Nawrocki powołał z dniem 2 stycznia 2027 r. Jarosława Kujawskiego na członka Rady Polityki Pieniężnej - poinformował w środę rzecznik prezydenta Rafał Leśkiewicz. Kujawski zajmie wakat powstający w Radzie w związku z przejściem Marcina Zarzeckiego do zarządu NBP.",
+      "source_count": 11,
+      "publisher_count": 8,
+      "sources": [
+        {
+          "name": "Parkiet",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Prezydent Karol Nawrocki powołał dr. Jarosława Kujawskiego na członka RPP",
+          "url": "https://www.parkiet.com/gospodarka-krajowa/art45702141-prezydent-karol-nawrocki-powolal-dr-jaroslawa-kujawskiego-na-czlonka-rpp"
+        },
+        {
+          "name": "Puls Biznesu",
+          "profile": "dziennik",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Prezydent powołał Jarosława Kujawskiego na członka RPP",
+          "url": "https://www.pb.pl/prezydent-powolal-jaroslawa-kujawskiego-na-czlonka-rpp-1272909"
+        },
+        {
+          "name": "Rzeczpospolita — Ekonomia",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Nowy członek Rady Polityki Pieniężnej. Decyzja Karola Nawrockiego",
+          "url": "https://www.rp.pl/banki/art45702041-nowy-czlonek-rady-polityki-pienieznej-decyzja-karola-nawrockiego"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Nowe powołanie do Rady Polityki Pieniężnej. Prezydent Nawrocki postawił na eksperta ds. finansów",
+          "url": "https://niezalezna.pl/polityka/nowe-powolanie-do-rady-polityki-pienieznej-prezydent-nawrocki-postawil-na-eksperta-ds-finansow/587512"
+        },
+        {
+          "name": "wPolityce.pl — Gospodarka",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "Ważna nominacja prezydenta. Nowe nazwisko w Radzie Polityki Pieniężnej",
+          "url": "https://wpolityce.pl/gospodarka/wazna-nominacja-prezydenta-nowe-nazwisko-w-radzie-polityki-pienieznej,452526"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Nowy członek Rady Polityki Pieniężnej. Wiadomo, kiedy obejmie funkcję",
+          "url": "https://biznes.interia.pl/gospodarka/news-nowy-czlonek-rady-polityki-pienieznej-znamy-jego-nazwisko,nId,23594638"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Jarosław Kujawski nowym członkiem Rady Polityki Pieniężnej. Jest podpis prezydenta",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/jaroslaw-kujawski-nowym-czlonkiem-rady-polityki-pienieznej-jest-podpis-prezydenta/"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Jest nowy członek Rady Polityki Pieniężnej. Prezydent podjął decyzję",
+          "url": "https://businessinsider.com.pl/finanse/karol-nawrocki-powolal-jaroslawa-kujawskiego-na-czlonka-rady-polityki-pienieznej/b56p0cy"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Prezydent powołał nowego członka Rady Polityki Pieniężnej",
+          "url": "https://tvn24.pl/biznes/z-kraju/prezydent-powolal-nowego-czlonka-rady-polityki-pienieznej-st9411366"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Jest nowy członek Rady Polityki Pieniężnej. Prezydent powołał Jarosława Kujawskiego",
+          "url": "https://www.bankier.pl/wiadomosc/jest-nowy-czlonek-rady-polityki-pienieznej-prezydent-powolal-jaroslawa-kujawskiego-9244719.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Prezydent Karol Nawrocki powołał nowego członka RPP",
+          "url": "https://www.rmf24.pl/fakty/ekonomia/news-prezydent-karol-nawrocki-powolal-nowego-czlonka-rpp,nIdn,1032303"
+        }
+      ]
+    },
+    {
+      "id": "swiat-nasi-ludzie-wracaja-zeenski-poinformowa-o-uwolnieniu-350-u",
+      "category": "Świat",
+      "title": "Zełenski: w ramach trzeciego etapu wymiany jeńców do domu powróciło 350 Ukraińców",
+      "what_happened": "W ramach trzeciego etapu wielkiej wymiany jeńców z Rosją do ojczyzny powróciło w środę 350 ukraińskich żołnierzy – powiadomił prezydent Ukrainy Wołodymyr Zełenski.",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "„Nasi ludzie wracają”. Zełenski poinformował o uwolnieniu 350 Ukraińców",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45700781-nasi-ludzie-wracaja-zelenski-poinformowal-o-uwolnieniu-350-ukraincow"
+        },
+        {
+          "name": "Defence24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Zełenski: w ramach trzeciego etapu wymiany jeńców do domu powróciło 350 Ukraińców",
+          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/zelenski-w-ramach-trzeciego-etapu-wymiany-jencow-do-domu-powrocilo-350-ukraincow"
+        },
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Kolejna wymiana jeńców między Ukrainą a Rosją. Do domu wróciło 350 żołnierzy",
+          "url": "https://www.gazetaprawna.pl/wiadomosci/swiat/artykuly/11424127,kolejna-wymiana-jencow-rosja-ukraina-trzeci-etap.html"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Wołodymyr Zełenski poinformował o powrocie z Rosji 350 Ukraińców. \"Jestem wdzięczny\"",
+          "url": "https://wiadomosci.onet.pl/swiat/ukraina-odzyskala-350-jencow-to-trzeci-etap-wielkiej-wymiany-z-rosja/xrl6lr0"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Trzeci etap wielkiej wymiany jeńców. Tylu Ukraińców wraca do domu",
+          "url": "https://tvn24.pl/swiat/trzeci-etap-wielkiej-wymiany-jencow-miedzy-ukraina-a-rosja-wolodymyr-zelenski-do-domu-wraca-350-ukraincow-st9411183"
+        }
+      ]
+    },
+    {
+      "id": "polska-prokuratura-umorzya-sledztwo-w-sprawie-mieszkania-daniela",
+      "category": "Polska",
+      "title": "Śledztwo ws. mieszkania Daniela Obajtka umorzone. Nie wykazano powiązań",
+      "what_happened": "Prokuratura Okręgowa w Warszawie zakończyła umorzeniem śledztwo dotyczące zakupu przez ówczesnego prezesa PKN Orlen Daniela Obajtka mieszkania po cenie niższej od rynkowej w 2018 r. w zamian za sponsoring. Informację przekazał w środę rzecznik prokuratury, prok. Piotr Antoni Skiba.",
+      "source_count": 7,
+      "publisher_count": 6,
+      "sources": [
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka. Jest decyzja",
+          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424000,obajtek-zakup-mieszkania-prof-bud-umorzenie-sledztwa.html"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Kapiszon zamiast afery! Prokuratura umarza śledztwo ws. Obajtka. \"To było totalne kłamstwo!\"",
+          "url": "https://niezalezna.pl/polska/kapiszon-zamiast-afery-prokuratura-umarza-sledztwo-ws-obajtka-to-bylo-totalne-klamstwo/587489"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Śledztwo ws. Daniela Obajtka. Jest decyzja prokuratury",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/sledztwo-ws-daniela-obajtka-jest-decyzja-prokuratury/"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest decyzja prokuratury",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198689,sledztwo-ws-mieszkania-daniela-obajtka-umorzone-jest-decyzja.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest ruch prokuratury",
+          "url": "https://biznes.interia.pl/finanse/news-koniec-sprawy-mieszkania-obajtka-nowe-informacje-z-prokuratu,nId,23594514"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka umorzone. Nie wykazano powiązań",
+          "url": "https://www.rmf24.pl/regiony/warszawa/news-sledztwo-ws-mieszkania-daniela-obajtka-umorzone-nie-wykazano,nIdn,1032262"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Śledztwo w sprawie mieszkania Daniela Obajtka umorzone",
+          "url": "https://tvn24.pl/polska/daniel-obajtek-i-sprawa-zakupu-mieszkania-w-warszawie-prokuratura-umorzyla-sledztwo-st9410849"
+        }
+      ]
+    },
+    {
+      "id": "swiat-tysiace-zonierzy-ma-trafic-do-krolewca-genera-nato-ocenia",
+      "category": "Świat",
+      "title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
+      "what_happened": "Rosja zamierza zwiększyć liczebność swoich wojsk w obwodzie królewieckim o kilka tysięcy żołnierzy, odbudowując stacjonujące tam siły do poziomu około 10 tys. wojskowych. Taką ocenę przedstawił w opublikowanym w środę wywiadzie dla litewskiego portalu 15min dyrektor generalny Międzynarodowego Sztabu Wojskowego NATO gen. Remigijus Baltrėnas.",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Defence24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
+          "url": "https://defence24.pl/polityka-obronna/tysiace-zolnierzy-ma-trafic-do-krolewca-general-nato-ocenia-plany-moskwy"
+        },
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Przy granicy z Polską mają się pojawić tysiące nowych rosyjskich żołnierzy",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45698541-przy-granicy-z-polska-maja-sie-pojawic-tysiace-nowych-rosyjskich-zolnierzy"
+        },
+        {
+          "name": "wPolityce.pl — Świat",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "Putin wysyła tysiące żołnierzy pod granicę Polski. NATO zabiera głos",
+          "url": "https://wpolityce.pl/swiat/putin-wysyla-tysiace-zolnierzy-pod-granice-polski-nato-zabiera-glos,452383"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Generał NATO: Rosja odbuduje swoje siły w obwodzie królewieckim",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198714,general-nato-rosja-odbuduje-swoje-sily-w-obwodzie-krolewieckim.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Putin wyśle tysiące żołnierzy do Królewca? Generał NATO mówi, jaki jest cel",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-putin-wysle-tysiace-zolnierzy-do-krolewca-general-nato-mowi-,nIdn,1032225"
+        }
+      ]
+    },
+    {
+      "id": "polska-jest-wyrok-sadu-w-sprawie-wadysawa-teofila-bartoszewskieg",
+      "category": "Polska",
+      "title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+      "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie. W związku z wyrokiem premier tego samego dnia przyjął dymisję Bartoszewskiego z funkcji wiceministra spraw zagranicznych.",
+      "source_count": 6,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Puls Biznesu",
+          "profile": "dziennik",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
+        },
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych. Sąd apelacyjny podjął decyzję",
+          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11423899,sad-apelacyjny-w-warszawie-wyrok-w-sprawie-bartoszewskiego.html"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
+          "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/wladyslaw-teofil-bartoszewski-zdymisjonowany-poklosie-wyroku-sadu/"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Sąd apelacyjny podtrzymał wyrok. Bartoszewski musi oddać kilkanaście milionów",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198298,sad-apelacyjny-podtrzymal-wyrok-bartoszewski-musi-oddac-kilkanascie.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Interia — Kraj",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Władysław Teofil Bartoszewski traci stanowisko. Premier przyjął dymisję",
+          "url": "https://wydarzenia.interia.pl/kraj/news-wladyslaw-teofil-bartoszewski-traci-stanowisko-premier-przyj,nId,23594439"
+        }
+      ]
+    },
+    {
+      "id": "swiat-rozpocza-sie-noworoczny-rozejm-miedzy-ukraina-a-rosja-potr",
+      "category": "Świat",
+      "title": "Rozpoczął się noworoczny rozejm między Ukrainą a Rosją. Potrwa 48 godzin",
+      "what_happened": "O godz. 22.01 czasu polskiego rozpoczęło się noworoczne zawieszenie broni między Ukrainą a Rosją. Wynegocjowany przy udziale USA rozejm potrwa dwie doby. Doświadczenia z poprzedniej przerwy w walkach nie napawają jednak optymizmem.",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Rozpoczął się noworoczny rozejm między Ukrainą a Rosją. Potrwa 48 godzin",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45702461-rozpoczal-sie-noworoczny-rozejm-miedzy-ukraina-a-rosja-potrwa-48-godzin"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Rozpoczął się noworoczny rozejm na Ukrainie. Kijów apeluje do obywateli o czujność",
+          "url": "https://niezalezna.pl/swiat/rozpoczal-sie-noworoczny-rozejm-na-ukrainie-kijow-apeluje-do-obywateli-o-czujnosc/587523"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Rozpoczyna się noworoczne zawieszenie broni w Ukrainie",
+          "url": "https://wiadomosci.onet.pl/swiat/rozpoczyna-sie-noworoczne-zawieszenie-broni-w-ukrainie/krzrep4"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Noworoczny rozejm w Ukrainie. Zawieszenie broni potrwa dwie doby",
+          "url": "https://tvn24.pl/swiat/rozejm-na-calym-terytorium-ukrainy-i-morzu-czarnym-jest-komunikat-sztabu-st9411545"
+        },
+        {
+          "name": "Polsat News — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Rusza noworoczne zawieszenie broni. Komunikat z Kijowa",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/rusza-noworoczne-zawieszenie-broni-komunikat-z-kijowa/"
+        }
+      ]
+    },
+    {
+      "id": "polska-sedzia-maria-turek-odsunieta-od-sprawy-romanowskiego-chod",
+      "category": "Polska",
+      "title": "Sędzia Maria Turek odsunięta od sprawy Romanowskiego. Chodzi o wątpliwości dotyczące bezstronności",
+      "what_happened": "Sąd Apelacyjny w Warszawie przychylił się do wniosku obrony Marcina Romanowskiego i zdecydował o wyłączeniu sędzi Marii Turek z rozpoznawania zażalenia dotyczącego decyzji o przyznaniu byłemu wiceministrowi sprawiedliwości listu żelaznego.",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Sędzia Maria Turek odsunięta od sprawy Romanowskiego. Chodzi o wątpliwości dotyczące bezstronności",
+          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424040,sprawa-romanowskiego-wniosek-obrony-uwzgledniony.html"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Żurek chciał rozliczać sędziów, a sam stał się problemem. Sąd wyłączył sędzię ze sprawy Romanowskiego",
+          "url": "https://niezalezna.pl/polska/zurek-chcial-rozliczac-sedziow-a-sam-stal-sie-problemem-sad-wylaczyl-sedzie-ze-sprawy-romanowskiego/587502"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Co z listem żelaznym dla Marcina Romanowskiego. Sędzia Maria Turek wyłączona",
+          "url": "https://tvn24.pl/polska/co-z-listem-zelaznym-dla-marcina-romanowskiego-sedzia-maria-turek-wylaczona-st9411518"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Sędzia odsunięta od sprawy Romanowskiego. Sąd uwzględnił wniosek obrony",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33199071,sedzia-odsunieta-od-sprawy-romanowskiego-sad-uwzglednil-wniosek.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Rozpoznanie zażalenia ws. listu żelaznego dla Romanowskiego. Sędzia Turek wyłączona",
+          "url": "https://www.rmf24.pl/fakty/polska/news-rozpoznanie-zazalenia-ws-listu-zelaznego-dla-romanowskiego-s,nIdn,1032274"
+        }
+      ]
+    },
+    {
+      "id": "tech-wyciek-danych-w-firmie-pozyczkowej-numery-pesel-i-rachunkow",
+      "category": "Tech",
+      "title": "Wyciek danych w firmie pożyczkowej. Numery PESEL i rachunków bankowych w rękach przestępców",
+      "what_happened": "Wyciek danych w firmie pożyczkowej Prometeusz Finanse, działającej pod marką Profimo. W ręce nieuprawnionej osoby trafiły m.in. numery PESEL, dane dowodów osobistych i rachunków bankowych. Spółka apeluje do klientów o pilne zastrzeżenie numerów PESEL.",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Ekonomia",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Wyciek danych w firmie pożyczkowej. Numery PESEL i rachunków bankowych w rękach przestępców",
+          "url": "https://www.rp.pl/finanse/art45701361-wyciek-danych-w-firmie-pozyczkowej-numery-pesel-i-rachunkow-bankowych-w-rekach-przestepcow"
+        },
+        {
+          "name": "CyberDefence24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Cyberatak na polską firmę pożyczkową. Wyciekły dane klientów",
+          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/cyberatak-na-polska-firme-pozyczkowa-wyciekly-dane-klientow"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Cyberatak na firmę pożyczkową. Wyciekły dane klientów",
+          "url": "https://biznes.interia.pl/gospodarka/news-cyberatak-na-firme-pozyczkowa-wyciekly-dane-klientow,nId,23594599"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Wyciek danych",
+          "url": "https://tvn24.pl/biznes/tech/wyciek-danych-z-firmy-pozyczkowej-profimo-wsrod-nich-numery-pesel-i-dowodow-osobistych-st9411200"
+        }
+      ]
+    },
+    {
+      "id": "polska-ceny-paliw-31-grudnia-2026-ile-bedzie-kosztowac-benzyna-9",
+      "category": "Polska",
+      "title": "Ceny paliw 31 grudnia 2026. Ile będzie kosztować benzyna 95, 98 i diesel?",
+      "what_happened": "Zgodnie ze środowym obwieszczeniem Ministra Energii w czwartek maksymalna cena litra benzyny 95 wyniesie 5,92 zł, benzyny 98 – 6,55 zł, a oleju napędowego – 6,82 zł. Oznacza to spadek ceny maksymalnej diesla w porównaniu ze środą, natomiast limity dla obu rodzajów benzyny pozostaną na dotychczasowym poziomie.",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Ceny paliw 31 grudnia 2026. Ile będzie kosztować benzyna 95, 98 i diesel?",
+          "url": "https://www.gazetaprawna.pl/biznes/artykuly/11424033,maksymalne-ceny-paliw-czwartek-31-grudnia.html"
+        },
+        {
+          "name": "Energetyka24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "W sylwestra diesel po 6,82 zł, a już dzień później skok cen? Koniec ulgi w akcyzie",
+          "url": "https://energetyka24.com/transport/samochody/w-sylwestra-diesel-po-682-zl-a-juz-dzien-pozniej-skok-cen-koniec-ulgi-w-akcyzie"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Tyle zapłacimy za paliwo w sylwestra. Znamy nowe maksymalne stawki",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/ceny-paliw-na-czwartek-znamy-nowe-maksymalne-stawki/"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Jutro diesel jeszcze taniej, od stycznia skok cen. Ile zapłacimy na stacjach?",
+          "url": "https://www.bankier.pl/wiadomosc/jutro-diesel-jeszcze-taniej-od-stycznia-skok-cen-ile-zaplacimy-na-stacjach-9244617.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        }
+      ]
+    }
+  ],
+  "sources_registry": [
+    {
+      "name": "Do Rzeczy",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "PMPG Polskie Media",
+      "url": "https://dorzeczy.pl"
+    },
+    {
+      "name": "Dziennik Gazeta Prawna",
+      "category": "Polska",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Grupa Infor PL",
+      "url": "https://www.gazetaprawna.pl"
+    },
+    {
+      "name": "Gazeta.pl — Wiadomości",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Agora",
+      "url": "https://wiadomosci.gazeta.pl"
+    },
+    {
+      "name": "Infor.pl — Prawo",
+      "category": "Polska",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Grupa Infor PL",
+      "url": "https://www.infor.pl"
+    },
+    {
+      "name": "Interia — Kraj",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://wydarzenia.interia.pl"
+    },
+    {
+      "name": "Niezależna.pl",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Słowo Niezależne",
+      "url": "https://niezalezna.pl"
+    },
+    {
+      "name": "Onet — Wiadomości",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Ringier Axel Springer Polska",
+      "url": "https://wiadomosci.onet.pl"
+    },
+    {
+      "name": "PAP — Samorząd",
+      "category": "Polska",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Polska Agencja Prasowa",
+      "url": "https://samorzad.pap.pl"
+    },
+    {
+      "name": "Polsat News — Polska",
+      "category": "Polska",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://www.polsatnews.pl"
+    },
+    {
+      "name": "RMF24 — Fakty",
+      "category": "Polska",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Grupa RMF",
+      "url": "https://www.rmf24.pl"
+    },
+    {
+      "name": "Rzeczpospolita",
+      "category": "Polska",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.rp.pl"
+    },
+    {
+      "name": "TVN24 — Polska",
+      "category": "Polska",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Warner Bros. Discovery",
+      "url": "https://tvn24.pl"
+    },
+    {
+      "name": "WP Wiadomości",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Wirtualna Polska Holding",
+      "url": "https://wiadomosci.wp.pl"
+    },
+    {
+      "name": "Defence24",
+      "category": "Świat",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Grupa Defence24",
+      "url": "https://defence24.pl"
+    },
+    {
+      "name": "Deutsche Welle",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Deutsche Welle (ARD)",
+      "url": "https://www.dw.com/pl"
+    },
+    {
+      "name": "Euronews PL",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Euronews",
+      "url": "https://pl.euronews.com"
+    },
+    {
+      "name": "Interia — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://wydarzenia.interia.pl"
+    },
+    {
+      "name": "Onet — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Ringier Axel Springer Polska",
+      "url": "https://wiadomosci.onet.pl"
+    },
+    {
+      "name": "Polsat News — Świat",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://www.polsatnews.pl"
+    },
+    {
+      "name": "RMF24 — Świat",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Grupa RMF",
+      "url": "https://www.rmf24.pl"
+    },
+    {
+      "name": "Rzeczpospolita — Świat",
+      "category": "Świat",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.rp.pl"
+    },
+    {
+      "name": "TVN24 — Świat",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Warner Bros. Discovery",
+      "url": "https://tvn24.pl"
+    },
+    {
+      "name": "wPolityce.pl — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Fratria",
+      "url": "https://wpolityce.pl"
+    },
+    {
+      "name": "Wprost — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "PMPG Polskie Media",
+      "url": "https://www.wprost.pl"
+    },
+    {
+      "name": "300Gospodarka",
+      "category": "Gospodarka",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "300Media",
+      "url": "https://300gospodarka.pl"
+    },
+    {
+      "name": "Bankier.pl",
+      "category": "Gospodarka",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "Bonnier Business Polska",
+      "url": "https://www.bankier.pl"
+    },
+    {
+      "name": "Business Insider Polska",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Ringier Axel Springer Polska",
+      "url": "https://businessinsider.com.pl"
+    },
+    {
+      "name": "Energetyka24",
+      "category": "Gospodarka",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Grupa Defence24",
+      "url": "https://energetyka24.com"
+    },
+    {
+      "name": "Forsal.pl",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Infor PL",
+      "url": "https://forsal.pl"
+    },
+    {
+      "name": "Interia — Biznes",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://biznes.interia.pl"
+    },
+    {
+      "name": "Money.pl",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Wirtualna Polska Holding",
+      "url": "https://www.money.pl"
+    },
+    {
+      "name": "Parkiet",
+      "category": "Gospodarka",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.parkiet.com"
+    },
+    {
+      "name": "Puls Biznesu",
+      "category": "Gospodarka",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Bonnier Business Polska",
+      "url": "https://www.pb.pl"
+    },
+    {
+      "name": "Rzeczpospolita — Ekonomia",
+      "category": "Gospodarka",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.rp.pl"
+    },
+    {
+      "name": "TVN24 — Biznes",
+      "category": "Gospodarka",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Warner Bros. Discovery",
+      "url": "https://tvn24.pl"
+    },
+    {
+      "name": "wPolityce.pl — Gospodarka",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Fratria",
+      "url": "https://wpolityce.pl"
+    },
+    {
+      "name": "Antyweb",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "Antyweb",
+      "url": "https://antyweb.pl"
+    },
+    {
+      "name": "Chip.pl",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "Chip.pl",
+      "url": "https://www.chip.pl"
+    },
+    {
+      "name": "Crazy Nauka",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Crazy Nauka",
+      "url": "https://crazynauka.pl"
+    },
+    {
+      "name": "CyberDefence24",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Grupa Defence24",
+      "url": "https://cyberdefence24.pl"
+    },
+    {
+      "name": "KopalniaWiedzy.pl",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "KopalniaWiedzy.pl",
+      "url": "https://kopalniawiedzy.pl"
+    },
+    {
+      "name": "Nauka w Polsce",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Polska Agencja Prasowa",
+      "url": "https://naukawpolsce.pl"
+    },
+    {
+      "name": "Niebezpiecznik",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Niebezpiecznik",
+      "url": "https://niebezpiecznik.pl"
+    },
+    {
+      "name": "PurePC",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "PurePC",
+      "url": "https://www.purepc.pl"
+    },
+    {
+      "name": "Sekurak",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Securitum",
+      "url": "https://sekurak.pl"
+    },
+    {
+      "name": "Spider's Web",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "Grupa Spider's Web",
+      "url": "https://spidersweb.pl"
+    },
+    {
+      "name": "Zaufana Trzecia Strona",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Zaufana Trzecia Strona",
+      "url": "https://zaufanatrzeciastrona.pl"
+    }
+  ]
+}
