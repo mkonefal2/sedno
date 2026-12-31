@@ -1476,6 +1476,8 @@ def build_edition_with_stats(
                 "category": cluster.category,
                 "title": content.title,
                 "what_happened": content.what_happened,
+                "lead_source_name": content.lead_source_name,
+                "lead_source_url": content.lead_source_url,
                 "source_count": len(sources_payload),
                 "publisher_count": cluster.unique_publisher_count,
                 "sources": [s.model_dump() for s in sources_payload],

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Coffee, ExternalLink } from 'lucide-react';
+import { SUPPORT_URL } from '../config';
 import { useCountdown } from '../hooks/useCountdown';
 import { formatEditionTime } from '../utils/formatDate';
 
@@ -143,6 +144,27 @@ export function CompletionScreen({
             {isFilteredCategory ? '← Wróć do wszystkich faktów' : '← Przejrzyj ponownie'}
           </button>
         </div>
+
+        {!isFilteredCategory && SUPPORT_URL && (
+          <div className="mt-10 pt-7 border-t border-[#DDD8CE]/70 dark:border-[#2A2926]/80">
+            <p className="text-[13px] leading-[1.55] text-paper-muted dark:text-night-muted">
+              Bez reklam i algorytmów. Jeśli Sedno oszczędza Ci czas:
+            </p>
+            <a
+              href={SUPPORT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#DDD8CE] dark:border-[#2A2926] text-[12.5px] font-medium text-paper-ink dark:text-night-ink hover:border-paper-accent hover:text-paper-accent dark:hover:border-night-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+            >
+              <Coffee className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+              <span>Postaw kawę</span>
+              <ExternalLink className="w-3 h-3 shrink-0 opacity-65" aria-hidden="true" />
+            </a>
+            <p className="mt-2 text-[11px] text-paper-muted/80 dark:text-night-muted/80">
+              Dobrowolne wsparcie utrzymania projektu
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

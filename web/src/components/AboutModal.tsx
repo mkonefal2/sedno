@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { Coffee, ExternalLink, X } from 'lucide-react';
+import { CONTACT_EMAIL, PROJECT_ISSUES_URL, SUPPORT_URL } from '../config';
 import { Category, RegisteredSource, getProfileMeta } from '../types';
 import { formatEditionDate } from '../utils/formatDate';
 
@@ -174,6 +175,74 @@ export function AboutModal({
               każdą kartą znajdziesz pełną listę źródeł do porównania różnych
               ujęć.
             </p>
+          </div>
+
+          {SUPPORT_URL && (
+            <div className="mt-5 pt-5 border-t border-[#DDD8CE] dark:border-[#2A2926]">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted">
+                Wesprzyj projekt
+              </h3>
+              <p className="mt-3 text-[14px] leading-[1.6] text-[#2C2A26] dark:text-[#D4D0C8]">
+                Sedno działa bez reklam, paywalla i śledzenia czytelników. Jeśli
+                poranne wydanie oszczędza Ci czas, możesz przekazać dobrowolne
+                wsparcie utrzymania aplikacji (bez żadnych świadczeń wzajemnych):
+              </p>
+              <a
+                href={SUPPORT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#DDD8CE] dark:border-[#2A2926] text-[12.5px] font-medium text-paper-ink dark:text-night-ink hover:border-paper-accent hover:text-paper-accent dark:hover:border-night-accent dark:hover:text-night-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent"
+              >
+                <Coffee className="w-3.5 h-3.5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+                <span>Postaw kawę</span>
+                <ExternalLink className="w-3 h-3 shrink-0 opacity-65" aria-hidden="true" />
+              </a>
+            </div>
+          )}
+
+          <div className="mt-5 pt-5 border-t border-[#DDD8CE] dark:border-[#2A2926]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted">
+              Prywatność, prawa autorskie i kontakt
+            </h3>
+            <div className="mt-3 space-y-2.5 text-[13.5px] leading-[1.6] text-[#2C2A26] dark:text-[#D4D0C8]">
+              <p>
+                <strong>Prywatność (RODO):</strong> nie używamy ciasteczek
+                śledzących, analityki ani kont użytkowników. Czcionki są
+                serwowane lokalnie (brak zewnętrznych zapytań m.in. do Google
+                Fonts). W pamięci przeglądarki (<code>localStorage</code>)
+                zapisujemy wyłącznie Twoje lokalne ustawienia: motyw, rozmiar
+                tekstu i stan przeczytania wydania. Hosting zapewnia Cloudflare
+                Pages (standardowe logi techniczne i bezpieczeństwa).
+              </p>
+              <p>
+                <strong>Prawa autorskie i zgłoszenia wydawców:</strong>{' '}
+                wszystkie nagłówki i krótkie fragmenty pochodzą z publicznych
+                kanałów RSS i należą do wskazanych redakcji, do których
+                bezpośrednio linkujemy. Jeśli reprezentujesz wydawcę i chcesz
+                skorygować lub usunąć swój kanał RSS (realizujemy w ciągu 24h),
+                skontaktuj się przez{' '}
+                {CONTACT_EMAIL && (
+                  <>
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="text-paper-accent dark:text-night-accent hover:underline"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>{' '}
+                    lub{' '}
+                  </>
+                )}
+                <a
+                  href={PROJECT_ISSUES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-paper-accent dark:text-night-accent hover:underline"
+                >
+                  zgłoszenia projektu
+                </a>
+                .
+              </p>
+            </div>
           </div>
 
           <div className="mt-5 py-3 border-t border-b border-[#DDD8CE] dark:border-[#2A2926] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-paper-muted dark:text-night-muted">

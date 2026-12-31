@@ -82,6 +82,12 @@ export function NewsCard({
 
   const numberLabel = String(index + 1).padStart(2, '0');
   const totalLabel = String(total).padStart(2, '0');
+  const primarySource =
+    card.lead_source_name && card.lead_source_url
+      ? { name: card.lead_source_name, url: card.lead_source_url }
+      : card.sources[0]
+        ? { name: card.sources[0].name, url: card.sources[0].url }
+        : null;
   const hasDistinctPublisherCount =
     typeof card.publisher_count === 'number' &&
     card.publisher_count > 0 &&
@@ -142,6 +148,21 @@ export function NewsCard({
       <p className="sedno-card-body mt-4 sm:mt-5 lg:mt-6 text-[16.5px] sm:text-[17.5px] lg:text-[18px] leading-[1.68] lg:leading-[1.7] text-[#2C2A26] dark:text-[#D4D0C8] max-w-[65ch] text-pretty">
         {card.what_happened}
       </p>
+
+      {primarySource && (
+        <p className="mt-3 text-[12.5px] leading-[1.4] text-paper-muted dark:text-night-muted">
+          <span>Fragment depeszy: </span>
+          <a
+            href={primarySource.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-paper-ink/85 dark:text-night-ink/85 hover:text-paper-accent dark:hover:text-night-accent underline decoration-[#DDD8CE] dark:decoration-[#3A3834] underline-offset-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-paper-accent rounded-sm"
+          >
+            <span>{primarySource.name}</span>
+            <ExternalLink className="w-3 h-3 shrink-0 opacity-75" aria-hidden="true" />
+          </a>
+        </p>
+      )}
 
       <div className="mt-7 sm:mt-8 lg:mt-10 pt-5 sm:pt-6 border-t border-[#DDD8CE] dark:border-[#2A2926]">
         <SourceProfileBar sources={card.sources} />

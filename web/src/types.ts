@@ -17,6 +17,8 @@ export interface Card {
   category: Category;
   title: string;
   what_happened: string;
+  lead_source_name?: string;
+  lead_source_url?: string;
   source_count: number;
   publisher_count?: number;
   sources: SourceItem[];

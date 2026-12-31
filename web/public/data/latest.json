@@ -1,6 +1,6 @@
 {
   "edition_date": "2026-12-30",
-  "generated_at": "2026-12-30T16:31:43+01:00",
+  "generated_at": "2026-12-30T17:51:24+01:00",
   "next_edition_at": "2026-12-31T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
@@ -8,7 +8,9 @@
       "id": "swiat-trump-po-rozmowie-z-putinem-czuje-ze-chciaby-zakonczyc-woj",
       "category": "Świat",
       "title": "Trump po rozmowie z Putinem: Czuję, że chciałby zakończyć wojnę",
-      "what_happened": "Donald Trump poinformował o rozmowie z Władimirem Putinem i zapowiedział uwolnienie kolejnych jeńców oraz wymianę więźniów między Rosją a Ukrainą. Amerykański prezydent ocenił, że rosyjski przywódca chce zakończenia wojny. Kilka dni wcześniej Putin mówił o szczególnej „chemii” w ich relacjach.",
+      "what_happened": "Donald Trump poinformował o rozmowie z Władimirem Putinem i zapowiedział uwolnienie kolejnych jeńców oraz wymianę więźniów między Rosją a Ukrainą. Amerykański prezydent ocenił, że rosyjski przywódca chce zakończenia wojny.",
+      "lead_source_name": "Rzeczpospolita",
+      "lead_source_url": "https://www.rp.pl/konflikty-zbrojne/art45700521-trump-po-rozmowie-z-putinem-czuje-ze-chcialby-zakonczyc-wojne",
       "source_count": 10,
       "publisher_count": 9,
       "sources": [
@@ -25,13 +27,6 @@
           "publisher_group": "Grupa Infor PL",
           "original_title": "Trump rozmawiał z Putinem o wojnie w Ukrainie. „Mam silne przeczucie”",
           "url": "https://www.gazetaprawna.pl/wiadomosci/swiat/artykuly/11424105,trump-rozmawial-z-putinem-o-wojnie-w-ukrainie.html"
-        },
-        {
-          "name": "WP Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "Trump rozmawiał z Putinem. Jest komunikat prezydenta USA",
-          "url": "https://wiadomosci.wp.pl/trump-rozmawial-z-putinem-jest-komunikat-prezydenta-usa-7367227386067360a"
         },
         {
           "name": "Polsat News — Świat",
@@ -69,6 +64,13 @@
           "url": "https://wiadomosci.onet.pl/swiat/donald-trump-rozmawial-z-wladimirem-putinem-mam-przekonanie-ze-chcialby-zakonczyc/tz2xzzn"
         },
         {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Trump rozmawiał z Putinem: Mam silne przekonanie, że chce doprowadzić do pokoju",
+          "url": "https://dorzeczy.pl/opinie/994257/ukraina-i-rosja-wymienily-jencow-trump-rozmawial-z-putinem.html"
+        },
+        {
           "name": "TVN24 — Świat",
           "profile": "nadawca",
           "publisher_group": "Warner Bros. Discovery",
@@ -85,90 +87,12 @@
       ]
     },
     {
-      "id": "polska-prokuratura-umorzya-sledztwo-w-sprawie-mieszkania-daniela",
-      "category": "Polska",
-      "title": "Brak dowodów na łapówkarstwo. Prokuratura kończy sprawę zakupu lokalu Obajtka",
-      "what_happened": "Prokuratura Okręgowa w Warszawie umorzyła śledztwo w sprawie nabycia w 2018 r. poniżej wartości mieszkania przez ówczesnego prezesa zarządu PKN Orlen Daniela Obajtka w zamian za sponsoring - poinformował w środę rzecznik tej prokuratury prok. Piotr Antoni Skiba.",
-      "source_count": 10,
-      "publisher_count": 9,
-      "sources": [
-        {
-          "name": "Dziennik Gazeta Prawna",
-          "profile": "dziennik",
-          "publisher_group": "Grupa Infor PL",
-          "original_title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka. Jest decyzja",
-          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424000,obajtek-zakup-mieszkania-prof-bud-umorzenie-sledztwa.html"
-        },
-        {
-          "name": "WP Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "Koniec wielkiego śledztwa. Prokuratura umorzyła sprawę Obajtka",
-          "url": "https://wiadomosci.wp.pl/koniec-wielkiego-sledztwa-prokuratura-umorzyla-sprawe-obajtka-7367217962998240a"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Brak dowodów na łapówkarstwo. Prokuratura kończy sprawę zakupu lokalu Obajtka",
-          "url": "https://www.bankier.pl/wiadomosc/brak-dowodow-na-lapowkarstwo-prokuratura-konczy-sprawe-zakupu-lokalu-obajtka-9244592.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        },
-        {
-          "name": "Polsat News — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Śledztwo ws. Daniela Obajtka. Jest decyzja prokuratury",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/sledztwo-ws-daniela-obajtka-jest-decyzja-prokuratury/"
-        },
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Prokuratura zdecydowała w sprawie śledztwa dotyczącego Daniela Obajtka. Chodzi o mieszkanie",
-          "url": "https://wiadomosci.onet.pl/kraj/wraca-sprawa-mieszkania-daniela-obajtka-nowa-decyzja-prokuratury/sl8r6nb"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Grupa Agora",
-          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest decyzja prokuratury",
-          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198689,sledztwo-ws-mieszkania-daniela-obajtka-umorzone-jest-decyzja.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "Interia — Biznes",
-          "profile": "portal",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest ruch prokuratury",
-          "url": "https://biznes.interia.pl/finanse/news-koniec-sprawy-mieszkania-obajtka-nowe-informacje-z-prokuratu,nId,23594514"
-        },
-        {
-          "name": "Do Rzeczy",
-          "profile": "portal",
-          "publisher_group": "PMPG Polskie Media",
-          "original_title": "Mieli znaleźć haka na Obajtka. Prokuratura Żurka umorzyła śledztwo",
-          "url": "https://dorzeczy.pl/opinie/994140/porazka-prokuratury-zurka-sledztwo-w-sprawie-obajtka-umorzone.html"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka umorzone. Nie wykazano powiązań",
-          "url": "https://www.rmf24.pl/regiony/warszawa/news-sledztwo-ws-mieszkania-daniela-obajtka-umorzone-nie-wykazano,nIdn,1032262"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Śledztwo w sprawie mieszkania Daniela Obajtka umorzone",
-          "url": "https://tvn24.pl/polska/daniel-obajtek-i-sprawa-zakupu-mieszkania-w-warszawie-prokuratura-umorzyla-sledztwo-st9410849"
-        }
-      ]
-    },
-    {
       "id": "polska-jest-wyrok-sadu-w-sprawie-wadysawa-teofila-bartoszewskieg",
       "category": "Polska",
       "title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
-      "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie. W związku z wyrokiem premier tego samego dnia przyjął dymisję Bartoszewskiego z funkcji wiceministra spraw zagranicznych.",
+      "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie.",
+      "lead_source_name": "Puls Biznesu",
+      "lead_source_url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868",
       "source_count": 10,
       "publisher_count": 8,
       "sources": [
@@ -245,10 +169,87 @@
       ]
     },
     {
+      "id": "polska-prokuratura-umorzya-sledztwo-w-sprawie-mieszkania-daniela",
+      "category": "Polska",
+      "title": "Brak dowodów na łapówkarstwo. Prokuratura kończy sprawę zakupu lokalu Obajtka",
+      "what_happened": "Prokuratura Okręgowa w Warszawie umorzyła śledztwo w sprawie nabycia w 2018 r. poniżej wartości mieszkania przez ówczesnego prezesa zarządu PKN Orlen Daniela Obajtka w zamian za sponsoring - poinformował w środę rzecznik tej prokuratury prok.",
+      "lead_source_name": "Bankier.pl",
+      "lead_source_url": "https://www.bankier.pl/wiadomosc/brak-dowodow-na-lapowkarstwo-prokuratura-konczy-sprawe-zakupu-lokalu-obajtka-9244592.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "source_count": 9,
+      "publisher_count": 8,
+      "sources": [
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka. Jest decyzja",
+          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424000,obajtek-zakup-mieszkania-prof-bud-umorzenie-sledztwa.html"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Kapiszon zamiast afery! Prokuratura umarza śledztwo ws. Obajtka. \"To było totalne kłamstwo!\"",
+          "url": "https://niezalezna.pl/polska/kapiszon-zamiast-afery-prokuratura-umarza-sledztwo-ws-obajtka-to-bylo-totalne-klamstwo/587489"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Brak dowodów na łapówkarstwo. Prokuratura kończy sprawę zakupu lokalu Obajtka",
+          "url": "https://www.bankier.pl/wiadomosc/brak-dowodow-na-lapowkarstwo-prokuratura-konczy-sprawe-zakupu-lokalu-obajtka-9244592.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Śledztwo ws. Daniela Obajtka. Jest decyzja prokuratury",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/sledztwo-ws-daniela-obajtka-jest-decyzja-prokuratury/"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest decyzja prokuratury",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198689,sledztwo-ws-mieszkania-daniela-obajtka-umorzone-jest-decyzja.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest ruch prokuratury",
+          "url": "https://biznes.interia.pl/finanse/news-koniec-sprawy-mieszkania-obajtka-nowe-informacje-z-prokuratu,nId,23594514"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Mieli znaleźć haka na Obajtka. Prokuratura Żurka umorzyła śledztwo",
+          "url": "https://dorzeczy.pl/opinie/994140/porazka-prokuratury-zurka-sledztwo-w-sprawie-obajtka-umorzone.html"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka umorzone. Nie wykazano powiązań",
+          "url": "https://www.rmf24.pl/regiony/warszawa/news-sledztwo-ws-mieszkania-daniela-obajtka-umorzone-nie-wykazano,nIdn,1032262"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Śledztwo w sprawie mieszkania Daniela Obajtka umorzone",
+          "url": "https://tvn24.pl/polska/daniel-obajtek-i-sprawa-zakupu-mieszkania-w-warszawie-prokuratura-umorzyla-sledztwo-st9410849"
+        }
+      ]
+    },
+    {
       "id": "tech-hakerzy-wykradli-kod-modeli-sztucznej-inteligencji-google-g",
       "category": "Tech",
       "title": "Hakerzy wykradli kod modeli sztucznej inteligencji Google Gemini",
       "what_happened": "Koncern Google potwierdził, że padł ofiarą cyberataku, w wyniku którego przestępcy zdobyli kopie kodu dwóch modeli AI z rodziny Gemini: 4 Hydrogen i 4 Carbon.",
+      "lead_source_name": "Rzeczpospolita — Ekonomia",
+      "lead_source_url": "https://cyfrowa.rp.pl/sztuczna-inteligencja/art45696861-hakerzy-wykradli-kod-modeli-sztucznej-inteligencji-google-gemini",
       "source_count": 8,
       "publisher_count": 8,
       "sources": [
@@ -311,61 +312,110 @@
       ]
     },
     {
-      "id": "polska-putin-nie-chce-polski-przy-stole-rozmow-o-ukrainie-ft-uja",
+      "id": "polska-nasi-ludzie-wracaja-zeenski-poinformowa-o-uwolnieniu-350",
       "category": "Polska",
-      "title": "Putin nie chce Polski przy stole rozmów o Ukrainie. „FT” ujawnia jego stanowisko",
-      "what_happened": "Władimir Putin dopuszcza rozmowy o wojnie w Ukrainie i bezpieczeństwie Europy z udziałem doradców Wielkiej Brytanii, Francji i Niemiec – podaje „Financial Times”. Europejczycy chcą jednak, by przy stole znaleźli się także przedstawiciele Polski, Włoch, UE i NATO. Nie ma również zgody co do miejsca spotkania.",
-      "source_count": 7,
-      "publisher_count": 7,
+      "title": "Zełenski: w ramach trzeciego etapu wymiany jeńców do domu powróciło 350 Ukraińców",
+      "what_happened": "W ramach trzeciego etapu wielkiej wymiany jeńców z Rosją do ojczyzny powróciło w środę 350 ukraińskich żołnierzy – powiadomił prezydent Ukrainy Wołodymyr Zełenski.",
+      "lead_source_name": "Defence24",
+      "lead_source_url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/zelenski-w-ramach-trzeciego-etapu-wymiany-jencow-do-domu-powrocilo-350-ukraincow",
+      "source_count": 6,
+      "publisher_count": 6,
       "sources": [
         {
-          "name": "Rzeczpospolita — Świat",
+          "name": "Rzeczpospolita",
           "profile": "dziennik",
           "publisher_group": "Gremi Media",
-          "original_title": "Putin nie chce Polski przy stole rozmów o Ukrainie. „FT” ujawnia jego stanowisko",
-          "url": "https://www.rp.pl/polityka/art45699411-putin-nie-chce-polski-przy-stole-rozmow-o-ukrainie-ft-ujawnia-jego-stanowisko"
+          "original_title": "„Nasi ludzie wracają”. Zełenski poinformował o uwolnieniu 350 Ukraińców",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45700781-nasi-ludzie-wracaja-zelenski-poinformowal-o-uwolnieniu-350-ukraincow"
         },
         {
-          "name": "Polsat News — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Rozmowy z Rosją w martwym punkcie. Media: Sprzeciw Kremla wobec Polski",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/rozmowy-z-rosja-w-martwym-punkcie-media-sprzeciw-kremla-wobec-polski/"
-        },
-        {
-          "name": "Business Insider Polska",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Putin nie chce Polski przy stole negocjacyjnym. Spór dzieli Europę i NATO",
-          "url": "https://businessinsider.com.pl/polityka/putin-nie-chce-polski-przy-stole-negocjacyjnym-spor-dzieli-europe-i-nato/c40leb1"
-        },
-        {
-          "name": "Bankier.pl",
+          "name": "Defence24",
           "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Putin blokuje udział Polski w rozmowach. Tusk ostrzega liderów NATO",
-          "url": "https://www.bankier.pl/wiadomosc/putin-blokuje-udzial-polski-w-rozmowach-tusk-ostrzega-liderow-nato-9244587.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Zełenski: w ramach trzeciego etapu wymiany jeńców do domu powróciło 350 Ukraińców",
+          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/zelenski-w-ramach-trzeciego-etapu-wymiany-jencow-do-domu-powrocilo-350-ukraincow"
         },
         {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Kreml nie chce przy stole Polski. Rozmowy o pokoju z Ukrainą utknęły w martwym punkcie",
-          "url": "https://niezalezna.pl/polska/kreml-nie-chce-przy-stole-polski-rozmowy-o-pokoju-z-ukraina-utknely-w-martwym-punkcie/587487"
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Kolejna wymiana jeńców między Ukrainą a Rosją. Do domu wróciło 350 żołnierzy",
+          "url": "https://www.gazetaprawna.pl/wiadomosci/swiat/artykuly/11424127,kolejna-wymiana-jencow-rosja-ukraina-trzeci-etap.html"
         },
         {
           "name": "WP Wiadomości",
           "profile": "portal",
           "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "Putin mówi \"nie\". Nie chce Polski przy stole negocjacyjnym ws. Ukrainy",
-          "url": "https://wiadomosci.wp.pl/putin-mowi-nie-nie-chce-polski-przy-stole-negocjacyjnym-ws-ukrainy-7367212447566304a"
+          "original_title": "Zełenski ogłasza sukces wymiany jeńców. Do Ukrainy wróciło 350 żołnierzy",
+          "url": "https://wiadomosci.wp.pl/zelenski-oglasza-sukces-wymiany-jencow-do-ukrainy-wrocilo-350-zolnierzy-7367243576498592a"
+        },
+        {
+          "name": "Onet — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Wołodymyr Zełenski poinformował o powrocie z Rosji 350 Ukraińców. \"Jestem wdzięczny\"",
+          "url": "https://wiadomosci.onet.pl/swiat/ukraina-odzyskala-350-jencow-to-trzeci-etap-wielkiej-wymiany-z-rosja/xrl6lr0"
+        },
+        {
+          "name": "TVN24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Trzeci etap wielkiej wymiany jeńców. Tylu Ukraińców wraca do domu",
+          "url": "https://tvn24.pl/swiat/trzeci-etap-wielkiej-wymiany-jencow-miedzy-ukraina-a-rosja-wolodymyr-zelenski-do-domu-wraca-350-ukraincow-st9411183"
+        }
+      ]
+    },
+    {
+      "id": "swiat-tysiace-zonierzy-ma-trafic-do-krolewca-genera-nato-ocenia",
+      "category": "Świat",
+      "title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
+      "what_happened": "Rosja zamierza zwiększyć liczebność swoich wojsk w obwodzie królewieckim o kilka tysięcy żołnierzy, odbudowując stacjonujące tam siły do poziomu około 10 tys. wojskowych.",
+      "lead_source_name": "Defence24",
+      "lead_source_url": "https://defence24.pl/polityka-obronna/tysiace-zolnierzy-ma-trafic-do-krolewca-general-nato-ocenia-plany-moskwy",
+      "source_count": 6,
+      "publisher_count": 6,
+      "sources": [
+        {
+          "name": "Defence24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
+          "url": "https://defence24.pl/polityka-obronna/tysiace-zolnierzy-ma-trafic-do-krolewca-general-nato-ocenia-plany-moskwy"
+        },
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Przy granicy z Polską mają się pojawić tysiące nowych rosyjskich żołnierzy",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45698541-przy-granicy-z-polska-maja-sie-pojawic-tysiace-nowych-rosyjskich-zolnierzy"
+        },
+        {
+          "name": "wPolityce.pl — Świat",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "Putin wysyła tysiące żołnierzy pod granicę Polski. NATO zabiera głos",
+          "url": "https://wpolityce.pl/swiat/putin-wysyla-tysiace-zolnierzy-pod-granice-polski-nato-zabiera-glos,452383"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
           "profile": "portal",
           "publisher_group": "Grupa Agora",
-          "original_title": "\"FT\": Rosja stawia warunek. Nie chce Polski przy rozmowach ws. Ukrainy",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198705,ft-rosja-stawia-warunek-nie-chce-polski-przy-rozmowach-ws.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+          "original_title": "Generał NATO: Rosja odbuduje swoje siły w obwodzie królewieckim",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198714,general-nato-rosja-odbuduje-swoje-sily-w-obwodzie-krolewieckim.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
+          "url": "https://wiadomosci.onet.pl/swiat/obwod-krolewiecki-na-celowniku-putina-moskwa-zwiekszy-liczbe-zolnierzy/tj8ns0l"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Putin wyśle tysiące żołnierzy do Królewca? Generał NATO mówi, jaki jest cel",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-putin-wysle-tysiace-zolnierzy-do-krolewca-general-nato-mowi-,nIdn,1032225"
         }
       ]
     },
@@ -373,7 +423,9 @@
       "id": "polska-polityk-z-otoczenia-mentzena-ujawnia-kulisy-odejscia-berk",
       "category": "Polska",
       "title": "Zmiany w Konfederacji. Konrad Berkowicz opuszcza Mentzena",
-      "what_happened": "Poseł Konrad Berkowicz opuszcza Nową Nadzieję Sławomira Mentzena i dołącza do Radykalnej Prawicy Janusza Korwin-Mikkego. Swoją decyzję ogłosił w nagraniu, w którym wystąpili także Korwin-Mikke i lider Konfederacji Korony Polskiej Grzegorz Braun. Berkowicz tłumaczył, że wraca do politycznego domu.",
+      "what_happened": "Poseł Konrad Berkowicz opuszcza Nową Nadzieję Sławomira Mentzena i dołącza do Radykalnej Prawicy Janusza Korwin-Mikkego. Swoją decyzję ogłosił w nagraniu, w którym wystąpili także Korwin-Mikke i lider Konfederacji Korony Polskiej Grzegorz Braun.",
+      "lead_source_name": "Bankier.pl",
+      "lead_source_url": "https://www.bankier.pl/wiadomosc/zmiany-w-konfederacji-konrad-berkowicz-opuszcza-mentzena-9244555.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "source_count": 8,
       "publisher_count": 7,
       "sources": [
@@ -436,144 +488,56 @@
       ]
     },
     {
-      "id": "gospodarka-nie-wydali-telefonow-na-czas-wasciciel-rtv-euro-agd-d",
-      "category": "Gospodarka",
-      "title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
-      "what_happened": "Prezes UOKiK nałożył 10 mln zł kary na spółkę Euro-net, która posiada sieć sklepów RTV Euro AGD, za utrudnianie przeszukania. Przeszukanie było prowadzone w biurze spółki w związku z podejrzeniem niedozwolonego ustalania cen produktów.",
+      "id": "swiat-putin-nie-chce-polski-przy-stole-rozmow-o-ukrainie-ft-ujaw",
+      "category": "Świat",
+      "title": "Putin nie chce Polski przy stole rozmów o Ukrainie. „FT” ujawnia jego stanowisko",
+      "what_happened": "Władimir Putin dopuszcza rozmowy o wojnie w Ukrainie i bezpieczeństwie Europy z udziałem doradców Wielkiej Brytanii, Francji i Niemiec – podaje „Financial Times”.",
+      "lead_source_name": "Rzeczpospolita — Świat",
+      "lead_source_url": "https://www.rp.pl/polityka/art45699411-putin-nie-chce-polski-przy-stole-rozmow-o-ukrainie-ft-ujawnia-jego-stanowisko",
       "source_count": 6,
       "publisher_count": 6,
       "sources": [
         {
-          "name": "300Gospodarka",
-          "profile": "branzowe",
-          "publisher_group": "300Media",
-          "original_title": "Nie wydali telefonów na czas. Właściciel RTV Euro AGD dostał 10 mln zł kary",
-          "url": "https://300gospodarka.pl/news/nie-wydali-telefonow-na-czas-wlasciciel-rtv-euro-agd-dostal-10-mln-zl-kary"
-        },
-        {
-          "name": "Puls Biznesu",
-          "profile": "dziennik",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "UOKiK ukarał właściciela RTV Euro AGD. 10 mln zł za utrudnianie przeszukania",
-          "url": "https://www.pb.pl/uokik-ukaral-wlasciciela-rtv-euro-agd-10-mln-zl-za-utrudnianie-przeszukania-1272818"
-        },
-        {
-          "name": "wPolityce.pl — Gospodarka",
-          "profile": "portal",
-          "publisher_group": "Fratria",
-          "original_title": "UOKiK bezlitosny. 10 mln kary dla znanej sieci za utrudnianie",
-          "url": "https://wpolityce.pl/gospodarka/uokik-bezlitosny-10-mln-kary-dla-znanej-sieci-za-utrudnianie,451807"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Kara dla właściciela sklepów RTV Euro AGD. Jest decyzja UOKiK",
-          "url": "https://tvn24.pl/biznes/z-kraju/uokik-nalozyl-kare-w-wysokosci-10-milionow-zlotych-na-wlasciciela-sklepow-rtv-euro-agd-st9409086"
-        },
-        {
-          "name": "Interia — Biznes",
-          "profile": "portal",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "UOKiK: 10 mln zł kary dla właściciela RTV Euro AGD za utrudnianie kontroli",
-          "url": "https://biznes.interia.pl/gospodarka/news-10-mln-zl-kary-uokik-na-wlasciciela-rtv-euro-agd-utrudnianie,nId,23594004"
-        },
-        {
-          "name": "Antyweb",
-          "profile": "branzowe",
-          "publisher_group": "Antyweb",
-          "original_title": "Poważne problemy właściciela RTV Euro AGD. UOKiK nałożył ogromną karę",
-          "url": "https://antyweb.pl/powazne-problemy-wlasciciela-rtv-euro-agd-uokik-nalozyl-ogromna-kare"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-ce",
-      "category": "Gospodarka",
-      "title": "PSE: Rekord farm wiatrowych. Zasiliły ponad połowę Polski",
-      "what_happened": "Farmy wiatrowe w Polsce osiągnęły w nocy z 28 na 29 grudnia 2026 r. najwyższą dotychczas moc, 9366 MW – przekazały Polskie Sieci Elektroenergetyczne (PSE). Wynik jest o ok. 200 MW wyższy od poprzedniego szczytu z 8 grudnia.",
-      "source_count": 5,
-      "publisher_count": 5,
-      "sources": [
-        {
-          "name": "Puls Biznesu",
-          "profile": "dziennik",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Rekordowa produkcja energii z wiatru w Polsce. Co z cenami prądu w 2027 roku?",
-          "url": "https://www.pb.pl/rekordowa-produkcja-energii-z-wiatru-w-polsce-co-z-cenami-pradu-w-2027-roku-1272841"
-        },
-        {
-          "name": "Energetyka24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Rekord w systemie elektroenergetycznym. Produkcja z farm wiatrowych z nowym wynikiem",
-          "url": "https://energetyka24.com/energetyka/oze/rekord-w-systemie-elektroenergetycznym-produkcja-z-farm-wiatrowych-z-nowym-wynikiem"
-        },
-        {
-          "name": "Dziennik Gazeta Prawna",
-          "profile": "dziennik",
-          "publisher_group": "Grupa Infor PL",
-          "original_title": "PSE: Rekord farm wiatrowych. Zasiliły ponad połowę Polski",
-          "url": "https://biznesiklimat.gazetaprawna.pl/energetyka-i-przemysl/artykuly/11424066,pse-rekord-farm-wiatrowych-zasilily-ponad-polowe-polski.html"
-        },
-        {
-          "name": "Interia — Biznes",
-          "profile": "portal",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Nowy rekord w polskiej energetyce. Takiego wyniku jeszcze nie było",
-          "url": "https://biznes.interia.pl/gospodarka/news-wiatraki-pobily-kolejny-rekord-ponad-60-proc-pradu-z-wiatru,nId,23594090"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "\"Wiatr wieje dla Polski!\" Nowy rekord produkcji energii",
-          "url": "https://tvn24.pl/biznes/z-kraju/energetyka-nowy-rekord-produkcji-energii-z-wiatru-padl-29-grudnia-2026-roku-podaly-polskie-sieci-elektroenergetyczne-komentuje-paulina-hennnig-kloska-st9409959"
-        }
-      ]
-    },
-    {
-      "id": "swiat-tysiace-zonierzy-ma-trafic-do-krolewca-genera-nato-ocenia",
-      "category": "Świat",
-      "title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
-      "what_happened": "Rosja zamierza zwiększyć liczebność swoich wojsk w obwodzie królewieckim o kilka tysięcy żołnierzy, odbudowując stacjonujące tam siły do poziomu około 10 tys. wojskowych. Taką ocenę przedstawił w opublikowanym w środę wywiadzie dla litewskiego portalu 15min dyrektor generalny Międzynarodowego Sztabu Wojskowego NATO gen. Remigijus Baltrėnas.",
-      "source_count": 5,
-      "publisher_count": 5,
-      "sources": [
-        {
-          "name": "Defence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Tysiące żołnierzy ma trafić do Królewca. Generał NATO ocenia plany Moskwy",
-          "url": "https://defence24.pl/polityka-obronna/tysiace-zolnierzy-ma-trafic-do-krolewca-general-nato-ocenia-plany-moskwy"
-        },
-        {
           "name": "Rzeczpospolita — Świat",
           "profile": "dziennik",
           "publisher_group": "Gremi Media",
-          "original_title": "Przy granicy z Polską mają się pojawić tysiące nowych rosyjskich żołnierzy",
-          "url": "https://www.rp.pl/konflikty-zbrojne/art45698541-przy-granicy-z-polska-maja-sie-pojawic-tysiace-nowych-rosyjskich-zolnierzy"
+          "original_title": "Putin nie chce Polski przy stole rozmów o Ukrainie. „FT” ujawnia jego stanowisko",
+          "url": "https://www.rp.pl/polityka/art45699411-putin-nie-chce-polski-przy-stole-rozmow-o-ukrainie-ft-ujawnia-jego-stanowisko"
+        },
+        {
+          "name": "Polsat News — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Rozmowy z Rosją w martwym punkcie. Media: Sprzeciw Kremla wobec Polski",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/rozmowy-z-rosja-w-martwym-punkcie-media-sprzeciw-kremla-wobec-polski/"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Putin nie chce Polski przy stole negocjacyjnym. Spór dzieli Europę i NATO",
+          "url": "https://businessinsider.com.pl/polityka/putin-nie-chce-polski-przy-stole-negocjacyjnym-spor-dzieli-europe-i-nato/c40leb1"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Putin blokuje udział Polski w rozmowach. Tusk ostrzega liderów NATO",
+          "url": "https://www.bankier.pl/wiadomosc/putin-blokuje-udzial-polski-w-rozmowach-tusk-ostrzega-liderow-nato-9244587.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Kreml nie chce przy stole Polski. Rozmowy o pokoju z Ukrainą utknęły w martwym punkcie",
+          "url": "https://niezalezna.pl/polska/kreml-nie-chce-przy-stole-polski-rozmowy-o-pokoju-z-ukraina-utknely-w-martwym-punkcie/587487"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
           "profile": "portal",
           "publisher_group": "Grupa Agora",
-          "original_title": "Generał NATO: Rosja odbuduje swoje siły w obwodzie królewieckim",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198714,general-nato-rosja-odbuduje-swoje-sily-w-obwodzie-krolewieckim.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "Onet — Świat",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Rosja wzmacnia siły w Królewcu. Generał NATO mówi o konkretnej liczbie",
-          "url": "https://wiadomosci.onet.pl/swiat/obwod-krolewiecki-na-celowniku-putina-moskwa-zwiekszy-liczbe-zolnierzy/tj8ns0l"
-        },
-        {
-          "name": "RMF24 — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Putin wyśle tysiące żołnierzy do Królewca? Generał NATO mówi, jaki jest cel",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-putin-wysle-tysiace-zolnierzy-do-krolewca-general-nato-mowi-,nIdn,1032225"
+          "original_title": "\"FT\": Rosja stawia warunek. Nie chce Polski przy rozmowach ws. Ukrainy",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33198705,ft-rosja-stawia-warunek-nie-chce-polski-przy-rozmowach-ws.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         }
       ]
     },
@@ -581,7 +545,9 @@
       "id": "swiat-ukraincy-dotarli-do-granicy-z-rosja-odbili-trzy-wsie-ujawn",
       "category": "Świat",
       "title": "Ukraińcy dotarli do granicy z Rosją. Wojsko informuje o odbiciu kolejnych terenów",
-      "what_happened": "Korpus „Chartia” Gwardii Narodowej Ukrainy odbił ponad siedem kilometrów kwadratowych zajętych przez Rosjan terenów obwodu charkowskiego i dotarł do granicy państwowej – poinformowała w środę służba prasowa jednostki agencję Interfax-Ukraina. Działania przeprowadzono w ramach operacji o kryptonimie „Stychija”.",
+      "what_happened": "Korpus „Chartia” Gwardii Narodowej Ukrainy odbił ponad siedem kilometrów kwadratowych zajętych przez Rosjan terenów obwodu charkowskiego i dotarł do granicy państwowej – poinformowała w środę służba prasowa jednostki agencję Interfax-Ukraina.",
+      "lead_source_name": "Bankier.pl",
+      "lead_source_url": "https://www.bankier.pl/wiadomosc/ukraincy-dotarli-do-granicy-z-rosja-wojsko-informuje-o-odbiciu-kolejnych-terenow-9244593.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
       "source_count": 5,
       "publisher_count": 5,
       "sources": [
@@ -619,6 +585,53 @@
           "publisher_group": "Warner Bros. Discovery",
           "original_title": "Ukraińska operacja „Stychija”. Skutecznie udaremniono natarcie Rosjan",
           "url": "https://tvn24.pl/swiat/wojna-w-ukrainie-wyzwolone-siedem-kilometrow-obwodu-charkowskiego-wojsko-dotarlo-do-granicy-panstwowej-z-rosja-st9410823"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-podwyzki-w-biedronce-od-1-stycznia-2027-roku-zmiany-o",
+      "category": "Gospodarka",
+      "title": "Podwyżki w Biedronce od 1 stycznia 2027 roku. Zmiany obejmą blisko 90 tys. osób",
+      "what_happened": "Biedronka poinformowała, że w 2027 roku wyda 381 mln zł na podwyżki dla pracowników oraz zmiany w obowiązującym systemie premiowym.",
+      "lead_source_name": "Dziennik Gazeta Prawna",
+      "lead_source_url": "https://www.gazetaprawna.pl/biznes/artykuly/11423915,biedronka-zmiany-wynagrodzenia-premie-2027.html",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Podwyżki w Biedronce od 1 stycznia 2027 roku. Zmiany obejmą blisko 90 tys. osób",
+          "url": "https://www.gazetaprawna.pl/biznes/artykuly/11423915,biedronka-zmiany-wynagrodzenia-premie-2027.html"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Biedronka podnosi pensje. Tyle zarobią kasjerzy i magazynierzy",
+          "url": "https://businessinsider.com.pl/finanse/handel/podwyzki-w-biedronce-od-stycznia-2027-nawet-750-zl-premii/g7gpy58"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Biedronka i Lidl szykują podwyżki od 2027 roku. Setki milionów złotych na zmiany",
+          "url": "https://tvn24.pl/biznes/z-kraju/podwyzki-w-biedronce-i-lidlu-od-2027-roku-ile-zarobia-pracownicy-st9411086"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Nowe zasady premiowania w Biedronce. Pracownicy zyskają do 750 zł",
+          "url": "https://www.bankier.pl/wiadomosc/nowe-zasady-premiowania-w-biedronce-pracownicy-zyskaja-do-750-zl-9244559.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "Do Rzeczy",
+          "profile": "portal",
+          "publisher_group": "PMPG Polskie Media",
+          "original_title": "Biedronka podnosi pensje pracowników. Nowe stawki od 1 stycznia",
+          "url": "https://dorzeczy.pl/ekonomia/994077/biedronka-wyda-381-mln-zl-na-podwyzki-i-premie-dla-pracownikow.html"
         }
       ]
     }

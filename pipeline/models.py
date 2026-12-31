@@ -181,10 +181,12 @@ class ArticleCluster(BaseModel):
 
 
 class CardContent(BaseModel):
-    """Deterministyczna treść karty (bez linków źródłowych)."""
+    """Deterministyczna treść karty wraz ze źródłem cytowanego fragmentu."""
 
     title: str = Field(min_length=1)
     what_happened: str = Field(min_length=1)
+    lead_source_name: Optional[str] = None
+    lead_source_url: Optional[str] = None
 
 
 class SourceItem(BaseModel):
@@ -211,6 +213,8 @@ class Card(BaseModel):
     category: Category
     title: str = Field(min_length=1)
     what_happened: str = Field(min_length=1)
+    lead_source_name: Optional[str] = None
+    lead_source_url: Optional[str] = None
     source_count: int = Field(ge=1)
     publisher_count: int = Field(default=1, ge=1)
     sources: list[SourceItem] = Field(min_length=1)

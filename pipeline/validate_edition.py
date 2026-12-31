@@ -92,6 +92,10 @@ def validate_edition_data(
         _check_text_quality(
             f"{prefix}.what_happened", card.what_happened, MIN_SUMMARY_CHARS, errors
         )
+        if card.lead_source_url and not _is_valid_http_url(card.lead_source_url):
+            errors.append(
+                f"{prefix}.lead_source_url: niepoprawny URL {card.lead_source_url!r}"
+            )
 
         if card.source_count != len(card.sources):
             errors.append(

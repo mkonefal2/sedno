@@ -11,6 +11,9 @@ _STOPWORDS_SET = frozenset(POLISH_STOPWORDS)
 _SENTENCE_BOUNDARY_RE = re.compile(r"([.!?…])(\s+)")
 _WORD_RE = re.compile(r"(?u)\b[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ0-9]{4,}\b")
 
+CARD_LEAD_MAX_SENTENCES = 2
+CARD_LEAD_MAX_CHARS = 260
+
 _POLISH_ABBREVIATIONS = frozenset(
     {
         "m.in",
@@ -398,15 +401,20 @@ class DeterministicSummarizer:
         title_norm = fallback_title.lower().strip(" .!?")
         lead = article.cleaned_lead.strip()
         if lead and lead.lower().strip(" .!?") != title_norm:
-            return truncate_sentences(lead, max_sentences=3, max_chars=420)
+            return truncate_sentences(
+                lead,
+                max_sentences=CARD_LEAD_MAX_SENTENCES,
+                max_chars=CARD_LEAD_MAX_CHARS,
+            )
         return ""
 
     def summarize_cluster(self, cluster: ArticleCluster) -> CardContent:
-        """Wybiera tytuł i lead reprezentanta; przy braku lub bardzo krótkim leadzie dobiera lepszy z klastra."""
+        """Wybiera tytuł i krótki lead reprezentanta; przy braku/powtórzeniu dobiera lepszy z klastra."""
         outlier_flags = _cluster_outlier_flags(cluster)
         best_idx = self._select_best_index(cluster, outlier_flags)
         rep = cluster.articles[best_idx]
         title = rep.cleaned_title or rep.original_title
+        lead_article = rep
 
         what_happened = self._lead_for_article(rep, title)
         if not what_happened or len(what_happened) < 40:
@@ -424,11 +432,23 @@ class DeterministicSummarizer:
                 lead = self._lead_for_article(cluster.articles[idx], title)
                 if lead and len(lead) >= 60:
                     what_happened = lead
+                    lead_article = cluster.articles[idx]
                     break
                 if not what_happened and lead:
                     what_happened = lead
+                    lead_article = cluster.articles[idx]
 
         if not what_happened:
-            what_happened = truncate_sentences(title, max_sentences=2, max_chars=240)
+            what_happened = truncate_sentences(
+                title,
+                max_sentences=CARD_LEAD_MAX_SENTENCES,
+                max_chars=min(240, CARD_LEAD_MAX_CHARS),
+            )
+            lead_article = rep
 
-        return CardContent(title=title, what_happened=what_happened)
+        return CardContent(
+            title=title,
+            what_happened=what_happened,
+            lead_source_name=lead_article.source_name,
+            lead_source_url=lead_article.url,
+        )

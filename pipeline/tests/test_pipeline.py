@@ -776,6 +776,8 @@ def test_sources_yaml_and_latest_json_are_valid() -> None:
     assert len(edition.sources_registry) == sum(1 for s in sources if s.enabled)
     assert all(card.source_count == len(card.sources) for card in edition.cards)
     assert all(1 <= card.publisher_count <= card.source_count for card in edition.cards)
+    assert all(len(card.what_happened) <= 265 for card in edition.cards)
+    assert all(card.lead_source_name and card.lead_source_url for card in edition.cards)
     assert all("why_it_matters" not in c for c in mock_data["cards"])
 
 
@@ -2006,6 +2008,79 @@ def test_filter_noise_edge_cases_preserves_policy_and_drops_fillers() -> None:
     ]
     kept, _ = filter_noise_articles([*fillers, *keepers])
     assert {a.url for a in kept} == {a.url for a in keepers}
+
+
+def test_summarizer_caps_lead_to_short_excerpt_and_sets_attribution() -> None:
+    summarizer = DeterministicSummarizer()
+
+    # 1. Długi lead reprezentanta zostaje przycięty do <= 2 zdań i <= 260 znaków,
+    #    a atrybucja wskazuje dokładnie reprezentanta.
+    long_lead = (
+        "Pierwsze zdanie opisuje główną decyzję regulatora rynku finansowego w Warszawie oraz jej bezpośredni wpływ na banki komercyjne i klientów indywidualnych. "
+        "Drugie zdanie wyjaśnia harmonogram wdrażania nowych wymogów kapitałowych zaplanowany na najbliższe kwartały. "
+        "Trzecie zdanie nie powinno się już zmieścić w krótkim fragmencie depeszy na karcie."
+    )
+    direct_cluster = ArticleCluster(
+        cluster_id="short-lead-direct",
+        category="Gospodarka",
+        articles=[
+            _make_article(
+                "Puls Biznesu",
+                "Gospodarka",
+                "dziennik",
+                "KNF wprowadza nowe wymogi kapitałowe dla banków komercyjnych",
+                long_lead,
+                "https://www.pb.pl/knf-wymogi",
+                tier=1,
+            ),
+            _make_article(
+                "Bankier.pl",
+                "Gospodarka",
+                "branzowe",
+                "Nowe wymogi kapitałowe KNF dla banków od przyszłego roku",
+                "Krótki opis decyzji nadzorcy.",
+                "https://www.bankier.pl/knf-wymogi",
+                tier=2,
+            ),
+        ],
+    )
+    direct_content = summarizer.summarize_cluster(direct_cluster)
+    assert len(direct_content.what_happened) <= 260
+    assert "Trzecie zdanie" not in direct_content.what_happened
+    assert direct_content.lead_source_name == "Puls Biznesu"
+    assert direct_content.lead_source_url == "https://www.pb.pl/knf-wymogi"
+
+    # 2. Gdy reprezentant ma lead identyczny z tytułem i następuje fallback,
+    #    atrybucja wskazuje faktyczne źródło cytowanego fragmentu.
+    fallback_cluster = ArticleCluster(
+        cluster_id="short-lead-fallback",
+        category="Polska",
+        articles=[
+            _make_article(
+                "Rzeczpospolita",
+                "Polska",
+                "dziennik",
+                "Sejm przyjął nowelizację ustawy o usługach cyfrowych w Polsce",
+                "Sejm przyjął nowelizację ustawy o usługach cyfrowych w Polsce",
+                "https://www.rp.pl/cyfrowe-rep",
+                tier=1,
+            ),
+            _make_article(
+                "Dziennik Gazeta Prawna",
+                "Polska",
+                "dziennik",
+                "Nowelizacja ustawy o usługach cyfrowych przyjęta przez Sejm",
+                "Posłowie uchwalili nowe przepisy regulujące działanie platform internetowych oraz obowiązki usuwania nielegalnych treści w sieci.",
+                "https://www.gazetaprawna.pl/cyfrowe-fb",
+                tier=1,
+            ),
+        ],
+    )
+    fb_content = summarizer.summarize_cluster(fallback_cluster)
+    assert fb_content.lead_source_name == "Dziennik Gazeta Prawna"
+    assert fb_content.lead_source_url == "https://www.gazetaprawna.pl/cyfrowe-fb"
+    assert "Posłowie uchwalili" in fb_content.what_happened
+    assert len(fb_content.what_happened) <= 260
 
 
 
