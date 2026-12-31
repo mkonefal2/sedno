@@ -1,305 +1,328 @@
 {
   "edition_date": "2026-12-31",
-  "generated_at": "2026-12-31T10:38:06+01:00",
+  "generated_at": "2026-12-31T11:09:22+01:00",
   "next_edition_at": "2027-01-01T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
     {
-      "id": "swiat-bardzo-powazny-wypadek-autokaru-w-turcji",
+      "id": "swiat-rozpocza-sie-noworoczny-rozejm-miedzy-ukraina-a-rosja-potr",
       "category": "Świat",
-      "title": "Tragedia w Turcji. Autokar z pasażerami stoczył się z nasypu",
-      "what_happened": "Co najmniej 23 osoby zginęły, a 25 zostało rannych w wypadku autokaru, do którego doszło w czwartek w prowincji Erzurum na północnym wschodzie Turcji - przekazał minister spraw wewnętrznych Mustafa Ciftci, cytowany przez agencję AFP.",
-      "lead_source_name": "Bankier.pl",
-      "lead_source_url": "https://www.bankier.pl/wiadomosc/tragedia-w-turcji-autokar-z-pasazerami-stoczyl-sie-z-nasypu-9244778.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "title": "Rozpoczął się noworoczny rozejm między Ukrainą a Rosją. Potrwa 48 godzin",
+      "what_happened": "O godz. 22.01 czasu polskiego rozpoczęło się noworoczne zawieszenie broni między Ukrainą a Rosją. Wynegocjowany przy udziale USA rozejm potrwa dwie doby.",
+      "lead_source_name": "Rzeczpospolita — Świat",
+      "lead_source_url": "https://www.rp.pl/konflikty-zbrojne/art45702461-rozpoczal-sie-noworoczny-rozejm-miedzy-ukraina-a-rosja-potrwa-48-godzin",
       "source_count": 8,
       "publisher_count": 8,
       "sources": [
         {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Rozpoczął się noworoczny rozejm między Ukrainą a Rosją. Potrwa 48 godzin",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45702461-rozpoczal-sie-noworoczny-rozejm-miedzy-ukraina-a-rosja-potrwa-48-godzin"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Rozpoczął się noworoczny rozejm na Ukrainie. Kijów apeluje do obywateli o czujność",
+          "url": "https://niezalezna.pl/swiat/rozpoczal-sie-noworoczny-rozejm-na-ukrainie-kijow-apeluje-do-obywateli-o-czujnosc/587523"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Rozpoczyna się noworoczne zawieszenie broni w Ukrainie",
+          "url": "https://wiadomosci.onet.pl/swiat/rozpoczyna-sie-noworoczne-zawieszenie-broni-w-ukrainie/krzrep4"
+        },
+        {
           "name": "TVN24 — Świat",
           "profile": "nadawca",
           "publisher_group": "Warner Bros. Discovery",
-          "original_title": "\"Bardzo poważny\" wypadek autokaru w Turcji",
-          "url": "https://tvn24.pl/swiat/turcja-wypadek-autokaru-zginely-co-najmniej-23-osoby-st9411618"
+          "original_title": "Noworoczny rozejm w Ukrainie. Zawieszenie broni potrwa dwie doby",
+          "url": "https://tvn24.pl/swiat/rozejm-na-calym-terytorium-ukrainy-i-morzu-czarnym-jest-komunikat-sztabu-st9411545"
+        },
+        {
+          "name": "Polsat News — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Rusza noworoczne zawieszenie broni. Komunikat z Kijowa",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/rusza-noworoczne-zawieszenie-broni-komunikat-z-kijowa/"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Wojna w Ukrainie. Rozpoczęło się noworoczne zawieszenie broni",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33199438,wojna-w-ukrainie-rozpoczelo-sie-noworoczne-zawieszenie-broni.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Ruszają dwa dni rozejmu w Ukrainie. Znany jest też termin kolejnego",
+          "url": "https://www.bankier.pl/wiadomosc/ruszaja-dwa-dni-rozejmu-w-ukrainie-znany-jest-tez-termin-kolejnego-9244764.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
           "name": "Euronews PL",
           "profile": "nadawca",
           "publisher_group": "Euronews",
-          "original_title": "Autokar turystyczny spadł w przepaść w Turcji. Co najmniej 23 osoby nie żyją, 26 jest rannych",
-          "url": "https://pl.euronews.com/2026/12/31/autokar-turystyczny-spadl-w-przepasc-w-turcji-co-najmniej-23-osoby-nie-zyja-26-jest-rannyc"
+          "original_title": "Rozejm noworoczny między Rosją a Ukrainą wszedł w życie. Obowiązuje 48 godzin",
+          "url": "https://pl.euronews.com/2026/12/31/rozejm-noworoczny-miedzy-rosja-a-ukraina-wszedl-w-zycie-obowiazuje-48-godzin"
+        }
+      ]
+    },
+    {
+      "id": "swiat-trump-po-rozmowie-z-putinem-czuje-ze-chciaby-zakonczyc-woj",
+      "category": "Świat",
+      "title": "Trump po rozmowie z Putinem: Czuję, że chciałby zakończyć wojnę",
+      "what_happened": "Donald Trump poinformował o rozmowie z Władimirem Putinem i zapowiedział uwolnienie kolejnych jeńców oraz wymianę więźniów między Rosją a Ukrainą. Amerykański prezydent ocenił, że rosyjski przywódca chce zakończenia wojny.",
+      "lead_source_name": "Rzeczpospolita — Świat",
+      "lead_source_url": "https://www.rp.pl/konflikty-zbrojne/art45700521-trump-po-rozmowie-z-putinem-czuje-ze-chcialby-zakonczyc-wojne",
+      "source_count": 7,
+      "publisher_count": 7,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Trump po rozmowie z Putinem: Czuję, że chciałby zakończyć wojnę",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45700521-trump-po-rozmowie-z-putinem-czuje-ze-chcialby-zakonczyc-wojne"
         },
         {
-          "name": "Bankier.pl",
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Trump rozmawiał z Putinem o wojnie w Ukrainie. „Mam silne przeczucie”",
+          "url": "https://www.gazetaprawna.pl/wiadomosci/swiat/artykuly/11424105,trump-rozmawial-z-putinem-o-wojnie-w-ukrainie.html"
+        },
+        {
+          "name": "Defence24",
           "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Tragedia w Turcji. Autokar z pasażerami stoczył się z nasypu",
-          "url": "https://www.bankier.pl/wiadomosc/tragedia-w-turcji-autokar-z-pasazerami-stoczyl-sie-z-nasypu-9244778.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Trump: Rozmawiałem z Putinem, mam poczucie, że chce zakończyć wojnę z Ukrainą",
+          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/trump-rozmawialem-z-putinem-mam-poczucie-ze-chce-zakonczyc-wojne-z-ukraina"
         },
         {
-          "name": "Onet — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Tragedia w Turcji. Ponad 20 osób zginęło w wypadku autobusu",
-          "url": "https://wiadomosci.onet.pl/swiat/gigantyczna-tragedia-w-turcji-ponad-20-osob-zginelo-w-wypadku-autobusu/5p4fecl"
-        },
-        {
-          "name": "wPolityce.pl — Świat",
-          "profile": "portal",
-          "publisher_group": "Fratria",
-          "original_title": "Tragedia w Turcji. Co najmniej 23 ofiary śmiertelne",
-          "url": "https://wpolityce.pl/swiat/tragedia-w-turcji-co-najmniej-23-ofiary-smiertelne,452683"
+          "name": "Polsat News — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "\"Chciałby zakończyć wojnę\". Trump po rozmowie z Putinem",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/chcialby-zakonczyc-wojne-trump-po-rozmowie-z-putinem/"
         },
         {
           "name": "Niezależna.pl",
           "profile": "portal",
           "publisher_group": "Słowo Niezależne",
-          "original_title": "Autokar wypadł z drogi. 23 osoby nie żyją",
-          "url": "https://niezalezna.pl/swiat/autokar-wypadl-z-drogi-23-osoby-nie-zyja/587540"
+          "original_title": "„Mam przeczucie, że chce zakończyć wojnę”. Trump poinformował o nowej rozmowie z Putinem",
+          "url": "https://niezalezna.pl/swiat/mam-przeczucie-ze-chce-zakonczyc-wojne-trump-poinformowal-o-nowej-rozmowie-z-putinem/587495"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
           "profile": "portal",
           "publisher_group": "Grupa Agora",
-          "original_title": "Tragiczny wypadek autobusu w Turcji. Zginęły 23 osoby",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33199515,tragiczny-wypadek-autobusu-w-turcji-zginely-23-osoby.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+          "original_title": "Trump rozmawiał z Putinem. \"Mam silne przeczucie, że chciałby zakończyć wojnę\"",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33199012,trump-rozmawial-z-putinem-mam-silne-przeczucie-ze-chcialby.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
-          "name": "Interia — Świat",
-          "profile": "portal",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Autokar spadł z nasypu. Tragiczny bilans wypadku w Turcji",
-          "url": "https://wydarzenia.interia.pl/zagranica/news-autokar-spadl-z-nasypu-tragiczny-bilans-wypadku-w-turcji,nId,23594718"
+          "name": "TVN24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Trump ma poczucie, że Putin chce zakończyć wojnę. A w Polsce w ciągu dnia dwa alerty o atakach w Ukrainie",
+          "url": "https://tvn24.pl/swiat/donald-trump-rozmawial-z-wladimirem-putinem-mowili-o-pokoju-w-tym-czasie-rosja-zaatakowala-ukraine-st9411203"
         }
       ]
     },
     {
-      "id": "gospodarka-gus-poda-wstepne-dane-o-grudniowej-inflacji-ceny-lekk",
+      "id": "gospodarka-prezydent-karol-nawrocki-powoa-dr-jarosawa-kujawskieg",
       "category": "Gospodarka",
-      "title": "GUS podał wstępne dane o grudniowej inflacji. Ceny lekko wzrosły w końcówce roku",
-      "what_happened": "W grudniu 2026 r. inflacja cen konsumenckich w polskiej gospodarce odnotowała wzrost, wynika z wstępnych danych opublikowanych przez Główny Urząd Statystyczny.",
-      "lead_source_name": "Puls Biznesu",
-      "lead_source_url": "https://www.pb.pl/gus-podal-wstepne-dane-o-grudniowej-inflacji-ceny-lekko-wzrosly-w-koncowce-roku-1272924",
-      "source_count": 5,
-      "publisher_count": 5,
+      "title": "Prezydent Karol Nawrocki powołał dr. Jarosława Kujawskiego na członka RPP",
+      "what_happened": "Prezydent Karol Nawrocki powołał z dniem 2 stycznia 2027 r. Jarosława Kujawskiego na członka Rady Polityki Pieniężnej - poinformował w środę rzecznik prezydenta Rafał Leśkiewicz.",
+      "lead_source_name": "Parkiet",
+      "lead_source_url": "https://www.parkiet.com/gospodarka-krajowa/art45702141-prezydent-karol-nawrocki-powolal-dr-jaroslawa-kujawskiego-na-czlonka-rpp",
+      "source_count": 9,
+      "publisher_count": 7,
       "sources": [
+        {
+          "name": "Parkiet",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Prezydent Karol Nawrocki powołał dr. Jarosława Kujawskiego na członka RPP",
+          "url": "https://www.parkiet.com/gospodarka-krajowa/art45702141-prezydent-karol-nawrocki-powolal-dr-jaroslawa-kujawskiego-na-czlonka-rpp"
+        },
         {
           "name": "Puls Biznesu",
           "profile": "dziennik",
           "publisher_group": "Bonnier Business Polska",
-          "original_title": "GUS podał wstępne dane o grudniowej inflacji. Ceny lekko wzrosły w końcówce roku",
-          "url": "https://www.pb.pl/gus-podal-wstepne-dane-o-grudniowej-inflacji-ceny-lekko-wzrosly-w-koncowce-roku-1272924"
+          "original_title": "Prezydent powołał Jarosława Kujawskiego na członka RPP",
+          "url": "https://www.pb.pl/prezydent-powolal-jaroslawa-kujawskiego-na-czlonka-rpp-1272909"
         },
         {
-          "name": "Rzeczpospolita",
+          "name": "Rzeczpospolita — Ekonomia",
           "profile": "dziennik",
           "publisher_group": "Gremi Media",
-          "original_title": "Inflacja w grudniu lekko w górę. Są nowe dane GUS",
-          "url": "https://www.rp.pl/dane-gospodarcze/art45703621-inflacja-w-grudniu-lekko-w-gore-sa-nowe-dane-gus"
+          "original_title": "Nowy członek Rady Polityki Pieniężnej. Decyzja Karola Nawrockiego",
+          "url": "https://www.rp.pl/banki/art45702041-nowy-czlonek-rady-polityki-pienieznej-decyzja-karola-nawrockiego"
         },
         {
-          "name": "Business Insider Polska",
+          "name": "Niezależna.pl",
           "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Tak kończymy rok 2026 pod względem inflacji. GUS publikuje dane o wzroście cen",
-          "url": "https://businessinsider.com.pl/gospodarka/tyle-wyniosla-inflacja-w-polsce-w-grudniu-i-calym-2026-r-najnowsze-dane-gus/zk27tkd"
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Nowe powołanie do Rady Polityki Pieniężnej. Prezydent Nawrocki postawił na eksperta ds. finansów",
+          "url": "https://niezalezna.pl/polityka/nowe-powolanie-do-rady-polityki-pienieznej-prezydent-nawrocki-postawil-na-eksperta-ds-finansow/587512"
+        },
+        {
+          "name": "wPolityce.pl — Gospodarka",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "Ważna nominacja prezydenta. Nowe nazwisko w Radzie Polityki Pieniężnej",
+          "url": "https://wpolityce.pl/gospodarka/wazna-nominacja-prezydenta-nowe-nazwisko-w-radzie-polityki-pienieznej,452526"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Nowy członek Rady Polityki Pieniężnej. Wiadomo, kiedy obejmie funkcję",
+          "url": "https://biznes.interia.pl/gospodarka/news-nowy-czlonek-rady-polityki-pienieznej-znamy-jego-nazwisko,nId,23594638"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Jarosław Kujawski nowym członkiem Rady Polityki Pieniężnej. Jest podpis prezydenta",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/jaroslaw-kujawski-nowym-czlonkiem-rady-polityki-pienieznej-jest-podpis-prezydenta/"
         },
         {
           "name": "TVN24 — Biznes",
           "profile": "nadawca",
           "publisher_group": "Warner Bros. Discovery",
-          "original_title": "\"Czy to inflacyjny alarm?\" Tak rosły ceny w grudniu",
-          "url": "https://tvn24.pl/biznes/pieniadze/inflacja-w-polsce-w-grudniu-2026-roku-szybki-szacunek-gus-st9411650"
+          "original_title": "Prezydent powołał nowego członka Rady Polityki Pieniężnej",
+          "url": "https://tvn24.pl/biznes/z-kraju/prezydent-powolal-nowego-czlonka-rady-polityki-pienieznej-st9411366"
         },
         {
           "name": "RMF24 — Fakty",
           "profile": "nadawca",
           "publisher_group": "Grupa RMF",
-          "original_title": "Jaka inflacja w grudniu? GUS podał najnowsze dane",
-          "url": "https://www.rmf24.pl/fakty/ekonomia/news-jaka-inflacja-w-grudniu-gus-podal-najnowsze-dane,nIdn,1032351"
+          "original_title": "Prezydent Karol Nawrocki powołał nowego członka RPP",
+          "url": "https://www.rmf24.pl/fakty/ekonomia/news-prezydent-karol-nawrocki-powolal-nowego-czlonka-rpp,nIdn,1032303"
         }
       ]
     },
     {
-      "id": "polska-lawina-porwaa-polskich-wspinaczy-ratowao-ich-14-sowackich",
+      "id": "polska-prokuratura-umorzya-sledztwo-w-sprawie-mieszkania-daniela",
       "category": "Polska",
-      "title": "Polscy wspinacze porwani przez lawinę. Akcja ratunkowa trwała całą noc",
-      "what_happened": "W czwartek nad ranem zakończyła się akcja ratunkowa w Dolinie Staroleśnej w słowackiej części Tatr, gdzie w środę dwóch polskich wspinaczy wyzwoliło lawinę śnieżną.",
-      "lead_source_name": "WP Wiadomości",
-      "lead_source_url": "https://wiadomosci.wp.pl/polscy-wspinacze-porwani-przez-lawine-akcja-ratunkowa-trwala-cala-noc-7367500143249824a",
-      "source_count": 5,
-      "publisher_count": 5,
-      "sources": [
-        {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Lawina porwała polskich wspinaczy. Ratowało ich 14 słowackich ratowników",
-          "url": "https://niezalezna.pl/polska/lawina-porwala-polskich-wspinaczy-ratowalo-ich-14-slowackich-ratownikow/587548"
-        },
-        {
-          "name": "WP Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "Polscy wspinacze porwani przez lawinę. Akcja ratunkowa trwała całą noc",
-          "url": "https://wiadomosci.wp.pl/polscy-wspinacze-porwani-przez-lawine-akcja-ratunkowa-trwala-cala-noc-7367500143249824a"
-        },
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Akcja ratunkowa w Tatrach. Polscy wspinacze porwani przez lawinę na Słowacji",
-          "url": "https://wiadomosci.onet.pl/swiat/akcja-ratunkowa-w-tatrach-polscy-wspinacze-porwani-przez-lawine-na-slowacji/197sd2w"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Grupa Agora",
-          "original_title": "Polscy wspinacze porwani przez lawinę. Ratownicy ruszyli na pomoc bez śmigłowca",
-          "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33199531,polscy-wspinacze-porwani-przez-lawine-ratownicy-ruszyli-na.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "RMF24 — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Polscy wspinacze porwani przez lawinę w słowackich Tatrach",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-polscy-wspinacze-porwani-przez-lawine-w-slowackich-tatrach,nIdn,1032340"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-juz-co-dziesiata-hipoteka-moze-trafiac-do-cudzoziemca",
-      "category": "Gospodarka",
-      "title": "Już co dziesiąta hipoteka może trafiać do cudzoziemca. Kupują nie tylko Ukraińcy",
-      "what_happened": "Wartość hipotek udzielonych zagranicznym klientom rośnie w tempie kilkudziesięciu procent rocznie. Zmienia się też profil imigracji: przybywa osób dobrze zarabiających i myślących o pozostaniu w Polsce na dłużej.",
-      "lead_source_name": "Rzeczpospolita — Ekonomia",
-      "lead_source_url": "https://www.rp.pl/nieruchomosci-mieszkaniowe/art45694391-juz-co-dziesiata-hipoteka-moze-trafiac-do-cudzoziemca-kupuja-nie-tylko-ukraincy",
-      "source_count": 4,
-      "publisher_count": 4,
-      "sources": [
-        {
-          "name": "Rzeczpospolita — Ekonomia",
-          "profile": "dziennik",
-          "publisher_group": "Gremi Media",
-          "original_title": "Już co dziesiąta hipoteka może trafiać do cudzoziemca. Kupują nie tylko Ukraińcy",
-          "url": "https://www.rp.pl/nieruchomosci-mieszkaniowe/art45694391-juz-co-dziesiata-hipoteka-moze-trafiac-do-cudzoziemca-kupuja-nie-tylko-ukraincy"
-        },
-        {
-          "name": "Infor.pl — Prawo",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Infor PL",
-          "original_title": "Co dziesiąta hipoteka dla cudzoziemca? Nowe dane pokazują skalę zjawiska",
-          "url": "https://www.infor.pl/prawo/nowosci-prawne/7738031,co-dziesiata-hipoteka-dla-cudzoziemca-nowe-dane-pokazuja-skale-zjawiska-bik.html"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Media: co dziesiąta hipoteka trafia do cudzoziemca. Tak zmienia się profil imigracji do Polski",
-          "url": "https://tvn24.pl/biznes/nieruchomosci/kredytobiorcy-zza-granicy-co-dziesiata-hipoteka-trafia-do-cudzoziemca-tak-zmienia-sie-profil-imigracji-do-polski-st9410358"
-        },
-        {
-          "name": "Money.pl",
-          "profile": "portal",
-          "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "Imigranci biorą kredyty, chcą zostać na dłużej. Pożyczają więcej niż Polacy",
-          "url": "https://www.money.pl/banki/imigranci-biora-kredyty-chca-zostac-na-dluzej-pozyczaja-wiecej-niz-polacy-7367099204237792a.html"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-trump-blokuje-chinskie-samochody-w-usa-zakaz-moze-obo",
-      "category": "Gospodarka",
-      "title": "Trump blokuje chińskie samochody w USA. Zakaz może obowiązywać co najmniej do 2042 roku",
-      "what_happened": "Donald Trump podpisał ustawę, która praktycznie zamyka amerykański rynek przed chińskimi samochodami.",
-      "lead_source_name": "Puls Biznesu",
-      "lead_source_url": "https://www.pb.pl/trump-blokuje-chinskie-samochody-w-usa-zakaz-moze-obowiazywac-co-najmniej-do-2042-roku-1272919",
-      "source_count": 5,
-      "publisher_count": 4,
-      "sources": [
-        {
-          "name": "Puls Biznesu",
-          "profile": "dziennik",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Trump blokuje chińskie samochody w USA. Zakaz może obowiązywać co najmniej do 2042 roku",
-          "url": "https://www.pb.pl/trump-blokuje-chinskie-samochody-w-usa-zakaz-moze-obowiazywac-co-najmniej-do-2042-roku-1272919"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Sprzedaż i produkcja aut z Chin zakazana w USA. Trump zdecydował",
-          "url": "https://tvn24.pl/biznes/ze-swiata/usa-sprzedaz-i-produkcja-aut-z-chin-zakazana-donald-trump-zdecydowal-st9411666"
-        },
-        {
-          "name": "Business Insider Polska",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Trump zamyka USA na chińskie samochody. Zakaz może obowiązywać do 2042 r.",
-          "url": "https://businessinsider.com.pl/technologie/motoryzacja/trump-blokuje-chinskie-samochody-w-usa-zakaz-do-2042-r/wd4rpl5"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Zakaz sprzedaży chińskich samochodów. Trump podpisał ustawę",
-          "url": "https://niezalezna.pl/swiat/zakaz-sprzedazy-chinskich-samochodow-trump-podpisal-ustawe/587537"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Amerykanie nie kupią tanich elektryków z Chin. Trump zakazał to ustawą",
-          "url": "https://www.bankier.pl/wiadomosc/amerykanie-nie-kupia-tanich-elektrykow-z-chin-trump-zakazal-to-ustawa-9244769.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        }
-      ]
-    },
-    {
-      "id": "polska-biedronka-i-lidl-sa-dzis-w-sylwestra-otwarte-najduzej-do",
-      "category": "Polska",
-      "title": "Biedronka i Lidl są dziś w sylwestra otwarte najdłużej – do której. Do jakich godzin 31.12.2026 i w jakich sklepach można zrobić zakupy",
-      "what_happened": "Dziś czwartek, ostatni dzień 2026 r. jest dla wielu osób dniem pracy. Tylko ci, którzy dodatkowego dnia wolnego za drugi dzień świąt przypadający w sobotę 26 grudnia nie odebrali już w środę 23 lub w poniedziałek 28 grudnia, mają dziś wolne.",
+      "title": "Śledztwo ws. mieszkania Daniela Obajtka umorzone. Nie wykazano powiązań",
+      "what_happened": "Prokuratura Okręgowa w Warszawie zakończyła umorzeniem śledztwo dotyczące zakupu przez ówczesnego prezesa PKN Orlen Daniela Obajtka mieszkania po cenie niższej od rynkowej w 2018 r. w zamian za sponsoring.",
       "lead_source_name": "Dziennik Gazeta Prawna",
-      "lead_source_url": "https://www.gazetaprawna.pl/wiadomosci/artykuly/11424262,biedronka-i-lidl-sa-dzis-w-sylwestra-otwarte-najdluzej-do-ktorej-do.html",
-      "source_count": 4,
-      "publisher_count": 4,
+      "lead_source_url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424000,obajtek-zakup-mieszkania-prof-bud-umorzenie-sledztwa.html",
+      "source_count": 7,
+      "publisher_count": 6,
       "sources": [
         {
           "name": "Dziennik Gazeta Prawna",
           "profile": "dziennik",
           "publisher_group": "Grupa Infor PL",
-          "original_title": "Biedronka i Lidl są dziś w sylwestra otwarte najdłużej – do której. Do jakich godzin 31.12.2026 i w jakich sklepach można zrobić zakupy",
-          "url": "https://www.gazetaprawna.pl/wiadomosci/artykuly/11424262,biedronka-i-lidl-sa-dzis-w-sylwestra-otwarte-najdluzej-do-ktorej-do.html"
+          "original_title": "Prokuratura umorzyła śledztwo w sprawie mieszkania Daniela Obajtka. Jest decyzja",
+          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424000,obajtek-zakup-mieszkania-prof-bud-umorzenie-sledztwa.html"
         },
         {
           "name": "Niezależna.pl",
           "profile": "portal",
           "publisher_group": "Słowo Niezależne",
-          "original_title": "Sylwester 2026. Do której będą otwarte sklepy?",
-          "url": "https://niezalezna.pl/polska/sylwester-2026-do-ktorej-beda-otwarte-sklepy/587536"
+          "original_title": "Kapiszon zamiast afery! Prokuratura umarza śledztwo ws. Obajtka. \"To było totalne kłamstwo!\"",
+          "url": "https://niezalezna.pl/polska/kapiszon-zamiast-afery-prokuratura-umarza-sledztwo-ws-obajtka-to-bylo-totalne-klamstwo/587489"
         },
         {
-          "name": "TVN24 — Biznes",
+          "name": "Polsat News — Polska",
           "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "W jakich godzinach zrobimy zakupy w sylwestra i Nowy Rok? Jedna sieć otwarta dłużej",
-          "url": "https://tvn24.pl/biznes/handel/godziny-otwarcia-sklepow-w-sylwestra-i-nowy-rok-2026-2027-gdzie-zrobimy-zakupy-st9410696"
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Śledztwo ws. Daniela Obajtka. Jest decyzja prokuratury",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/sledztwo-ws-daniela-obajtka-jest-decyzja-prokuratury/"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest decyzja prokuratury",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33198689,sledztwo-ws-mieszkania-daniela-obajtka-umorzone-jest-decyzja.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka. Jest ruch prokuratury",
+          "url": "https://biznes.interia.pl/finanse/news-koniec-sprawy-mieszkania-obajtka-nowe-informacje-z-prokuratu,nId,23594514"
         },
         {
           "name": "RMF24 — Fakty",
           "profile": "nadawca",
           "publisher_group": "Grupa RMF",
-          "original_title": "Sklepy otwarte w sylwestra 2026. Gdzie zrobić zakupy 31 grudnia?",
-          "url": "https://www.rmf24.pl/fakty/ekonomia/news-sklepy-otwarte-w-sylwestra-2026-gdzie-zrobic-zakupy-31-grudn,nIdn,1032047"
+          "original_title": "Śledztwo ws. mieszkania Daniela Obajtka umorzone. Nie wykazano powiązań",
+          "url": "https://www.rmf24.pl/regiony/warszawa/news-sledztwo-ws-mieszkania-daniela-obajtka-umorzone-nie-wykazano,nIdn,1032262"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Śledztwo w sprawie mieszkania Daniela Obajtka umorzone",
+          "url": "https://tvn24.pl/polska/daniel-obajtek-i-sprawa-zakupu-mieszkania-w-warszawie-prokuratura-umorzyla-sledztwo-st9410849"
         }
       ]
     },
     {
-      "id": "swiat-tragedia-w-leverkusen-nie-zyje-osiem-osob-prokuratura-bada",
+      "id": "polska-sedzia-maria-turek-odsunieta-od-sprawy-romanowskiego-chod",
+      "category": "Polska",
+      "title": "Sędzia Maria Turek odsunięta od sprawy Romanowskiego. Chodzi o wątpliwości dotyczące bezstronności",
+      "what_happened": "Sąd Apelacyjny w Warszawie przychylił się do wniosku obrony Marcina Romanowskiego i zdecydował o wyłączeniu sędzi Marii Turek z rozpoznawania zażalenia dotyczącego decyzji o przyznaniu byłemu wiceministrowi sprawiedliwości listu żelaznego.",
+      "lead_source_name": "Dziennik Gazeta Prawna",
+      "lead_source_url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424040,sprawa-romanowskiego-wniosek-obrony-uwzgledniony.html",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Sędzia Maria Turek odsunięta od sprawy Romanowskiego. Chodzi o wątpliwości dotyczące bezstronności",
+          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11424040,sprawa-romanowskiego-wniosek-obrony-uwzgledniony.html"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Żurek chciał rozliczać sędziów, a sam stał się problemem. Sąd wyłączył sędzię ze sprawy Romanowskiego",
+          "url": "https://niezalezna.pl/polska/zurek-chcial-rozliczac-sedziow-a-sam-stal-sie-problemem-sad-wylaczyl-sedzie-ze-sprawy-romanowskiego/587502"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Co z listem żelaznym dla Marcina Romanowskiego. Sędzia Maria Turek wyłączona",
+          "url": "https://tvn24.pl/polska/co-z-listem-zelaznym-dla-marcina-romanowskiego-sedzia-maria-turek-wylaczona-st9411518"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Sędzia odsunięta od sprawy Romanowskiego. Sąd uwzględnił wniosek obrony",
+          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33199071,sedzia-odsunieta-od-sprawy-romanowskiego-sad-uwzglednil-wniosek.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Rozpoznanie zażalenia ws. listu żelaznego dla Romanowskiego. Sędzia Turek wyłączona",
+          "url": "https://www.rmf24.pl/fakty/polska/news-rozpoznanie-zazalenia-ws-listu-zelaznego-dla-romanowskiego-s,nIdn,1032274"
+        }
+      ]
+    },
+    {
+      "id": "swiat-nasi-ludzie-wracaja-zeenski-poinformowa-o-uwolnieniu-350-u",
       "category": "Świat",
-      "title": "Tragedia w Leverkusen: Nie żyje osiem osób. Prokuratura bada sprawę eksplozji",
-      "what_happened": "Liczba ofiar śmiertelnych zawalenia się budynku mieszkalnego w Leverkusen na zachodzie Niemiec wzrosła do ośmiu – poinformowała w środę straż pożarna. Służby podejrzewają, że pod gruzami nie ma już osób zaginionych.",
-      "lead_source_name": "Rzeczpospolita — Świat",
-      "lead_source_url": "https://www.rp.pl/spoleczenstwo/art45698741-tragedia-w-leverkusen-nie-zyje-osiem-osob-prokuratura-bada-sprawe-eksplozji",
+      "title": "Zełenski: w ramach trzeciego etapu wymiany jeńców do domu powróciło 350 Ukraińców",
+      "what_happened": "W ramach trzeciego etapu wielkiej wymiany jeńców z Rosją do ojczyzny powróciło w środę 350 ukraińskich żołnierzy – powiadomił prezydent Ukrainy Wołodymyr Zełenski.",
+      "lead_source_name": "Defence24",
+      "lead_source_url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/zelenski-w-ramach-trzeciego-etapu-wymiany-jencow-do-domu-powrocilo-350-ukraincow",
       "source_count": 4,
       "publisher_count": 4,
       "sources": [
@@ -307,142 +330,196 @@
           "name": "Rzeczpospolita — Świat",
           "profile": "dziennik",
           "publisher_group": "Gremi Media",
-          "original_title": "Tragedia w Leverkusen: Nie żyje osiem osób. Prokuratura bada sprawę eksplozji",
-          "url": "https://www.rp.pl/spoleczenstwo/art45698741-tragedia-w-leverkusen-nie-zyje-osiem-osob-prokuratura-bada-sprawe-eksplozji"
+          "original_title": "„Nasi ludzie wracają”. Zełenski poinformował o uwolnieniu 350 Ukraińców",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45700781-nasi-ludzie-wracaja-zelenski-poinformowal-o-uwolnieniu-350-ukraincow"
         },
         {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Katastrofa w Leverkusen. Spod gruzów wydobyto ciało ósmej ofiary",
-          "url": "https://niezalezna.pl/swiat/katastrofa-w-leverkusen-spod-gruzow-wydobyto-cialo-osmej-ofiary/587450"
+          "name": "Defence24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Zełenski: w ramach trzeciego etapu wymiany jeńców do domu powróciło 350 Ukraińców",
+          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/zelenski-w-ramach-trzeciego-etapu-wymiany-jencow-do-domu-powrocilo-350-ukraincow"
         },
         {
-          "name": "Euronews PL",
-          "profile": "nadawca",
-          "publisher_group": "Euronews",
-          "original_title": "Zawalenie budynku w Leverkusen. Osiem osób nie żyje, trwa usuwanie gruzów",
-          "url": "https://pl.euronews.com/video/2026/12/31/zawalenie-budynku-w-leverkusen-osiem-osob-nie-zyje-trwa-usuwanie-gruzow"
-        },
-        {
-          "name": "Deutsche Welle",
-          "profile": "nadawca",
-          "publisher_group": "Deutsche Welle (ARD)",
-          "original_title": "Zawalony dom w Leverkusen. Liczba ofiar wzrosła do ośmiu",
-          "url": "https://www.dw.com/pl/zawalony-dom-w-leverkusen-liczba-ofiar-wzrosła-do-ośmiu/a-80320659?maca=pol-rss-pol-all-1492-rdf"
-        }
-      ]
-    },
-    {
-      "id": "polska-nowe-ustalenia-ws-tragedii-w-pyskowicach-wiadomo-jak-zgin",
-      "category": "Polska",
-      "title": "Są wstępne ustalenia śledczych po tragedii na Śląsku. Podano przypuszczalną przyczynę śmierci dzieci",
-      "what_happened": "Śledczy badają okoliczności tragedii, do której doszło pod Gliwicami. Prokuratura poinformowała, że w tej chwili wiodącą wersją braną pod uwagę przez śledczych jest rozszerzone samobójstwo.",
-      "lead_source_name": "Niezależna.pl",
-      "lead_source_url": "https://niezalezna.pl/polska/sa-wstepne-ustalenia-sledczych-po-tragedii-na-slasku-podano-przypuszczalna-przyczyne-smierci-dzieci/587554",
-      "source_count": 4,
-      "publisher_count": 4,
-      "sources": [
-        {
-          "name": "WP Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "Nowe ustalenia ws. tragedii w Pyskowicach. Wiadomo, jak zginęły dzieci",
-          "url": "https://wiadomosci.wp.pl/nowe-informacje-ws-tragedii-w-pyskowicach-ojciec-udusil-dzieci-7367490571975072a"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Są wstępne ustalenia śledczych po tragedii na Śląsku. Podano przypuszczalną przyczynę śmierci dzieci",
-          "url": "https://niezalezna.pl/polska/sa-wstepne-ustalenia-sledczych-po-tragedii-na-slasku-podano-przypuszczalna-przyczyne-smierci-dzieci/587554"
-        },
-        {
-          "name": "Onet — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Nowe informacje po rodzinnej tragedii w pobliżu Gliwic. Wstępne ustalenia śledczych",
-          "url": "https://wiadomosci.onet.pl/slask/nowe-informacje-po-rodzinnej-tragedii-w-poblizu-gliwic-wstepne-ustalenia-sledczych/ebjsbcp"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Tragedia w Pyskowicach. Wstępne ustalenia śledczych po śmierci dzieci i ojca",
-          "url": "https://www.rmf24.pl/regiony/slaskie/news-tragedia-w-pyskowicach-wstepne-ustalenia-sledczych-po-smierc,nIdn,1032345"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-akcje-znanej-spoki-tanieja-ujawniono-nagranie-na-ktor",
-      "category": "Gospodarka",
-      "title": "Gucci w tarapatach. Szef właściciela marki mówił, że „doi” klientów. Akcje spadły",
-      "what_happened": "Luca de Meo, szef koncernu Kering, do którego należy Gucci, nazwał klientów wydających najwięcej na luksusowe produkty „szaleńcami” i powiedział, że firma „doi ich jak krowy”. Nagranie ze spotkania z pracownikami wywołało krytykę, a kurs akcji Kering spadł.",
-      "lead_source_name": "Rzeczpospolita",
-      "lead_source_url": "https://www.rp.pl/biznes/art45703501-gucci-w-tarapatach-szef-wlasciciela-marki-mowil-ze-doi-klientow-akcje-spadly",
-      "source_count": 4,
-      "publisher_count": 3,
-      "sources": [
-        {
-          "name": "Puls Biznesu",
+          "name": "Dziennik Gazeta Prawna",
           "profile": "dziennik",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Akcje znanej spółki tanieją. Ujawniono nagranie, na którym prezes mówi o „dojeniu” klientów",
-          "url": "https://www.pb.pl/znana-spolka-tanieje-po-ujawnieniu-nagrania-na-ktorym-prezes-mowi-o-dojeniu-najwiekszych-klientow-1272882"
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Kolejna wymiana jeńców między Ukrainą a Rosją. Do domu wróciło 350 żołnierzy",
+          "url": "https://www.gazetaprawna.pl/wiadomosci/swiat/artykuly/11424127,kolejna-wymiana-jencow-rosja-ukraina-trzeci-etap.html"
         },
         {
-          "name": "Rzeczpospolita",
-          "profile": "dziennik",
-          "publisher_group": "Gremi Media",
-          "original_title": "Gucci w tarapatach. Szef właściciela marki mówił, że „doi” klientów. Akcje spadły",
-          "url": "https://www.rp.pl/biznes/art45703501-gucci-w-tarapatach-szef-wlasciciela-marki-mowil-ze-doi-klientow-akcje-spadly"
-        },
-        {
-          "name": "Parkiet",
-          "profile": "dziennik",
-          "publisher_group": "Gremi Media",
-          "original_title": "Szef Gucciego nazwał bogatych klientów „szaleńcami”. Akcje poszły w dół",
-          "url": "https://www.parkiet.com/handel-i-konsumpcja/art45699741-szef-gucci-nazwal-bogatych-klientow-szalencami-akcje-poszly-w-dol"
-        },
-        {
-          "name": "TVN24 — Biznes",
+          "name": "TVN24 — Świat",
           "profile": "nadawca",
           "publisher_group": "Warner Bros. Discovery",
-          "original_title": "\"Doicie jak krowy\". Wyciekło nagranie szefa luksusowego koncernu",
-          "url": "https://tvn24.pl/biznes/ze-swiata/kontrowersyjne-slowa-prezesa-gucci-doicie-jak-krowy-az-do-wyczerpania-st9411421"
+          "original_title": "Trzeci etap wielkiej wymiany jeńców. Tylu Ukraińców wraca do domu",
+          "url": "https://tvn24.pl/swiat/trzeci-etap-wielkiej-wymiany-jencow-miedzy-ukraina-a-rosja-wolodymyr-zelenski-do-domu-wraca-350-ukraincow-st9411183"
         }
       ]
     },
     {
-      "id": "tech-anthropic-ochroni-sie-przed-cyberatakiem-wczesniej-ofiara-h",
-      "category": "Tech",
-      "title": "Anthropic ochronił się przed cyberatakiem. Wcześniej ofiarą hakerów padł Google",
-      "what_happened": "Kilka dni temu cyberprzestępcy zaatakowali Google i jego modele AI, kradnąc kody. Podobnego ataku, jak przekazał Dario Amodei, udało się uniknąć firmie Anthropic.",
-      "lead_source_name": "Rzeczpospolita",
-      "lead_source_url": "https://cyfrowa.rp.pl/ai/art45703021-anthropic-ochronil-sie-przed-cyberatakiem-wczesniej-ofiara-hakerow-padl-google",
-      "source_count": 3,
-      "publisher_count": 3,
+      "id": "polska-bryczka-wpada-do-potoku-grozny-wypadek-w-biaym-dunajcu",
+      "category": "Polska",
+      "title": "Wóz z 16 turystami spadł do potoku. Poszkodowani trafili do szpitala",
+      "what_happened": "Siedem osób, w tym dwoje dzieci, trafiło do szpitala w wyniku wypadku wozu konnego przewożącego turystów, do którego doszło w środę w Białym Dunajcu (pow. tatrzański) – poinformował PAP oficer prasowy Komendy Powiatowej Państwowej Straży Pożarnej w Zakopanem…",
+      "lead_source_name": "Bankier.pl",
+      "lead_source_url": "https://www.bankier.pl/wiadomosc/woz-z-16-turystami-spadl-do-potoku-poszkodowani-trafili-do-szpitala-9244751.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "source_count": 5,
+      "publisher_count": 5,
       "sources": [
         {
-          "name": "Rzeczpospolita",
-          "profile": "dziennik",
-          "publisher_group": "Gremi Media",
-          "original_title": "Anthropic ochronił się przed cyberatakiem. Wcześniej ofiarą hakerów padł Google",
-          "url": "https://cyfrowa.rp.pl/ai/art45703021-anthropic-ochronil-sie-przed-cyberatakiem-wczesniej-ofiara-hakerow-padl-google"
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Bryczka wpadła do potoku. Groźny wypadek w Białym Dunajcu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/powazny-wypadek-fasiagu-siedem-osob-trafilo-do-szpitali-wsrod-rannych-sa-dzieci/"
         },
         {
           "name": "Bankier.pl",
           "profile": "branzowe",
           "publisher_group": "Bonnier Business Polska",
-          "original_title": "Anthropic uniknął kradzieży kodu. Szef firmy zapowiada zmianę priorytetów",
-          "url": "https://www.bankier.pl/wiadomosc/anthropic-uniknal-kradziezy-kodu-szef-firmy-zapowiada-zmiane-priorytetow-9244763.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+          "original_title": "Wóz z 16 turystami spadł do potoku. Poszkodowani trafili do szpitala",
+          "url": "https://www.bankier.pl/wiadomosc/woz-z-16-turystami-spadl-do-potoku-poszkodowani-trafili-do-szpitala-9244751.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
-          "name": "Euronews PL",
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Wypadek w Białym Dunajcu. Wóz z turystami wpadł do potoku",
+          "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33199265,wypadek-w-bialym-dunajcu-woz-z-turystami-wpadl-do-potoku.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "TVN24 — Polska",
           "profile": "nadawca",
-          "publisher_group": "Euronews",
-          "original_title": "Anthropic udaremniło próbę cyberataku. Po kradzieży kodu dwóch modeli AI Google",
-          "url": "https://pl.euronews.com/2026/12/31/anthropic-udaremnilo-probe-cyberataku-po-kradziezy-kodu-dwoch-modeli-ai-google"
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Fasiąg z turystami wpadł do potoku, siedem osób w szpitalu",
+          "url": "https://tvn24.pl/krakow/bialy-dunajec-wypadek-podczas-kuligu-fasiag-z-turystami-wpadl-do-potoku-st9411360"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Góralski fasiąg z turystami wpadł do potoku. Siedem osób w szpitalu",
+          "url": "https://www.rmf24.pl/regiony/zakopane/news-goralski-fasiag-z-turystami-wpadl-do-potoku-siedem-osob-w-sz,nIdn,1032307"
+        }
+      ]
+    },
+    {
+      "id": "polska-jest-wyrok-sadu-w-sprawie-wadysawa-teofila-bartoszewskieg",
+      "category": "Polska",
+      "title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+      "what_happened": "Sąd Apelacyjny w Warszawie podtrzymał w środę w przeważającej części wyrok zasądzający od Władysława Teofila Bartoszewskiego w sumie kilkanaście milionów zł z odsetkami na rzecz Fundacji Zbiorów im. Ciechanowieckich w Zamku Królewskim w Warszawie.",
+      "lead_source_name": "Puls Biznesu",
+      "lead_source_url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868",
+      "source_count": 5,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Puls Biznesu",
+          "profile": "dziennik",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Jest wyrok sądu w sprawie Władysława Teofila Bartoszewskiego. Wiceszef MSZ stracił stanowisko",
+          "url": "https://www.pb.pl/jest-wyrok-w-sprawie-wladyslawa-teofila-bartoszewskiego-wiceszef-msz-musi-zwrocic-ponad-13-mln-zl-1272868"
+        },
+        {
+          "name": "Dziennik Gazeta Prawna",
+          "profile": "dziennik",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Wiceszef MSZ ma zapłacić kilkanaście milionów złotych. Sąd apelacyjny podjął decyzję",
+          "url": "https://www.gazetaprawna.pl/prawnik/artykuly/11423899,sad-apelacyjny-w-warszawie-wyrok-w-sprawie-bartoszewskiego.html"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Bartoszewski musi zwrócić ponad 13 mln zł. Zapadł prawomocny wyrok",
+          "url": "https://niezalezna.pl/polityka/powazne-klopoty-polityka-psl-jest-prawomocny-wyrok-w-tle-miliony-zlotych/587478"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Małe oszczędności i drogi zegarek. Oświadczenie majątkowe Bartoszewskiego",
+          "url": "https://biznes.interia.pl/polityka/news-skromne-oszczednosci-i-drogi-zegarek-oto-majatek-bartoszewsk,nId,23594475"
+        },
+        {
+          "name": "Polsat News — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Władysław Teofil Bartoszewski zdymisjonowany. Pokłosie wyroku sądu",
+          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-30/wladyslaw-teofil-bartoszewski-zdymisjonowany-poklosie-wyroku-sadu/"
+        }
+      ]
+    },
+    {
+      "id": "swiat-przy-granicy-z-polska-maja-sie-pojawic-tysiace-nowych-rosy",
+      "category": "Świat",
+      "title": "Przy granicy z Polską mają się pojawić tysiące nowych rosyjskich żołnierzy",
+      "what_happened": "Liczba rosyjskich żołnierzy w obwodzie królewieckim, graniczącym z Polską i Litwą, zwiększy się o kilka tysięcy do ok. 10 tysięcy - stwierdził dyrektor generalny Międzynarodowego Sztabu Wojskowego NATO gen. Remigijus Baltrenas.",
+      "lead_source_name": "Rzeczpospolita — Świat",
+      "lead_source_url": "https://www.rp.pl/konflikty-zbrojne/art45698541-przy-granicy-z-polska-maja-sie-pojawic-tysiace-nowych-rosyjskich-zolnierzy",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Przy granicy z Polską mają się pojawić tysiące nowych rosyjskich żołnierzy",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45698541-przy-granicy-z-polska-maja-sie-pojawic-tysiace-nowych-rosyjskich-zolnierzy"
+        },
+        {
+          "name": "wPolityce.pl — Świat",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "Putin wysyła tysiące żołnierzy pod granicę Polski. NATO zabiera głos",
+          "url": "https://wpolityce.pl/swiat/putin-wysyla-tysiace-zolnierzy-pod-granice-polski-nato-zabiera-glos,452383"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Generał NATO: Rosja odbuduje swoje siły w obwodzie królewieckim",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33198714,general-nato-rosja-odbuduje-swoje-sily-w-obwodzie-krolewieckim.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Putin wyśle tysiące żołnierzy do Królewca? Generał NATO mówi, jaki jest cel",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-putin-wysle-tysiace-zolnierzy-do-krolewca-general-nato-mowi-,nIdn,1032225"
+        }
+      ]
+    },
+    {
+      "id": "tech-rosja-miaa-zagrozic-elonowi-muskowi-zestrzeleniem-satelitow",
+      "category": "Tech",
+      "title": "Rosja miała zagrozić Elonowi Muskowi zestrzeleniem satelitów Starlink",
+      "what_happened": "Wysocy rangą rosyjscy urzędnicy ostrzegli Elona Muska, że jeśli Ukraina będzie kontynuowała ataki z wykorzystaniem satelitów Starlink, to mogą one stać się celem Rosji – podaje „Wall Street Journal”. Oficjalnie rzecznik Kremla temu zaprzecza.",
+      "lead_source_name": "Rzeczpospolita — Świat",
+      "lead_source_url": "https://www.rp.pl/konflikty-zbrojne/art45698431-rosja-miala-zagrozic-elonowi-muskowi-zestrzeleniem-satelitow-starlink",
+      "source_count": 3,
+      "publisher_count": 3,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Rosja miała zagrozić Elonowi Muskowi zestrzeleniem satelitów Starlink",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45698431-rosja-miala-zagrozic-elonowi-muskowi-zestrzeleniem-satelitow-starlink"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "„Jednoosobowe mocarstwo”. Tak Rosja wymusiła na Elonie Musku blokadę Starlinka",
+          "url": "https://www.bankier.pl/wiadomosc/jednoosobowe-mocarstwo-tak-rosja-wymusila-na-elonie-musku-blokade-starlinka-9244693.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Starlink",
+          "url": "https://tvn24.pl/biznes/ze-swiata/media-kreml-mial-zagrozic-satelitom-muska-potem-ograniczono-starlinka-st9411309"
         }
       ]
     }
