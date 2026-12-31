@@ -5,8 +5,8 @@ on:
     branches:
       - main
   schedule:
-    # Codziennie o 05:00 UTC (06:00 CET / 07:00 CEST)
-    - cron: '0 5 * * *'
+    # Codziennie o 04:30 UTC (05:30 CET / 06:30 CEST) — gotowe przed 07:00 cały rok
+    - cron: '30 4 * * *'
   workflow_dispatch:
 
 permissions:

@@ -104,10 +104,11 @@ export function AboutModal({
                 </span>
                 <span>
                   <strong>Świeże RSS-y bez szumu:</strong> pobieramy wyłącznie
-                  publiczne nagłówki i leady z ostatnich 30 godzin. Przed oceną
+                  publiczne nagłówki i leady z ostatnich 26 godzin. Przed oceną
                   odrzucamy materiały sponsorowane, plotki, horoskopy, pogodę,
-                  wyniki pojedynczych meczów, lokalne wypadki i codzienne
-                  zapychacze (np. dzienne ceny paliw czy tabele kursów walut).
+                  wyniki pojedynczych meczów, lokalne wypadki, godziny otwarcia
+                  sklepów i codzienne zapychacze (np. dzienne ceny paliw czy
+                  tabele kursów walut).
                 </span>
               </li>
               <li className="flex gap-3">
@@ -140,11 +141,12 @@ export function AboutModal({
                 </span>
                 <span>
                   <strong>Równowaga kategorii i brak powtórek:</strong>{' '}
-                  wybieramy 10 tematów — od 1 do 4 z każdej z czterech kategorii
-                  (<em>Polska</em>, <em>Świat</em>, <em>Gospodarka</em>,{' '}
-                  <em>Tech</em>). Zbliżone wątki nie dublują się w jednym
-                  wydaniu, a tematy z wczoraj dostają niższą wagę, by nie
-                  blokować nowych wydarzeń.
+                  wybieramy do 10 tematów — od 1 do 4 z każdej z czterech
+                  kategorii (<em>Polska</em>, <em>Świat</em>,{' '}
+                  <em>Gospodarka</em>, <em>Tech</em>), a w spokojniejsze dni
+                  mniej zamiast dopychać wydanie słabymi newsami. Zbliżone wątki
+                  nie dublują się w jednym wydaniu, a tematy z ostatnich 3 dni
+                  dostają niższą wagę, by nie blokować nowych wydarzeń.
                 </span>
               </li>
               <li className="flex gap-3">

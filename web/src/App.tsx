@@ -654,6 +654,7 @@ export function App() {
               isOpen={isCompleted}
               immediate={returnedCompleted}
               nextEditionAt={edition.next_edition_at}
+              totalCards={totalCards}
               alreadyCompletedToday={returnedCompleted}
               isFilteredCategory={selectedCategory !== 'Wszystkie'}
               onReviewAgain={handleReviewAgain}

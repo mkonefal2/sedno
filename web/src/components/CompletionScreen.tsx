@@ -8,10 +8,21 @@ type Phase = 'hidden' | 'entering' | 'visible' | 'exiting';
 
 const EXIT_DURATION_MS = 340;
 
+function formatFactsCount(count: number): string {
+  if (count === 1) return '1 istotny fakt';
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) {
+    return `${count} istotne fakty`;
+  }
+  return `${count} istotnych faktów`;
+}
+
 interface CompletionScreenProps {
   isOpen: boolean;
   immediate?: boolean;
   nextEditionAt: string;
+  totalCards?: number;
   alreadyCompletedToday?: boolean;
   isFilteredCategory?: boolean;
   onReviewAgain: () => void;
@@ -21,6 +32,7 @@ export function CompletionScreen({
   isOpen,
   immediate = false,
   nextEditionAt,
+  totalCards,
   alreadyCompletedToday = false,
   isFilteredCategory = false,
   onReviewAgain,
@@ -122,6 +134,15 @@ export function CompletionScreen({
             Dzisiejsze wydanie masz już za sobą.
           </p>
         )}
+
+        {!isFilteredCategory &&
+          typeof totalCards === 'number' &&
+          totalCards > 0 &&
+          totalCards < 10 && (
+            <p className="mt-3 text-[14px] leading-[1.6] text-paper-muted dark:text-night-muted">
+              Dziś spokojniejszy dzień — w wydaniu było {formatFactsCount(totalCards)}, bez dopychania na siłę.
+            </p>
+          )}
 
         <div className="mt-10 pt-8 border-t border-[#DDD8CE] dark:border-[#2A2926]">
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-muted dark:text-night-muted">

@@ -41,6 +41,7 @@ from config import (
     MAX_CARDS_PER_CATEGORY,
     MAX_SINGLE_SOURCE_TIER,
     MIN_CARDS_PER_CATEGORY,
+    MIN_EXTRA_CARD_SCORE,
     NEGATIVE_LEAD_PATTERNS,
     NEGATIVE_TITLE_PATTERNS,
     NEGATIVE_URL_SEGMENTS,
@@ -48,18 +49,24 @@ from config import (
     NEXT_EDITION_HOUR,
     POLISH_STOPWORDS,
     PROFILE_PRIORITY,
+    QUALITY_MIN_CARDS,
     REPEAT_PENALTY_FACTOR,
     SIMILARITY_THRESHOLD,
     SOURCES_PATH,
+    STATE_HISTORY_DAYS,
     STATE_REPEAT_SIMILARITY_THRESHOLD,
+    SYSTEMIC_EVENT_PATTERNS,
     TIER1_MIN_AVAILABILITY,
     TIMEZONE,
+    TRAGEDY_BLOTTER_PATTERNS,
+    TRAGEDY_BLOTTER_PENALTY_FACTOR,
     VERBAL_DISPUTE_PATTERNS,
     VERBAL_DISPUTE_PENALTY_FACTOR,
 )
 from models import (
     ArticleCluster,
     Category,
+    DayStateEntry,
     Edition,
     EditionState,
     RawArticle,
@@ -197,6 +204,12 @@ _VERBAL_DISPUTE_RES = tuple(
 )
 _CONCRETE_ACTION_RES = tuple(
     re.compile(pattern, flags=re.IGNORECASE) for pattern in CONCRETE_ACTION_PATTERNS
+)
+_TRAGEDY_BLOTTER_RES = tuple(
+    re.compile(pattern, flags=re.IGNORECASE) for pattern in TRAGEDY_BLOTTER_PATTERNS
+)
+_SYSTEMIC_EVENT_RES = tuple(
+    re.compile(pattern, flags=re.IGNORECASE) for pattern in SYSTEMIC_EVENT_PATTERNS
 )
 _NEGATIVE_URL_SEGMENTS_LOWER = tuple(seg.lower() for seg in NEGATIVE_URL_SEGMENTS)
 
@@ -449,13 +462,15 @@ def save_state(
     edition: Edition,
     selected_clusters: list[ArticleCluster],
     now: Optional[datetime] = None,
+    prev_state: Optional[EditionState] = None,
+    history_days: int = STATE_HISTORY_DAYS,
 ) -> EditionState:
-    """Zapisuje lekki plik `state.json` z hashami klastrów, URL-ami i fingerprintami."""
+    """Zapisuje lekki plik `state.json` z kroczącym oknem `history_days` dni."""
     tz = ZoneInfo(TIMEZONE)
     current_local = (now or datetime.now(tz)).astimezone(tz)
 
-    cluster_hashes = sorted({compute_cluster_hash(c) for c in selected_clusters})
-    canonical_urls = sorted(
+    today_hashes = sorted({compute_cluster_hash(c) for c in selected_clusters})
+    today_urls = sorted(
         {
             canonicalize_url(article.url)
             for cluster in selected_clusters
@@ -463,16 +478,67 @@ def save_state(
             if article.url
         }
     )
-    card_fingerprints = [
+    today_fingerprints = [
         _cluster_fingerprint(cluster) for cluster in selected_clusters
     ]
+
+    today_entry = DayStateEntry(
+        edition_date=edition.edition_date,
+        cluster_hashes=today_hashes,
+        canonical_urls=today_urls,
+        card_fingerprints=today_fingerprints,
+    )
+
+    prev_entries: list[DayStateEntry] = []
+    if prev_state is not None:
+        if prev_state.history:
+            prev_entries = list(prev_state.history)
+        elif (
+            prev_state.cluster_hashes
+            or prev_state.canonical_urls
+            or prev_state.card_fingerprints
+        ):
+            prev_entries = [
+                DayStateEntry(
+                    edition_date=prev_state.edition_date,
+                    cluster_hashes=list(prev_state.cluster_hashes),
+                    canonical_urls=list(prev_state.canonical_urls),
+                    card_fingerprints=list(prev_state.card_fingerprints),
+                )
+            ]
+
+    merged_by_date: dict[str, DayStateEntry] = {
+        entry.edition_date: entry for entry in prev_entries
+    }
+    merged_by_date[today_entry.edition_date] = today_entry
+    keep_limit = max(1, history_days)
+    kept_history = sorted(
+        merged_by_date.values(),
+        key=lambda e: e.edition_date,
+        reverse=True,
+    )[:keep_limit]
+
+    all_hashes = sorted(
+        {h for entry in kept_history for h in entry.cluster_hashes}
+    )
+    all_urls = sorted(
+        {u for entry in kept_history for u in entry.canonical_urls}
+    )
+    all_fingerprints: list[str] = []
+    seen_fps: set[str] = set()
+    for entry in kept_history:
+        for fp in entry.card_fingerprints:
+            if fp and fp not in seen_fps:
+                seen_fps.add(fp)
+                all_fingerprints.append(fp)
 
     state = EditionState(
         updated_at=current_local.isoformat(timespec="seconds"),
         edition_date=edition.edition_date,
-        cluster_hashes=cluster_hashes,
-        canonical_urls=canonical_urls,
-        card_fingerprints=card_fingerprints,
+        cluster_hashes=all_hashes,
+        canonical_urls=all_urls,
+        card_fingerprints=all_fingerprints,
+        history=kept_history,
     )
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(state.model_dump_json(indent=2), encoding="utf-8")
@@ -1227,19 +1293,115 @@ def is_verbal_dispute_cluster(cluster: ArticleCluster) -> bool:
     return verbal_hits >= 2 and verbal_hits >= 0.4 * n
 
 
+def is_tragedy_blotter_cluster(cluster: ArticleCluster) -> bool:
+    """Wykrywa klastry będące kroniką wypadków/lokalnych tragedii bez wagi systemowej."""
+    articles = cluster.articles
+    n = len(articles)
+    if n == 0:
+        return False
+
+    systemic_hits = sum(
+        1
+        for a in articles
+        if any(
+            r.search(t)
+            for t in (a.cleaned_title, a.original_title)
+            for r in _SYSTEMIC_EVENT_RES
+        )
+    )
+    if (n >= 3 and (systemic_hits >= 2 or systemic_hits >= 0.4 * n)) or (
+        n < 3 and systemic_hits >= 1
+    ):
+        return False
+
+    if n == 1:
+        a = articles[0]
+        return any(
+            r.search(t)
+            for t in (a.cleaned_title, a.original_title)
+            for r in _TRAGEDY_BLOTTER_RES
+        )
+
+    blotter_hits = sum(
+        1
+        for a in articles
+        if any(
+            r.search(t)
+            for t in (a.cleaned_title, a.original_title, a.cleaned_lead[:160])
+            for r in _TRAGEDY_BLOTTER_RES
+        )
+    )
+    return blotter_hits >= 2 and blotter_hits >= 0.4 * n
+
+
+def freshness_multiplier(
+    newest_published_at: datetime, now_utc: Optional[datetime]
+) -> float:
+    """Łagodny mnożnik świeżości dla wydania porannego (None -> 1.0)."""
+    if now_utc is None:
+        return 1.0
+    pub = newest_published_at
+    if pub.tzinfo is None:
+        pub = pub.replace(tzinfo=timezone.utc)
+    else:
+        pub = pub.astimezone(timezone.utc)
+    ref = now_utc
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=timezone.utc)
+    else:
+        ref = ref.astimezone(timezone.utc)
+
+    age_hours = max(0.0, (ref - pub).total_seconds() / 3600.0)
+    if age_hours <= 18.0:
+        return 1.0
+    if age_hours <= 24.0:
+        return 0.92
+    return 0.80
+
+
+def _effective_cluster_score(
+    cluster: ArticleCluster,
+    repeated_ids: set[int],
+    repeat_penalty: float,
+    verbal_dispute_ids: Optional[set[int]] = None,
+    verbal_dispute_penalty: float = VERBAL_DISPUTE_PENALTY_FACTOR,
+    tragedy_blotter_ids: Optional[set[int]] = None,
+    tragedy_blotter_penalty: float = TRAGEDY_BLOTTER_PENALTY_FACTOR,
+    now_utc: Optional[datetime] = None,
+) -> float:
+    score = cluster.weighted_score * freshness_multiplier(
+        cluster.newest_published_at, now_utc
+    )
+    if id(cluster) in repeated_ids:
+        score *= repeat_penalty
+    if verbal_dispute_ids and id(cluster) in verbal_dispute_ids:
+        score *= verbal_dispute_penalty
+    if tragedy_blotter_ids and id(cluster) in tragedy_blotter_ids:
+        score *= tragedy_blotter_penalty
+    return score
+
+
 def _cluster_sort_key(
     cluster: ArticleCluster,
     repeated_ids: set[int],
     repeat_penalty: float,
     verbal_dispute_ids: Optional[set[int]] = None,
     verbal_dispute_penalty: float = VERBAL_DISPUTE_PENALTY_FACTOR,
+    tragedy_blotter_ids: Optional[set[int]] = None,
+    tragedy_blotter_penalty: float = TRAGEDY_BLOTTER_PENALTY_FACTOR,
+    now_utc: Optional[datetime] = None,
 ) -> tuple[float, float, int]:
-    """Klucz sortowania Toru 1: waga grup wydawniczych (z karą za powtórkę i spór słowny), potem świeżość."""
-    score = cluster.weighted_score
-    if id(cluster) in repeated_ids:
-        score *= repeat_penalty
-    if verbal_dispute_ids and id(cluster) in verbal_dispute_ids:
-        score *= verbal_dispute_penalty
+    """Klucz sortowania: efektywna waga wydawców po karach i świeżości, potem czas publikacji."""
+    score = _effective_cluster_score(
+        cluster,
+        repeated_ids=repeated_ids,
+        repeat_penalty=repeat_penalty,
+        verbal_dispute_ids=verbal_dispute_ids,
+        verbal_dispute_penalty=verbal_dispute_penalty,
+        tragedy_blotter_ids=tragedy_blotter_ids,
+        tragedy_blotter_penalty=tragedy_blotter_penalty,
+        now_utc=now_utc,
+    )
     return (
         -score,
         -cluster.newest_published_at.timestamp(),
@@ -1256,15 +1418,35 @@ def select_news_clusters(
     prev_state: Optional[EditionState] = None,
     repeat_penalty: float = REPEAT_PENALTY_FACTOR,
     verbal_dispute_penalty: float = VERBAL_DISPUTE_PENALTY_FACTOR,
+    tragedy_blotter_penalty: float = TRAGEDY_BLOTTER_PENALTY_FACTOR,
     near_duplicate_threshold: float = CARD_NEAR_DUPLICATE_THRESHOLD,
+    min_cards: int = QUALITY_MIN_CARDS,
+    min_extra_score: float = MIN_EXTRA_CARD_SCORE,
+    now_utc: Optional[datetime] = None,
 ) -> list[ArticleCluster]:
     """Wybiera do `max_cards` kart z gwarancją `min_per_category`, limitem `max_per_category`,
-    miękką karą za powtórki i spory słowne oraz blokadą near-duplikatów."""
+    progiem jakości dla kart powyżej `min_cards`, miękką karą za powtórki/spory/kronikę
+    oraz blokadą near-duplikatów."""
     repeated_ids = _compute_repeated_cluster_ids(clusters, prev_state)
     verbal_dispute_ids = {
         id(c) for c in clusters if is_verbal_dispute_cluster(c)
     }
+    tragedy_blotter_ids = {
+        id(c) for c in clusters if is_tragedy_blotter_cluster(c)
+    }
     fingerprints = {id(c): _cluster_fingerprint(c) for c in clusters}
+
+    def _effective_score(cluster: ArticleCluster) -> float:
+        return _effective_cluster_score(
+            cluster,
+            repeated_ids=repeated_ids,
+            repeat_penalty=repeat_penalty,
+            verbal_dispute_ids=verbal_dispute_ids,
+            verbal_dispute_penalty=verbal_dispute_penalty,
+            tragedy_blotter_ids=tragedy_blotter_ids,
+            tragedy_blotter_penalty=tragedy_blotter_penalty,
+            now_utc=now_utc,
+        )
 
     def _sort_key(cluster: ArticleCluster) -> tuple[float, float, int]:
         return _cluster_sort_key(
@@ -1273,6 +1455,9 @@ def select_news_clusters(
             repeat_penalty,
             verbal_dispute_ids=verbal_dispute_ids,
             verbal_dispute_penalty=verbal_dispute_penalty,
+            tragedy_blotter_ids=tragedy_blotter_ids,
+            tragedy_blotter_penalty=tragedy_blotter_penalty,
+            now_utc=now_utc,
         )
 
     selected: list[ArticleCluster] = []
@@ -1337,6 +1522,8 @@ def select_news_clusters(
                 _try_add(cluster)
 
     # Przebieg 2: uzupełnienie do max_cards najlepszymi pozostałymi klastrami (max 4 / kat.).
+    # Powyżej `min_cards` (domyślnie 6) wymagany jest próg jakości `min_extra_score`,
+    # aby w spokojne dni (np. święta/weekendy) nie dopychać wydania słabymi tematami.
     if len(selected) < max_cards:
         remaining_multi = sorted(
             [
@@ -1351,6 +1538,8 @@ def select_news_clusters(
                 break
             if cat_counts[cluster.category] >= max_per_category:
                 continue
+            if len(selected) >= min_cards and _effective_score(cluster) < min_extra_score:
+                continue
             _try_add(cluster)
 
     if len(selected) < max_cards:
@@ -1364,6 +1553,7 @@ def select_news_clusters(
             ],
             key=lambda c: (
                 id(c) in repeated_ids,
+                id(c) in verbal_dispute_ids or id(c) in tragedy_blotter_ids,
                 c.best_tier,
                 -c.newest_published_at.timestamp(),
             ),
@@ -1372,6 +1562,8 @@ def select_news_clusters(
             if len(selected) >= max_cards:
                 break
             if cat_counts[cluster.category] >= max_per_category:
+                continue
+            if len(selected) >= min_cards and _effective_score(cluster) < min_extra_score:
                 continue
             _try_add(cluster)
 
@@ -1405,6 +1597,9 @@ def build_edition_with_stats(
     prev_state: Optional[EditionState] = None,
     repeat_penalty: float = REPEAT_PENALTY_FACTOR,
     verbal_dispute_penalty: float = VERBAL_DISPUTE_PENALTY_FACTOR,
+    tragedy_blotter_penalty: float = TRAGEDY_BLOTTER_PENALTY_FACTOR,
+    min_cards: int = QUALITY_MIN_CARDS,
+    min_extra_score: float = MIN_EXTRA_CARD_SCORE,
     now: Optional[datetime] = None,
     total_feeds: int = 0,
     ok_feeds: int = 0,
@@ -1442,6 +1637,10 @@ def build_edition_with_stats(
         prev_state=prev_state,
         repeat_penalty=repeat_penalty,
         verbal_dispute_penalty=verbal_dispute_penalty,
+        tragedy_blotter_penalty=tragedy_blotter_penalty,
+        min_cards=min_cards,
+        min_extra_score=min_extra_score,
+        now_utc=current_utc,
     )
 
     repeated_ids = _compute_repeated_cluster_ids(chosen_clusters, prev_state)
@@ -1728,7 +1927,7 @@ def main() -> None:
     args.output.write_text(edition.model_dump_json(indent=2), encoding="utf-8")
 
     if args.state:
-        save_state(args.state, edition, chosen_clusters)
+        save_state(args.state, edition, chosen_clusters, prev_state=prev_state)
         logger.info("Zapisano stan wydania do %s", args.state)
 
     if args.archive_dir:

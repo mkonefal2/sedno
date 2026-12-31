@@ -102,7 +102,8 @@ _POLISH_ABBREVIATIONS = frozenset(
 _CURIOSITY_GAP_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bwiadomo,?\s+(?:ile|kto|co|kiedy|gdzie|jak|dlaczego)\b", re.IGNORECASE),
     re.compile(r"\bujawnil\w*,?\s+(?:kto|co|jak|ile)\b", re.IGNORECASE),
-    re.compile(r"\bsą\s+pierwsze\s+ustalenia\b", re.IGNORECASE),
+    re.compile(r"\bsą\s+(?:pierwsze|wstępne)\s+ustalenia\b", re.IGNORECASE),
+    re.compile(r"\bpodano\s+przypuszczaln\w*\s+przyczyn\w*\b", re.IGNORECASE),
     re.compile(
         r"\b(?:jest|zapadła|podjął|podjęła)\s+(?:decyzja|decyzję|ruch|wyrok|odpowiedź|reakcja|komentarz)"
         r"(?:\s+(?:prokuratury|sądu|uokik|rządu|premiera|prezydenta|trybunału|komisji))?\s*$",
@@ -124,7 +125,8 @@ _CURIOSITY_GAP_PATTERNS: tuple[re.Pattern[str], ...] = (
 _SENSATIONAL_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
         r"\b(?:makabryczn\w*|szokując\w*|wstrząsając\w*|koszmar\w*|bezlitosn\w*|"
-        r"kapiszon|totalne\s+kłamstwo|wściekł\w*|grzmi\w*|miażdż\w*|skandal\w*)\b",
+        r"kapiszon|totalne\s+kłamstwo|wściekł\w*|grzmi\w*|miażdż\w*|skandal\w*|"
+        r"haka\s+na)\b",
         re.IGNORECASE,
     ),
 )

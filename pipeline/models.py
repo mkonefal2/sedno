@@ -273,14 +273,30 @@ class Edition(BaseModel):
         return value
 
 
+class DayStateEntry(BaseModel):
+    """Pojedynczy dzień historii wydania w oknie kroczącym state.json."""
+
+    edition_date: str
+    cluster_hashes: list[str] = Field(default_factory=list)
+    canonical_urls: list[str] = Field(default_factory=list)
+    card_fingerprints: list[str] = Field(default_factory=list)
+
+    @field_validator("edition_date")
+    @classmethod
+    def validate_day_edition_date(cls, value: str) -> str:
+        date.fromisoformat(value)
+        return value
+
+
 class EditionState(BaseModel):
-    """Lekki stan zapisywany między kolejnymi wydaniami (deduplikacja / retencja topu)."""
+    """Lekki stan zapisywany między kolejnymi wydaniami (kroczące okno 3-dniowe)."""
 
     updated_at: str
     edition_date: str
     cluster_hashes: list[str] = Field(default_factory=list)
     canonical_urls: list[str] = Field(default_factory=list)
     card_fingerprints: list[str] = Field(default_factory=list)
+    history: list[DayStateEntry] = Field(default_factory=list)
 
     @field_validator("edition_date")
     @classmethod

@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 TIMEZONE = "Europe/Warsaw"
-LOOKBACK_HOURS = int(os.getenv("SEDNO_LOOKBACK_HOURS", "30"))
+LOOKBACK_HOURS = int(os.getenv("SEDNO_LOOKBACK_HOURS", "26"))
 # Próg podobieństwa kosinusowego skalibrowany dla hybrydy char_wb + pseudostemy.
 SIMILARITY_THRESHOLD = float(os.getenv("SEDNO_SIMILARITY_THRESHOLD", "0.32"))
 CARD_NEAR_DUPLICATE_THRESHOLD = float(
@@ -23,8 +23,11 @@ MAX_SINGLE_SOURCE_TIER = 2
 NEXT_EDITION_HOUR = 7
 
 ARCHIVE_RETENTION_DAYS = 30
+STATE_HISTORY_DAYS = 3
 REPEAT_PENALTY_FACTOR = 0.45
 VERBAL_DISPUTE_PENALTY_FACTOR = float(os.getenv("SEDNO_VERBAL_PENALTY", "0.65"))
+TRAGEDY_BLOTTER_PENALTY_FACTOR = float(os.getenv("SEDNO_TRAGEDY_PENALTY", "0.55"))
+MIN_EXTRA_CARD_SCORE = float(os.getenv("SEDNO_MIN_EXTRA_SCORE", "3.0"))
 TIER1_MIN_AVAILABILITY = 0.75
 QUALITY_MIN_CARDS = 6
 
@@ -95,6 +98,9 @@ NEGATIVE_URL_SEGMENTS: tuple[str, ...] = (
     "/kronika-policyjna/",
     "/plotka/",
     "/moto/porady/",
+    "/opinie/",
+    "/komentarze/",
+    "/felietony/",
 )
 
 # Wzorce wykluczające szum, reklamę i klikbajt jeszcze przed klasteryzacją (case-insensitive).
@@ -177,6 +183,10 @@ NEGATIVE_TITLE_PATTERNS: tuple[str, ...] = (
     r"\bkalendarz\s+(?:dni\s+wolnych|świąt|długich\s+weekendów)\b",
     r"\bwyniki\s+(?:lotto|eurojackpot|mini\s+lotto|multi\s+multi)\b",
     r"\bniedziel\w*\s+handlow\w*\b.*\b(?:kiedy|czy\s+sklepy|otwarte)\b",
+    # Godziny otwarcia sklepów i galerii w święta, sylwestra i dni wolne
+    r"\b(?:do\s+której|w\s+jakich\s+godzinach|godziny\s+otwarcia|do\s+jakich\s+godzin)\b.*\b(?:sklep\w*|biedronk\w*|lidl\w*|żabk\w*|dino|kaufland\w*|auchan|carrefour|galeri\w*|zakupy)\b",
+    r"\b(?:biedronk\w*|lidl\w*|żabk\w*|dino|kaufland\w*|auchan|carrefour|sklep\w*)\b.*\b(?:otwart\w*\s+(?:w\s+|na\s+|dziś\s+w\s+)?(?:sylwestr\w*|nowy\s+rok|święt\w*|wigili\w*|majówk\w*|boże\s+ciało|trzech\s+króli|wszystkich\s+świętych|niedziel\w*)|do\s+której|do\s+jakich\s+godzin|zrobić\s+zakupy)\b",
+    r"\b(?:czy\s+sklepy\s+są\s+otwarte|gdzie\s+zrobić\s+zakupy\s+(?:w|dziś|jutro))\b",
 )
 
 # Wzorce sprawdzane na początku leada artykułu.
@@ -212,6 +222,25 @@ CONCRETE_ACTION_PATTERNS: tuple[str, ...] = (
     r"podwyżk\w*|obniżk\w*|stopy?\s+procentow\w*|inflacj\w*|budżet\w*|sankcj\w*|"
     r"rozejm\w*|negocjacj\w*|traktat\w*|atak\w*\s+rakietow\w*|szczepionk\w*|"
     r"badani\w*\s+kliniczn\w*)\b",
+)
+
+# Sygnały kroniki wypadków i lokalnych tragedii — miękka kara rankingowa (nie twardy ban).
+TRAGEDY_BLOTTER_PATTERNS: tuple[str, ...] = (
+    r"\b(?:autokar\w*|autobus\w*|bus\w*|ciężarówk\w*|tir\w*)\b.*\b(?:stoczył\w*|wypadł\w*|zderzył\w*|dachował\w*|wypadek|runął)\b",
+    r"\b(?:zderzeni\w*|karambol\w*|dachowani\w*)\b.*\b(?:ofiar\w*|rann\w*|zginęł\w*|nie\s+żyj\w*)\b",
+    r"\b(?:wspinacz\w*|turyś\w*|turyst\w*|narciarz\w*)\b.*\b(?:lawin\w*|akcj\w*\s+ratunkow\w*|zagin\w*|zgin\w*)\b",
+    r"\b(?:zawaleni\w*|zawalony|eksplozj\w*|wybuch\w*|pożar\w*)\b.*\b(?:budynk\w*\s+mieszkaln\w*|domu|kamienic\w*|mieszkani\w*|bloku)\b",
+    r"\btragedi\w*\s+(?:w|na|pod)\s+[a-ząćęłńóśźż]{3,}\b",
+    r"\b(?:przyczyn\w*\s+śmierci|śmierć\s+(?:dziec\w*|niemowl\w*|noworodk\w*|kobiety|mężczyzny|nastolatk\w*))\b",
+    r"\b(?:ciało|zwłoki)\s+(?:dziec\w*|kobiety|mężczyzny|nastolatk\w*|turyst\w*)\b",
+)
+
+# Zdarzenia systemowe / geopolityczne / krytyczne chronione przed karą dla kroniki wypadków.
+SYSTEMIC_EVENT_PATTERNS: tuple[str, ...] = (
+    r"\b(?:atak\w*\s+(?:rakietow\w*|dronow\w*|terrorystyczn\w*)|zamach\w*|wojn\w*|front\w*|"
+    r"nato|rosj\w*|ukrain\w*|izrael\w*|iran\w*|stan\s+wyjątkow\w*|"
+    r"katastrof\w*\s+lotnicz\w*|samolot\w*\s+pasażersk\w*|trzęsieni\w*\s+ziemi|tsunami|"
+    r"elektrowni\w*|gazociąg\w*|rurociąg\w*|infrastruktur\w*\s+krytyczn\w*)\b",
 )
 
 # Podstawowa lista polskich stop-słów (zachowana dla kompatybilności).

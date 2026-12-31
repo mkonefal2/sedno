@@ -29,6 +29,8 @@ from build_edition import (  # noqa: E402
     fetch_all_articles,
     fetch_all_articles_with_report,
     filter_noise_articles,
+    freshness_multiplier,
+    is_tragedy_blotter_cluster,
     is_verbal_dispute_cluster,
     load_sources,
     load_state,
@@ -717,7 +719,11 @@ def test_build_edition_with_stats_and_registry() -> None:
     assert edition.cards[0].sources[0].publisher_group == "Grupa Infor PL"
 
     # Kompatybilny wrapper
-    edition2 = build_edition_from_articles(articles=articles, threshold=0.32)
+    edition2 = build_edition_from_articles(
+        articles=articles,
+        threshold=0.32,
+        now=datetime(2026, 12, 30, 6, 0, tzinfo=timezone(timedelta(hours=1))),
+    )
     assert len(edition2.cards) == 1
 
 
@@ -851,6 +857,7 @@ def test_state_persistence_and_repeat_penalty(tmp_path: Path) -> None:
     edition = build_edition_from_articles(
         articles=repeated_cluster.articles,
         threshold=0.32,
+        now=datetime(2026, 12, 30, 6, 0, tzinfo=timezone(timedelta(hours=1))),
     )
     save_state(state_path, edition, [repeated_cluster])
     loaded = load_state(state_path)
@@ -1355,7 +1362,11 @@ def test_state_repeat_detection_catches_rephrased_story_via_fingerprints(
         ],
     )
     state_path = tmp_path / "state.json"
-    edition = build_edition_from_articles(articles=day1_cluster.articles, threshold=0.32)
+    edition = build_edition_from_articles(
+        articles=day1_cluster.articles,
+        threshold=0.32,
+        now=datetime(2026, 12, 30, 6, 0, tzinfo=timezone(timedelta(hours=1))),
+    )
     save_state(state_path, edition, [day1_cluster])
     loaded = load_state(state_path)
     assert loaded is not None
@@ -2081,6 +2092,366 @@ def test_summarizer_caps_lead_to_short_excerpt_and_sets_attribution() -> None:
     assert fb_content.lead_source_url == "https://www.gazetaprawna.pl/cyfrowe-fb"
     assert "Posłowie uchwalili" in fb_content.what_happened
     assert len(fb_content.what_happened) <= 260
+
+
+def test_filter_noise_drops_holiday_store_hours_but_keeps_retail_business_news() -> None:
+    noisy_store_hours = [
+        _make_article(
+            "DGP",
+            "Polska",
+            "dziennik",
+            "Biedronka i Lidl są dziś w sylwestra otwarte najdłużej – do której. Do jakich godzin 31.12.2026 i w jakich sklepach można zrobić zakupy",
+            "Sprawdź godziny otwarcia sklepów przed końcem roku.",
+            "https://dgp.pl/sklepy-sylwester",
+        ),
+        _make_article(
+            "Portal",
+            "Polska",
+            "portal",
+            "Godziny otwarcia sklepów w Nowy Rok. Czy Żabka i Dino są otwarte?",
+            "Lista placówek.",
+            "https://portal.pl/sklepy-nowy-rok",
+        ),
+        _make_article(
+            "Portal",
+            "Gospodarka",
+            "portal",
+            "Gdzie zrobić zakupy w święta? Sprawdź, do której otwarte są galerie",
+            "Poradnik zakupowy.",
+            "https://portal.pl/zakupy-swieta",
+        ),
+    ]
+    real_retail_news = [
+        _make_article(
+            "DGP",
+            "Gospodarka",
+            "dziennik",
+            "Podwyżki w Biedronce od 1 stycznia 2027 roku. Zmiany obejmą blisko 90 tys. osób",
+            "Sieć wyda 381 mln zł na wzrost płac i nowy system premiowy.",
+            "https://dgp.pl/biedronka-podwyzki",
+            tier=1,
+        ),
+        _make_article(
+            "PB",
+            "Gospodarka",
+            "dziennik",
+            "UOKiK ukarał właściciela sklepów RTV Euro AGD kwotą 10 mln zł",
+            "Kara dotyczy utrudniania przeszukania przez kontrolerów urzędu.",
+            "https://pb.pl/uokik-rtv",
+            tier=1,
+        ),
+    ]
+    kept, _ = filter_noise_articles([*noisy_store_hours, *real_retail_news])
+    assert {a.url for a in kept} == {a.url for a in real_retail_news}
+
+
+def test_tragedy_blotter_detection_and_systemic_event_safeguard() -> None:
+    bus_crash = ArticleCluster(
+        cluster_id="bus-turkey",
+        category="Świat",
+        articles=[
+            _make_article("RMF24", "Świat", "nadawca", "Tragedia w Turcji. Autokar z pasażerami stoczył się z nasypu", "W wypadku autokaru zginęło kilka osób.", "https://rmf.pl/t1"),
+            _make_article("Onet", "Świat", "portal", "Wypadek autokaru w Turcji. Pojazd stoczył się ze skarpy", "Tragedia na drodze w prowincji Antalya.", "https://onet.pl/t2"),
+        ],
+    )
+    assert is_tragedy_blotter_cluster(bus_crash) is True
+
+    leverkusen = ArticleCluster(
+        cluster_id="leverkusen-house",
+        category="Świat",
+        articles=[
+            _make_article("DW", "Świat", "nadawca", "Tragedia w Leverkusen: Nie żyje osiem osób po wybuchu w domu", "Eksplozja w budynku mieszkalnym.", "https://dw.com/l1"),
+            _make_article("TVN24", "Świat", "nadawca", "Rośnie liczba ofiar zawalenia domu w Leverkusen", "Pożar i wybuch w budynku mieszkalnym w Niemczech.", "https://tvn24.pl/l2"),
+        ],
+    )
+    assert is_tragedy_blotter_cluster(leverkusen) is True
+
+    domestic_tragedy = ArticleCluster(
+        cluster_id="slask-tragedy",
+        category="Polska",
+        articles=[
+            _make_article("Polsat", "Polska", "nadawca", "Są wstępne ustalenia śledczych po tragedii na Śląsku. Podano przypuszczalną przyczynę śmierci dzieci", "Prokuratura bada okoliczności śmierci dzieci.", "https://polsat.pl/s1"),
+            _make_article("WP", "Polska", "portal", "Tragedia na Śląsku. Biegli wskazali przyczynę śmierci dzieci", "Ustalenia po sekcji zwłok.", "https://wp.pl/s2"),
+        ],
+    )
+    assert is_tragedy_blotter_cluster(domestic_tragedy) is True
+
+    avalanche = ArticleCluster(
+        cluster_id="avalanche",
+        category="Polska",
+        articles=[
+            _make_article("RMF24", "Polska", "nadawca", "Polscy wspinacze porwani przez lawinę. Akcja ratunkowa trwała całą noc", "Ratownicy dotarli do poszkodowanych nad ranem.", "https://rmf.pl/a1"),
+            _make_article("TVN24", "Polska", "nadawca", "Lawina porwała polskich wspinaczy. Zakończyła się akcja ratunkowa", "Wszyscy wspinacze zostali ewakuowani.", "https://tvn24.pl/a2"),
+        ],
+    )
+    assert is_tragedy_blotter_cluster(avalanche) is True
+
+    # Zabezpieczenie systemowe: atak rakietowy / katastrofa lotnicza / gospodarka NIE mogą być karane.
+    ukraine_strike = ArticleCluster(
+        cluster_id="ukraine-missile",
+        category="Świat",
+        articles=[
+            _make_article("Defence24", "Świat", "branzowe", "Tragedia w Kijowie po nocnym ataku rakietowym Rosji na Ukrainę", "Uderzenia objęły elektrownie i infrastrukturę krytyczną.", "https://d24.pl/u1", tier=1),
+            _make_article("DW", "Świat", "nadawca", "Atak rakietowy Rosji na Ukrainę. Zniszczenia w budynkach mieszkalnych", "Są ofiary nocnego ostrzału.", "https://dw.com/u2"),
+        ],
+    )
+    assert is_tragedy_blotter_cluster(ukraine_strike) is False
+
+    inflation = ArticleCluster(
+        cluster_id="gus-cpi",
+        category="Gospodarka",
+        articles=[
+            _make_article("PB", "Gospodarka", "dziennik", "GUS podał wstępne dane o grudniowej inflacji", "Ceny wzrosły o 2,6 proc. rok do roku.", "https://pb.pl/cpi1", tier=1),
+            _make_article("Bankier", "Gospodarka", "branzowe", "Szybki szacunek inflacji GUS za grudzień", "Odczyt okazał się wyższy od prognoz.", "https://bankier.pl/cpi2"),
+        ],
+    )
+    assert is_tragedy_blotter_cluster(inflation) is False
+
+
+def test_select_news_clusters_applies_tragedy_blotter_soft_penalty() -> None:
+    # 8 wydawców kroniki wypadkowej: 8.0 * 0.55 = 4.4
+    bus_crash = ArticleCluster(
+        cluster_id="bus-8",
+        category="Świat",
+        articles=[
+            _make_article(
+                f"B{i}",
+                "Świat",
+                "portal",
+                "Tragedia w Turcji. Autokar z pasażerami stoczył się z nasypu",
+                "W wypadku autokaru są ofiary śmiertelne i ranni.",
+                f"https://b{i}.pl/bus",
+                tier=2,
+                publisher_group=f"PubB{i}",
+            )
+            for i in range(8)
+        ],
+    )
+    # 5 wydawców twardego faktu makro: 5.0
+    macro = ArticleCluster(
+        cluster_id="macro-5",
+        category="Gospodarka",
+        articles=[
+            _make_article(
+                f"M{i}",
+                "Gospodarka",
+                "portal",
+                "GUS podał wstępne dane o grudniowej inflacji w Polsce",
+                "Według szybkiego szacunku ceny wzrosły lekko w końcówce roku.",
+                f"https://m{i}.pl/cpi",
+                tier=2,
+                publisher_group=f"PubM{i}",
+            )
+            for i in range(5)
+        ],
+    )
+    selected = select_news_clusters(
+        [bus_crash, macro],
+        max_cards=2,
+        min_per_category=1,
+        max_per_category=4,
+    )
+    assert [c.cluster_id for c in selected] == ["macro-5", "bus-8"]
+
+
+def test_select_news_clusters_stops_before_10_on_quiet_day_below_min_extra_score() -> None:
+    def _mk(cid: str, cat: str, pubs: int, title: str, lead: str, tier: int = 2) -> ArticleCluster:
+        return ArticleCluster(
+            cluster_id=cid,
+            category=cat,  # type: ignore[arg-type]
+            articles=[
+                _make_article(
+                    f"S{cid}{i}",
+                    cat,
+                    "portal",
+                    title,
+                    lead,
+                    f"https://{cid}{i}.pl/a",
+                    tier=tier,
+                    publisher_group=f"G{cid}{i}",
+                )
+                for i in range(pubs)
+            ],
+        )
+
+    strong = [
+        _mk("p1", "Polska", 5, "Sejm uchwalił reformę finansowania samorządów", "Nowe zasady podziału podatków wejdą od stycznia."),
+        _mk("p2", "Polska", 4, "Trybunał wydał prawomocny wyrok w sprawie spółek", "Orzeczenie zmienia praktykę organów nadzoru."),
+        _mk("s1", "Świat", 5, "UE zatwierdziła nowe cła na import pojazdów elektrycznych", "Decyzja Brukseli obowiązuje wszystkie państwa członkowskie."),
+        _mk("s2", "Świat", 4, "USA przedłużyły zakaz oprogramowania z Chin w autach", "Regulacje mają obowiązywać co najmniej do 2042 roku."),
+        _mk("g1", "Gospodarka", 5, "GUS opublikował wstępny odczyt inflacji za grudzień", "Dynamika cen przyspieszyła lekko w ujęciu rocznym."),
+        _mk("g2", "Gospodarka", 4, "Co dziesiąta hipoteka trafia do cudzoziemców w Polsce", "Dane bankowe pokazują rosnący udział obcokrajowców."),
+        _mk("t1", "Tech", 4, "Anthropic zablokował próbę cyberataku na infrastrukturę AI", "Firma opublikowała raport o wektorze włamania."),
+    ]
+    weak_fillers = [
+        _mk("w1", "Polska", 2, "Nowy rozkład jazdy autobusów podmiejskich w powiecie", "Samorząd lokalny uruchamia dwie dodatkowe linie."),
+        _mk("w2", "Gospodarka", 2, "Sieć kawiarni otwiera pięć nowych lokali w galeriach", "Spółka zapowiada dalszą ekspansję w przyszłym roku."),
+        _mk("w3", "Tech", 2, "Aktualizacja komunikatora poprawia kolor ikon w menu", "Drobna zmiana wizualna w aplikacji mobilnej."),
+    ]
+
+    # W cichy dzień: 7 mocnych tematów (>= 3.0) wchodzi, a 3 słabe (< 3.0) NIE dopychają do 10.
+    selected_quiet = select_news_clusters(
+        [*strong, *weak_fillers],
+        max_cards=10,
+        min_cards=6,
+        min_extra_score=3.0,
+        min_per_category=1,
+        max_per_category=4,
+    )
+    assert len(selected_quiet) == 7
+    assert {c.cluster_id for c in selected_quiet} == {c.cluster_id for c in strong}
+
+    # Gdy mocnych jest tylko 4, a słabych 3 -> dobiera do min_cards=6 (nie spada poniżej 6).
+    selected_floor = select_news_clusters(
+        [*strong[:4], *weak_fillers],
+        max_cards=10,
+        min_cards=6,
+        min_extra_score=3.0,
+        min_per_category=1,
+        max_per_category=4,
+    )
+    assert len(selected_floor) == 6
+
+
+def test_state_rolling_three_day_history_catches_day_three_repeat_and_prunes_day_four(
+    tmp_path: Path,
+) -> None:
+    state_path = tmp_path / "state.json"
+
+    def _cluster_for_day(cid: str, title: str, lead: str, url: str) -> ArticleCluster:
+        return ArticleCluster(
+            cluster_id=cid,
+            category="Świat",
+            articles=[
+                _make_article("DW", "Świat", "nadawca", title, lead, url, tier=2, publisher_group="DW"),
+                _make_article("TVN24", "Świat", "nadawca", title, lead, f"{url}-2", tier=2, publisher_group="WBD"),
+            ],
+        )
+
+    c_day1 = _cluster_for_day(
+        "d1-lev",
+        "Wybuch w budynku mieszkalnym w Leverkusen w Niemczech",
+        "Służby prowadzą akcję ratunkową pod gruzami kamienicy.",
+        "https://dw.com/lev-d1",
+    )
+    c_day2 = _cluster_for_day(
+        "d2-nato",
+        "Szczyt ministrów obrony NATO przyjął nowe plany dla wschodniej flanki",
+        "Sojusznicy zwiększają wspólne zakupy systemów przeciwlotniczych.",
+        "https://dw.com/nato-d2",
+    )
+    c_day3 = _cluster_for_day(
+        "d3-trade",
+        "Komisja Europejska ogłosiła pakiet umów handlowych z Azją",
+        "Porozumienie znosi bariery celne dla europejskich eksporterów.",
+        "https://dw.com/trade-d3",
+    )
+    c_day4 = _cluster_for_day(
+        "d4-energy",
+        "Niemcy uruchamiają nową linię przesyłową energii z Morza Północnego",
+        "Inwestycja zwiększy stabilność dostaw prądu na południu kraju.",
+        "https://dw.com/energy-d4",
+    )
+
+    base_ed = build_edition_from_articles(
+        articles=c_day1.articles,
+        threshold=0.32,
+        now=datetime(2026, 12, 30, 6, 0, tzinfo=timezone(timedelta(hours=1))),
+    )
+    s1 = save_state(state_path, base_ed.model_copy(update={"edition_date": "2026-12-28"}), [c_day1])
+    s2 = save_state(state_path, base_ed.model_copy(update={"edition_date": "2026-12-29"}), [c_day2], prev_state=s1)
+    s3 = save_state(state_path, base_ed.model_copy(update={"edition_date": "2026-12-30"}), [c_day3], prev_state=s2)
+
+    assert [h.edition_date for h in s3.history] == ["2026-12-30", "2026-12-29", "2026-12-28"]
+    assert "https://dw.com/lev-d1" in s3.canonical_urls
+
+    # Dzień 3.5: powracające Leverkusen (z 28.12) jest nadal wykrywane w 3-dniowym oknie stanu!
+    c_lev_again = _cluster_for_day(
+        "d4-lev-repeat",
+        "Zawalony budynek w Leverkusen. Liczba ofiar po wybuchu w Niemczech",
+        "Prokuratura bada przyczyny wybuchu w kamienicy w Leverkusen.",
+        "https://dw.com/lev-d4",
+    )
+    c_fresh = _cluster_for_day(
+        "d4-fresh",
+        "Bank Centralny Japonii podniósł główną stopę procentową",
+        "Decyzja ma na celu ustabilizowanie kursu jena i inflacji.",
+        "https://dw.com/boj-d4",
+    )
+    selected = select_news_clusters(
+        [c_lev_again, c_fresh],
+        max_cards=2,
+        min_per_category=1,
+        max_per_category=4,
+        prev_state=s3,
+    )
+    assert [c.cluster_id for c in selected] == ["d4-fresh", "d4-lev-repeat"]
+
+    # Zapis 4. dnia odcina najstarszy dzień (28.12), zostawiając 3 najnowsze dni.
+    s4 = save_state(state_path, base_ed.model_copy(update={"edition_date": "2026-12-31"}), [c_day4], prev_state=s3)
+    assert [h.edition_date for h in s4.history] == ["2026-12-31", "2026-12-30", "2026-12-29"]
+    assert "https://dw.com/lev-d1" not in s4.canonical_urls
+
+    # Migracja starego state.json bez pola `history`.
+    legacy_state = EditionState(
+        updated_at="2026-12-30T06:00:00+01:00",
+        edition_date="2026-12-30",
+        cluster_hashes=[compute_cluster_hash(c_day3)],
+        canonical_urls=["https://dw.com/trade-d3"],
+        card_fingerprints=["Komisja Europejska ogłosiła pakiet umów handlowych z Azją"],
+    )
+    migrated = save_state(
+        state_path,
+        base_ed.model_copy(update={"edition_date": "2026-12-31"}),
+        [c_day4],
+        prev_state=legacy_state,
+    )
+    assert [h.edition_date for h in migrated.history] == ["2026-12-31", "2026-12-30"]
+    assert "https://dw.com/trade-d3" in migrated.canonical_urls
+
+
+def test_freshness_multiplier_decays_older_stories_gently() -> None:
+    now = datetime(2026, 12, 31, 6, 0, tzinfo=timezone.utc)
+    assert freshness_multiplier(now - timedelta(hours=6), now) == pytest.approx(1.0)
+    assert freshness_multiplier(now - timedelta(hours=18), now) == pytest.approx(1.0)
+    assert freshness_multiplier(now - timedelta(hours=20), now) == pytest.approx(0.92)
+    assert freshness_multiplier(now - timedelta(hours=25), now) == pytest.approx(0.80)
+    assert freshness_multiplier(now - timedelta(hours=25), None) == pytest.approx(1.0)
+
+    def _aged_cluster(cid: str, pubs: int, age_h: int, title: str, lead: str) -> ArticleCluster:
+        return ArticleCluster(
+            cluster_id=cid,
+            category="Gospodarka",
+            articles=[
+                _make_article(
+                    f"S{cid}{i}",
+                    "Gospodarka",
+                    "portal",
+                    title,
+                    lead,
+                    f"https://{cid}{i}.pl/x",
+                    tier=2,
+                    publisher_group=f"P{cid}{i}",
+                ).model_copy(update={"published_at": now - timedelta(hours=age_h)})
+                for i in range(pubs)
+            ],
+        )
+
+    # Przy równej liczbie wydawców (4 vs 4), świeży wygrywa z 25-godzinnym (4.0 vs 3.2).
+    old_4 = _aged_cluster("old-4", 4, 25, "Stary komunikat o eksporcie przemysłowym", "Dane z przedwczorajszego wieczora o handlu.")
+    fresh_4 = _aged_cluster("fresh-4", 4, 4, "GUS opublikował wstępny odczyt inflacji", "Ceny konsumpcyjne wzrosły lekko w grudniu.")
+    # Duży temat sprzed 22h (8 * 0.92 = 7.36) nadal pewnie wygrywa z mniejszym świeżym (4.0).
+    big_22h = _aged_cluster("big-22h", 8, 22, "RPP ogłosiła decyzję w sprawie stóp procentowych", "Rada Polityki Pieniężnej zmieniła parametry polityki.")
+
+    selected = select_news_clusters(
+        [old_4, fresh_4, big_22h],
+        max_cards=3,
+        min_per_category=1,
+        max_per_category=4,
+        now_utc=now,
+    )
+    assert [c.cluster_id for c in selected] == ["big-22h", "fresh-4", "old-4"]
+
 
 
 
