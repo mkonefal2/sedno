@@ -1,0 +1,814 @@
+{
+  "edition_date": "2027-01-02",
+  "generated_at": "2027-01-02T05:34:04+01:00",
+  "next_edition_at": "2027-01-03T07:00:00+01:00",
+  "mode": "deterministic",
+  "cards": [
+    {
+      "id": "swiat-urodzeni-od-2009-roku-nie-kupia-papierosow-nawet-jako-doro",
+      "category": "Świat",
+      "title": "Urodzeni od 2009 roku nie kupią papierosów nawet jako dorośli. Przełomowe zmiany w Wielkiej Brytanii",
+      "what_happened": "Od 1 stycznia w Wielkiej Brytanii nie można sprzedawać wyrobów tytoniowych osobom urodzonym 1 stycznia 2009 roku lub później. Kraj jako pierwszy w Europie wprowadził w życie przepisy, które mają uniemożliwić kolejnym pokoleniom legalny zakup papierosów.",
+      "lead_source_name": "Rzeczpospolita — Świat",
+      "lead_source_url": "https://www.rp.pl/prawo-na-swiecie/art45706021-urodzeni-od-2009-roku-nie-kupia-papierosow-nawet-jako-dorosli-przelomowe-zmiany-w-wielkiej-brytanii",
+      "source_count": 7,
+      "publisher_count": 7,
+      "sources": [
+        {
+          "name": "Rzeczpospolita — Świat",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Urodzeni od 2009 roku nie kupią papierosów nawet jako dorośli. Przełomowe zmiany w Wielkiej Brytanii",
+          "url": "https://www.rp.pl/prawo-na-swiecie/art45706021-urodzeni-od-2009-roku-nie-kupia-papierosow-nawet-jako-dorosli-przelomowe-zmiany-w-wielkiej-brytanii"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Pierwszy taki zakaz w Europie. Ma chronić przed \"największą katastrofą zdrowotną\"",
+          "url": "https://businessinsider.com.pl/finanse/handel/wielka-brytania-zakazala-sprzedazy-papierosow-te-roczniki-juz-nie-kupia-legalnie/53897nj"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Urodzeni po 2008 r. nie kupią wyrobów tytoniowych. Nowe przepisy",
+          "url": "https://www.bankier.pl/wiadomosc/urodzeni-po-2008-r-nie-kupia-wyrobow-tytoniowych-nowe-przepisy-9244959.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "wPolityce.pl — Świat",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "Pierwsze pokolenie bez papierosów. Jest już zakaz!",
+          "url": "https://wpolityce.pl/swiat/pierwsze-pokolenie-bez-papierosow-jest-juz-zakaz,453543"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Od dzisiaj nie kupią legalnie papierosów. \"Pokolenie wolne od dymu\"",
+          "url": "https://biznes.interia.pl/gospodarka/news-od-dzisiaj-nie-kupia-legalnie-papierosow-pokolenie-wolne-od,nId,23595133"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Koniec z papierosami wśród młodych. Wielka Brytania zakazuje sprzedaży tytoniu",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33200851,koniec-z-papierosami-wsrod-mlodych-wielka-brytania-zakazuje.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Euronews PL",
+          "profile": "nadawca",
+          "publisher_group": "Euronews",
+          "original_title": "Wielka Brytania zakazała sprzedaży papierosów osobom urodzonym od 1 stycznia 2009",
+          "url": "https://pl.euronews.com/2027/01/01/wielka-brytania-zakazala-sprzedazy-papierosow-osobom-urodzonym-od-1-stycznia-2009"
+        }
+      ]
+    },
+    {
+      "id": "swiat-usa-i-izrael-zaatakoway-iran-celem-w-meszhedzie-mia-byc-na",
+      "category": "Świat",
+      "title": "USA i Izrael zaatakowały Iran. Celem w Meszhedzie miał być najwyższy przywódca kraju",
+      "what_happened": "Stany Zjednoczone i Izrael przeprowadziły w piątek późnym wieczorem czasu polskiego zmasowane uderzenia na Iran. Według mediów w Meszhedzie Izrael próbował zabić najwyższego przywódcę Iranu Modżtabę Chameneiego.",
+      "lead_source_name": "Rzeczpospolita",
+      "lead_source_url": "https://www.rp.pl/konflikty-zbrojne/art45706911-usa-i-izrael-zaatakowaly-iran-celem-w-meszhedzie-mial-byc-najwyzszy-przywodca-kraju",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Rzeczpospolita",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "USA i Izrael zaatakowały Iran. Celem w Meszhedzie miał być najwyższy przywódca kraju",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45706911-usa-i-izrael-zaatakowaly-iran-celem-w-meszhedzie-mial-byc-najwyzszy-przywodca-kraju"
+        },
+        {
+          "name": "wPolityce.pl — Świat",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "USA i Izrael zaatakowały Iran! Próba zabicia Chameneiego",
+          "url": "https://wpolityce.pl/swiat/usa-i-izrael-zaatakowaly-iran-proba-zabicia-chameneiego,453704"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "USA i Izrael zaatakowały Iran. Doradcy próbowali odwieść Trumpa od tego pomysłu",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33200956,usa-i-izrael-zaatakowaly-iran-doradcy-probowali-odwiesc-trumpa.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Eksplozje w Iranie. Media: USA i Izrael znów zaatakowały",
+          "url": "https://wiadomosci.onet.pl/swiat/eksplozje-w-iranie-usa-i-izrael-znow-zaatakowaly/1s1vqj5"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Wirtualna Polska Holding",
+          "original_title": "Trwa atak na Iran. Media: To on miał być celem Izraela",
+          "url": "https://wiadomosci.wp.pl/trwa-atak-na-iran-to-on-mial-byc-celem-izraela-7368077501581792a"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-koniec-chinskiego-giganta-nieruchomosci-upadek-evergr",
+      "category": "Gospodarka",
+      "title": "Koniec chińskiego giganta nieruchomości. Upadek Evergrande i jego twórcy",
+      "what_happened": "Sąd w Chinach formalnie ogłosił upadłość głównej spółki zależnej dawnego giganta rynku nieruchomości Evergrande – poinformowała w piątek agencja dpa.",
+      "lead_source_name": "Parkiet",
+      "lead_source_url": "https://www.parkiet.com/gospodarka-swiatowa/art45706211-koniec-chinskiego-giganta-nieruchomosci-upadek-evergrande-i-jego-tworcy",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Parkiet",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Koniec chińskiego giganta nieruchomości. Upadek Evergrande i jego twórcy",
+          "url": "https://www.parkiet.com/gospodarka-swiatowa/art45706211-koniec-chinskiego-giganta-nieruchomosci-upadek-evergrande-i-jego-tworcy"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Sąd ogłosił upadłość chińskiego giganta. To symbol kryzysu na rynku nieruchomości",
+          "url": "https://businessinsider.com.pl/gospodarka/sad-oglosil-upadlosc-chinskiego-giganta-zalozyciel-skazany-na-dozywocie/kpmxfqe"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Upadek giganta z 330 mld dolarów długu. Finał afery, która wstrząsnęła Chinami",
+          "url": "https://www.bankier.pl/wiadomosc/upadek-giganta-z-330-mld-dolarow-dlugu-final-afery-ktora-wstrzasnela-chinami-9244952.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Symbol kryzysu. Sąd ogłosił upadłość giganta",
+          "url": "https://tvn24.pl/biznes/ze-swiata/symbol-kryzysu-sad-oglosil-upadlosc-giganta-st9413281"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Chiński gigant na dnie. \"Symbol kryzysu w drugiej gospodarce świata\"",
+          "url": "https://biznes.interia.pl/gospodarka/news-chinski-gigant-na-dnie-symbol-kryzysu-w-drugiej-gospodarce-s,nId,23595112"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-ruszyy-osobiste-konta-inwestycyjne-sposob-na-oszczedz",
+      "category": "Gospodarka",
+      "title": "Ruszyły Osobiste Konta Inwestycyjne. Sposób na oszczędzanie bez podatku Belki",
+      "what_happened": "Jedni powiedzą: wreszcie. Inni będą narzekać, że aby uniknąć podatku od zysków kapitałowych od początku 2027 r., trzeba będzie założyć nowe - dla niektórych pewnie także i skomplikowane - konto.",
+      "lead_source_name": "Parkiet",
+      "lead_source_url": "https://www.parkiet.com/konto-oki/art45585911-ruszyly-osobiste-konta-inwestycyjne-sposob-na-oszczedzanie-bez-podatku-belki",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Parkiet",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Ruszyły Osobiste Konta Inwestycyjne. Sposób na oszczędzanie bez podatku Belki",
+          "url": "https://www.parkiet.com/konto-oki/art45585911-ruszyly-osobiste-konta-inwestycyjne-sposob-na-oszczedzanie-bez-podatku-belki"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Można uniknąć podatku Belki. Banki przedstawiają ofertę osobistych kont",
+          "url": "https://biznes.interia.pl/finanse/news-mozna-uniknac-podatku-belki-banki-przedstawiaja-oferte-osobi,nId,23595068"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Przewodnik po Osobistych Kontach Inwestycyjnych. To musisz wiedzieć o OKI [WYJAŚNIAMY]",
+          "url": "https://businessinsider.com.pl/poradnik-finansowy/inwestowanie/podatek-belki-i-osobiste-konto-inwestycyjne-oto-najwazniejsze-pulapki-oki/d04xl17"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Nowy sposób na uniknięcie podatku Belki. Od 1 stycznia można zakładać OKI",
+          "url": "https://www.bankier.pl/wiadomosc/nowy-sposob-na-unikniecie-podatku-belki-od-dzis-mozna-zakladac-oki-9244946.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Inwestowanie bez podatku Belki. Nowe przepisy od 1 stycznia",
+          "url": "https://tvn24.pl/biznes/pieniadze/inwestowanie-bez-podatku-belki-zmiany-od-1-stycznia-st9413356"
+        }
+      ]
+    },
+    {
+      "id": "swiat-ukraincy-uczcili-rocznice-urodzin-stepana-bandery-marsze-w",
+      "category": "Świat",
+      "title": "We Lwowie i Kijowie uczczono 118. rocznicę urodzin Stepana Bandery",
+      "what_happened": "Ulicami Kijowa oraz Lwowa przeszły w piątek marsze, poświęcone 118. rocznicy urodzin Stepana Bandery, przywódcy ukraińskich nacjonalistów, którzy odpowiedzialni są za czystki etniczne na ludności polskiej na Wołyniu i w Galicji Wschodniej.",
+      "lead_source_name": "Bankier.pl",
+      "lead_source_url": "https://www.bankier.pl/wiadomosc/we-lwowie-i-kijowie-uczczono-118-rocznice-urodzin-stepana-bandery-9244986.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Ukraińcy uczcili rocznicę urodzin Stepana Bandery. Marsze we Lwowie i Kijowie",
+          "url": "https://wiadomosci.onet.pl/swiat/ukraincy-uczcili-rocznice-urodzin-stepana-bandery-marsze-we-lwowie-i-kijowie/hm27mk3"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "We Lwowie i Kijowie uczczono 118. rocznicę urodzin Stepana Bandery",
+          "url": "https://www.bankier.pl/wiadomosc/we-lwowie-i-kijowie-uczczono-118-rocznice-urodzin-stepana-bandery-9244986.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "wPolityce.pl — Świat",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "Potem będą chcieli pieniędzy z Polski? Na Ukrainie oddano hołd Banderze!",
+          "url": "https://wpolityce.pl/swiat/potem-beda-chcieli-pieniedzy-z-polski-na-ukrainie-oddano-hold-banderze,453662"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Marsze ku czci Bandery w Kijowie i Lwowie. Świętowali rocznicę urodzin przywódcy OUN",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-marsze-ku-czci-bandery-w-kijowie-i-lwowie-swietowali-rocznic,nIdn,1032456"
+        },
+        {
+          "name": "Interia — Świat",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Marsze we Lwowie i Kijowie. Uczcili urodziny Bandery",
+          "url": "https://wydarzenia.interia.pl/zagranica/news-marsze-we-lwowie-i-kijowie-uczcili-urodziny-bandery,nId,23595323"
+        }
+      ]
+    },
+    {
+      "id": "polska-manifestacja-przed-tk-pozostaje-na-kolejny-rok-jest-decyz",
+      "category": "Polska",
+      "title": "Protest przed Trybunałem Konstytucyjnym zarejestrowany aż do końca listopada 2027 roku",
+      "what_happened": "Zgromadzenie publiczne przed Trybunałem Konstytucyjnym zostało zarejestrowane na kolejny okres - od 6 stycznia do 30 listopada 2027 roku. Informację o przyjęciu zgłoszenia takiego zgromadzenia zamieszczono w BIP warszawskiego Ratusza.",
+      "lead_source_name": "Bankier.pl",
+      "lead_source_url": "https://www.bankier.pl/wiadomosc/protest-przed-trybunalem-konstytucyjnym-zarejestrowany-az-do-konca-listopada-2027-roku-9244989.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Rzeczpospolita",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Manifestacja przed TK pozostaje na kolejny rok. Jest decyzja",
+          "url": "https://www.rp.pl/sady-i-trybunaly/art45706851-manifestacja-przed-tk-pozostaje-na-kolejny-rok-jest-decyzja"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Nowy protest przed TK niemal na cały 2027 rok. Ratusz: Nie było podstaw do odmowy",
+          "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33200813,nowy-protest-przed-tk-niemal-na-caly-2027-rok-ratusz-nie-bylo.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Zapadła decyzja ratusza w sprawie miasteczka przed Trybunałem. \"To oznacza jedno\"",
+          "url": "https://niezalezna.pl/polska/zapadla-decyzja-ratusza-w-sprawie-miasteczka-przed-trybunalem-to-oznacza-jedno/587627"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Protest przed Trybunałem Konstytucyjnym zarejestrowany aż do końca listopada 2027 roku",
+          "url": "https://www.bankier.pl/wiadomosc/protest-przed-trybunalem-konstytucyjnym-zarejestrowany-az-do-konca-listopada-2027-roku-9244989.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        }
+      ]
+    },
+    {
+      "id": "swiat-400-tysiecy-rodzin-we-francji-przywitao-rok-bez-pradu-orka",
+      "category": "Świat",
+      "title": "400 tysięcy rodzin we Francji przywitało rok bez prądu. Orkan Eric sparaliżował kraj",
+      "what_happened": "Orkan Eric, który w pierwszy dzień 2027 roku przeszedł nad Francją, odciął od prądu około 400 tys. gospodarstw domowych.",
+      "lead_source_name": "Rzeczpospolita",
+      "lead_source_url": "https://www.rp.pl/kleski-zywiolowe/art45706651-400-tysiecy-rodzin-we-francji-przywitalo-rok-bez-pradu-orkan-eric-sparalizowal-kraj",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Rzeczpospolita",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "400 tysięcy rodzin we Francji przywitało rok bez prądu. Orkan Eric sparaliżował kraj",
+          "url": "https://www.rp.pl/kleski-zywiolowe/art45706651-400-tysiecy-rodzin-we-francji-przywitalo-rok-bez-pradu-orkan-eric-sparalizowal-kraj"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Atak orkanu Eric we Francji. Setki tysięcy domów w ciemnościach",
+          "url": "https://niezalezna.pl/swiat/atak-orkanu-eric-we-francji-setki-tysiecy-domow-w-ciemnosciach/587667"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Orkan Eric uderzył we Francję. Setki tysięcy domów bez prądu, rzeki wystąpiły z brzegów [GALERIA]",
+          "url": "https://wiadomosci.onet.pl/swiat/orkan-eric-uderzyl-we-francje-domy-bez-pradu-rzeki-wystapily-z-brzegow-galeria/03f5wm8"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Orkan Eric uderzył we Francję. Silny wiatr sparaliżował kraj, około 400 tys. gospodarstw bez prądu",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-orkan-eric-uderzyl-we-francje-silny-wiatr-sparalizowal-kraj-,nIdn,1032458"
+        }
+      ]
+    },
+    {
+      "id": "polska-tragiczna-noc-sylwestrowa-w-katowicach-nie-zyja-dwie-osob",
+      "category": "Polska",
+      "title": "Tragiczna noc sylwestrowa w Katowicach. Nie żyją dwie osoby",
+      "what_happened": "Dwie osoby zginęły w noc sylwestrową w Katowicach wskutek pożaru w pustostanie w dzielnicy Józefowiec. Pożar wybuchł około północy w pustostanie znajdującym się niespełna kilometr od miejsca dużej zabawy noworocznej przy Spodku.",
+      "lead_source_name": "Niezależna.pl",
+      "lead_source_url": "https://niezalezna.pl/polska/tragiczna-noc-sylwestrowa-w-katowicach-nie-zyja-dwie-osoby/587629",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Tragiczna noc sylwestrowa w Katowicach. Nie żyją dwie osoby",
+          "url": "https://niezalezna.pl/polska/tragiczna-noc-sylwestrowa-w-katowicach-nie-zyja-dwie-osoby/587629"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Tragiczny sylwester. Dwie osoby nie żyją po pożarze w Katowicach",
+          "url": "https://www.rmf24.pl/fakty/polska/news-tragiczny-sylwester-dwie-osoby-nie-zyja-po-pozarze-w-katowic,nIdn,1032418"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Pożar w noc sylwestrową, nie żyją dwie osoby",
+          "url": "https://tvn24.pl/katowice/katowice-pozar-w-noc-sylwestrowa-nie-zyja-dwie-osoby-st9412986"
+        },
+        {
+          "name": "Interia — Kraj",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Tragiczny pożar w sylwestrową noc. Dwie osoby zginęły w Katowicach",
+          "url": "https://wydarzenia.interia.pl/kraj/news-tragiczny-pozar-w-sylwestrowa-noc-dwie-osoby-zginely-w-katow,nId,23594944"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-od-1-stycznia-2027-roku-wyzsza-pensja-minimalna-ile-p",
+      "category": "Gospodarka",
+      "title": "Od 1 stycznia 2027 roku wyższa pensja minimalna. Ile pieniędzy trafi na konta pracowników?",
+      "what_happened": "Od 1 stycznia 2027 r. minimalne wynagrodzenie za pracę wzrosło o 144 zł do 4950 zł brutto, a minimalna stawka godzinowa do 32,30 zł. W ciągu dekady pensja minimalna zwiększyła się o 3100 zł, czyli ponad 2,5-krotnie.",
+      "lead_source_name": "Infor.pl — Prawo",
+      "lead_source_url": "https://www.infor.pl/prawo/praca/praca/7738849,od-1-stycznia-2027-roku-wyzsza-pensja-minimalna-ile-pieniedzy-trafi-na-konta-pracownikow.html",
+      "source_count": 3,
+      "publisher_count": 3,
+      "sources": [
+        {
+          "name": "Infor.pl — Prawo",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Od 1 stycznia 2027 roku wyższa pensja minimalna. Ile pieniędzy trafi na konta pracowników?",
+          "url": "https://www.infor.pl/prawo/praca/praca/7738849,od-1-stycznia-2027-roku-wyzsza-pensja-minimalna-ile-pieniedzy-trafi-na-konta-pracownikow.html"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Najniższa krajowa w 2027 roku. Nowa płaca minimalna",
+          "url": "https://tvn24.pl/biznes/pieniadze/najnizsza-krajowa-w-2027-roku-nowa-placa-minimalna-st9412995"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Od stycznia wzrośnie najniższa krajowa. Nie wszyscy zyskają tyle samo",
+          "url": "https://biznes.interia.pl/praca/news-placa-minimalna-2027-zmiany-odczuja-miliony-pracownikow,nId,23593245"
+        }
+      ]
+    },
+    {
+      "id": "tech-wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla",
+      "category": "Tech",
+      "title": "Wykradziono dane gości znanej sieci hoteli. Ostrzeżenie dla polskich klientów",
+      "what_happened": "Wykradziono dane gości hotelowych grupy Accor, której częścią są takie marki jak m.in. Novotel czy Sofitel. Incydent obejmuje informacje o rezerwacjach i kartach płatniczych klientów.",
+      "lead_source_name": "CyberDefence24",
+      "lead_source_url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow",
+      "source_count": 2,
+      "publisher_count": 2,
+      "sources": [
+        {
+          "name": "CyberDefence24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Wykradziono dane gości znanej sieci hoteli. Ostrzeżenie dla polskich klientów",
+          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Goście tych hoteli są na celowniku oszustów. Wyciekły dane rezerwacji",
+          "url": "https://www.bankier.pl/wiadomosc/goscie-tych-hoteli-sa-na-celowniku-oszustow-wyciekly-dane-rezerwacji-9244962.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        }
+      ]
+    }
+  ],
+  "sources_registry": [
+    {
+      "name": "Do Rzeczy",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "PMPG Polskie Media",
+      "url": "https://dorzeczy.pl"
+    },
+    {
+      "name": "Dziennik Gazeta Prawna",
+      "category": "Polska",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Grupa Infor PL",
+      "url": "https://www.gazetaprawna.pl"
+    },
+    {
+      "name": "Gazeta.pl — Wiadomości",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Agora",
+      "url": "https://wiadomosci.gazeta.pl"
+    },
+    {
+      "name": "Infor.pl — Prawo",
+      "category": "Polska",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Grupa Infor PL",
+      "url": "https://www.infor.pl"
+    },
+    {
+      "name": "Interia — Kraj",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://wydarzenia.interia.pl"
+    },
+    {
+      "name": "Niezależna.pl",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Słowo Niezależne",
+      "url": "https://niezalezna.pl"
+    },
+    {
+      "name": "Onet — Wiadomości",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Ringier Axel Springer Polska",
+      "url": "https://wiadomosci.onet.pl"
+    },
+    {
+      "name": "PAP — Samorząd",
+      "category": "Polska",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Polska Agencja Prasowa",
+      "url": "https://samorzad.pap.pl"
+    },
+    {
+      "name": "Polsat News — Polska",
+      "category": "Polska",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://www.polsatnews.pl"
+    },
+    {
+      "name": "RMF24 — Fakty",
+      "category": "Polska",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Grupa RMF",
+      "url": "https://www.rmf24.pl"
+    },
+    {
+      "name": "Rzeczpospolita",
+      "category": "Polska",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.rp.pl"
+    },
+    {
+      "name": "TVN24 — Polska",
+      "category": "Polska",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Warner Bros. Discovery",
+      "url": "https://tvn24.pl"
+    },
+    {
+      "name": "WP Wiadomości",
+      "category": "Polska",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Wirtualna Polska Holding",
+      "url": "https://wiadomosci.wp.pl"
+    },
+    {
+      "name": "Defence24",
+      "category": "Świat",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Grupa Defence24",
+      "url": "https://defence24.pl"
+    },
+    {
+      "name": "Deutsche Welle",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Deutsche Welle (ARD)",
+      "url": "https://www.dw.com/pl"
+    },
+    {
+      "name": "Euronews PL",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Euronews",
+      "url": "https://pl.euronews.com"
+    },
+    {
+      "name": "Interia — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://wydarzenia.interia.pl"
+    },
+    {
+      "name": "Onet — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Ringier Axel Springer Polska",
+      "url": "https://wiadomosci.onet.pl"
+    },
+    {
+      "name": "Polsat News — Świat",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://www.polsatnews.pl"
+    },
+    {
+      "name": "RMF24 — Świat",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Grupa RMF",
+      "url": "https://www.rmf24.pl"
+    },
+    {
+      "name": "Rzeczpospolita — Świat",
+      "category": "Świat",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.rp.pl"
+    },
+    {
+      "name": "TVN24 — Świat",
+      "category": "Świat",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Warner Bros. Discovery",
+      "url": "https://tvn24.pl"
+    },
+    {
+      "name": "wPolityce.pl — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Fratria",
+      "url": "https://wpolityce.pl"
+    },
+    {
+      "name": "Wprost — Świat",
+      "category": "Świat",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "PMPG Polskie Media",
+      "url": "https://www.wprost.pl"
+    },
+    {
+      "name": "300Gospodarka",
+      "category": "Gospodarka",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "300Media",
+      "url": "https://300gospodarka.pl"
+    },
+    {
+      "name": "Bankier.pl",
+      "category": "Gospodarka",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "Bonnier Business Polska",
+      "url": "https://www.bankier.pl"
+    },
+    {
+      "name": "Business Insider Polska",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Ringier Axel Springer Polska",
+      "url": "https://businessinsider.com.pl"
+    },
+    {
+      "name": "Energetyka24",
+      "category": "Gospodarka",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Grupa Defence24",
+      "url": "https://energetyka24.com"
+    },
+    {
+      "name": "Forsal.pl",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Infor PL",
+      "url": "https://forsal.pl"
+    },
+    {
+      "name": "Interia — Biznes",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Grupa Polsat Plus",
+      "url": "https://biznes.interia.pl"
+    },
+    {
+      "name": "Money.pl",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Wirtualna Polska Holding",
+      "url": "https://www.money.pl"
+    },
+    {
+      "name": "Parkiet",
+      "category": "Gospodarka",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.parkiet.com"
+    },
+    {
+      "name": "Puls Biznesu",
+      "category": "Gospodarka",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Bonnier Business Polska",
+      "url": "https://www.pb.pl"
+    },
+    {
+      "name": "Rzeczpospolita — Ekonomia",
+      "category": "Gospodarka",
+      "profile": "dziennik",
+      "tier": 1,
+      "publisher_group": "Gremi Media",
+      "url": "https://www.rp.pl"
+    },
+    {
+      "name": "TVN24 — Biznes",
+      "category": "Gospodarka",
+      "profile": "nadawca",
+      "tier": 2,
+      "publisher_group": "Warner Bros. Discovery",
+      "url": "https://tvn24.pl"
+    },
+    {
+      "name": "wPolityce.pl — Gospodarka",
+      "category": "Gospodarka",
+      "profile": "portal",
+      "tier": 2,
+      "publisher_group": "Fratria",
+      "url": "https://wpolityce.pl"
+    },
+    {
+      "name": "Antyweb",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "Antyweb",
+      "url": "https://antyweb.pl"
+    },
+    {
+      "name": "Chip.pl",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "Chip.pl",
+      "url": "https://www.chip.pl"
+    },
+    {
+      "name": "Crazy Nauka",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Crazy Nauka",
+      "url": "https://crazynauka.pl"
+    },
+    {
+      "name": "CyberDefence24",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Grupa Defence24",
+      "url": "https://cyberdefence24.pl"
+    },
+    {
+      "name": "KopalniaWiedzy.pl",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "KopalniaWiedzy.pl",
+      "url": "https://kopalniawiedzy.pl"
+    },
+    {
+      "name": "Nauka w Polsce",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Polska Agencja Prasowa",
+      "url": "https://naukawpolsce.pl"
+    },
+    {
+      "name": "Niebezpiecznik",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Niebezpiecznik",
+      "url": "https://niebezpiecznik.pl"
+    },
+    {
+      "name": "PurePC",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "PurePC",
+      "url": "https://www.purepc.pl"
+    },
+    {
+      "name": "Sekurak",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Securitum",
+      "url": "https://sekurak.pl"
+    },
+    {
+      "name": "Spider's Web",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 2,
+      "publisher_group": "Grupa Spider's Web",
+      "url": "https://spidersweb.pl"
+    },
+    {
+      "name": "Zaufana Trzecia Strona",
+      "category": "Tech",
+      "profile": "branzowe",
+      "tier": 1,
+      "publisher_group": "Zaufana Trzecia Strona",
+      "url": "https://zaufanatrzeciastrona.pl"
+    }
+  ]
+}

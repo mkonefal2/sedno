@@ -1,448 +1,434 @@
 {
-  "edition_date": "2027-01-01",
-  "generated_at": "2027-01-01T05:33:11+01:00",
-  "next_edition_at": "2027-01-02T07:00:00+01:00",
+  "edition_date": "2027-01-02",
+  "generated_at": "2027-01-02T05:34:04+01:00",
+  "next_edition_at": "2027-01-03T07:00:00+01:00",
   "mode": "deterministic",
   "cards": [
     {
-      "id": "swiat-ukraina-rosyjski-dron-uderzy-w-samochod-w-charkowie-podcza",
+      "id": "swiat-urodzeni-od-2009-roku-nie-kupia-papierosow-nawet-jako-doro",
       "category": "Świat",
-      "title": "Atak na Charków mimo rozejmu. Rosyjski dron zabił dziecko",
-      "what_happened": "Mimo obowiązującego z okazji Nowego Roku rozejmu w walkach między Ukrainą a Rosją, wojska rosyjskie zaatakowały w piątek dronami Charków; na skutek uderzenia zginęło dziecko – powiadomiły władze tego miasta na północnym wschodzie Ukrainy.",
-      "lead_source_name": "Defence24",
-      "lead_source_url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/atak-na-charkow-mimo-rozejmu-rosyjski-dron-zabil-dziecko",
-      "source_count": 6,
-      "publisher_count": 6,
+      "title": "Urodzeni od 2009 roku nie kupią papierosów nawet jako dorośli. Przełomowe zmiany w Wielkiej Brytanii",
+      "what_happened": "Od 1 stycznia w Wielkiej Brytanii nie można sprzedawać wyrobów tytoniowych osobom urodzonym 1 stycznia 2009 roku lub później. Kraj jako pierwszy w Europie wprowadził w życie przepisy, które mają uniemożliwić kolejnym pokoleniom legalny zakup papierosów.",
+      "lead_source_name": "Rzeczpospolita — Świat",
+      "lead_source_url": "https://www.rp.pl/prawo-na-swiecie/art45706021-urodzeni-od-2009-roku-nie-kupia-papierosow-nawet-jako-dorosli-przelomowe-zmiany-w-wielkiej-brytanii",
+      "source_count": 7,
+      "publisher_count": 7,
       "sources": [
         {
           "name": "Rzeczpospolita — Świat",
           "profile": "dziennik",
           "publisher_group": "Gremi Media",
-          "original_title": "Ukraina: Rosyjski dron uderzył w samochód w Charkowie podczas rozejmu. Zginęło dziecko",
-          "url": "https://www.rp.pl/konflikty-zbrojne/art45705141-ukraina-rosyjski-dron-uderzyl-w-samochod-w-charkowie-podczas-rozejmu-zginelo-dziecko"
+          "original_title": "Urodzeni od 2009 roku nie kupią papierosów nawet jako dorośli. Przełomowe zmiany w Wielkiej Brytanii",
+          "url": "https://www.rp.pl/prawo-na-swiecie/art45706021-urodzeni-od-2009-roku-nie-kupia-papierosow-nawet-jako-dorosli-przelomowe-zmiany-w-wielkiej-brytanii"
         },
         {
-          "name": "Defence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Atak na Charków mimo rozejmu. Rosyjski dron zabił dziecko",
-          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/atak-na-charkow-mimo-rozejmu-rosyjski-dron-zabil-dziecko"
-        },
-        {
-          "name": "Onet — Świat",
+          "name": "Business Insider Polska",
           "profile": "portal",
           "publisher_group": "Ringier Axel Springer Polska",
-          "original_title": "Rosjanie zaatakowali Charków mimo rozejmu. Zginęło dziecko",
-          "url": "https://wiadomosci.onet.pl/swiat/mimo-rozejmu-rosyjski-dron-uderzyl-w-samochod-w-charkowie-zginelo-dziecko/wep7hv4"
-        },
-        {
-          "name": "TVN24 — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Rosja naruszyła zawieszenie broni. Dziecko zabite w ataku na Charków",
-          "url": "https://tvn24.pl/swiat/zawieszenie-broni-w-ukrainie-oleh-bilecki-w-tvn24-o-przebiegu-rozejmu-z-rosja-st9411928"
-        },
-        {
-          "name": "Gazeta.pl — Wiadomości",
-          "profile": "portal",
-          "publisher_group": "Grupa Agora",
-          "original_title": "Dziecko zginęło w ataku na Charków. Rosjanie uderzyli mimo rozejmu",
-          "url": "https://wiadomosci.gazeta.pl/swiat/7,198077,33200023,dziecko-zginelo-w-ataku-na-charkow-rosjanie-uderzyli-mimo-rozejmu.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "RMF24 — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Rozejm trwa, ale dziecko w Charkowie zginęło. Rosjanie zaatakowali dronem",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-rozejm-trwa-ale-dziecko-w-charkowie-zginelo-rosjanie-zaatako,nIdn,1032390"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-gus-poda-wstepne-dane-o-grudniowej-inflacji-ceny-lekk",
-      "category": "Gospodarka",
-      "title": "GUS podał wstępne dane o grudniowej inflacji. Ceny lekko wzrosły w końcówce roku",
-      "what_happened": "W grudniu 2026 r. inflacja cen konsumenckich w polskiej gospodarce odnotowała wzrost, wynika z wstępnych danych opublikowanych przez Główny Urząd Statystyczny.",
-      "lead_source_name": "Puls Biznesu",
-      "lead_source_url": "https://www.pb.pl/gus-podal-wstepne-dane-o-grudniowej-inflacji-ceny-lekko-wzrosly-w-koncowce-roku-1272924",
-      "source_count": 5,
-      "publisher_count": 5,
-      "sources": [
-        {
-          "name": "Puls Biznesu",
-          "profile": "dziennik",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "GUS podał wstępne dane o grudniowej inflacji. Ceny lekko wzrosły w końcówce roku",
-          "url": "https://www.pb.pl/gus-podal-wstepne-dane-o-grudniowej-inflacji-ceny-lekko-wzrosly-w-koncowce-roku-1272924"
-        },
-        {
-          "name": "Rzeczpospolita — Ekonomia",
-          "profile": "dziennik",
-          "publisher_group": "Gremi Media",
-          "original_title": "Inflacja w grudniu lekko w górę. Są nowe dane GUS",
-          "url": "https://www.rp.pl/dane-gospodarcze/art45703621-inflacja-w-grudniu-lekko-w-gore-sa-nowe-dane-gus"
-        },
-        {
-          "name": "Interia — Biznes",
-          "profile": "portal",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Wzrost cen przyspieszył na koniec roku. GUS opublikował wstępne dane",
-          "url": "https://biznes.interia.pl/gospodarka/news-wzrost-cen-przyspieszyl-w-koncu-roku-gus-opublikowal-wstepne,nId,23594748"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "\"Czy to inflacyjny alarm?\" Tak rosły ceny w grudniu",
-          "url": "https://tvn24.pl/biznes/pieniadze/inflacja-w-polsce-w-grudniu-2026-roku-szybki-szacunek-gus-st9411650"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Jaka inflacja w grudniu? GUS podał najnowsze dane",
-          "url": "https://www.rmf24.pl/fakty/ekonomia/news-jaka-inflacja-w-grudniu-gus-podal-najnowsze-dane,nIdn,1032351"
-        }
-      ]
-    },
-    {
-      "id": "polska-polacy-w-libanie-do-konca-marca-decyzja-prezydenta",
-      "category": "Polska",
-      "title": "Polacy w Libanie do końca marca. Decyzja prezydenta",
-      "what_happened": "Prezydent Karol Nawrocki postanowił o przedłużeniu działania polskiego kontyngentu w Libanie do końca marca. Polska obecność wojskowa w tym kraju od 2019 r. związana jest z misją pokojową ONZ.",
-      "lead_source_name": "Defence24",
-      "lead_source_url": "https://defence24.pl/wiadomosci/polacy-w-libanie-do-konca-marca-decyzja-prezydenta",
-      "source_count": 5,
-      "publisher_count": 5,
-      "sources": [
-        {
-          "name": "Defence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Polacy w Libanie do końca marca. Decyzja prezydenta",
-          "url": "https://defence24.pl/wiadomosci/polacy-w-libanie-do-konca-marca-decyzja-prezydenta"
+          "original_title": "Pierwszy taki zakaz w Europie. Ma chronić przed \"największą katastrofą zdrowotną\"",
+          "url": "https://businessinsider.com.pl/finanse/handel/wielka-brytania-zakazala-sprzedazy-papierosow-te-roczniki-juz-nie-kupia-legalnie/53897nj"
         },
         {
           "name": "Bankier.pl",
           "profile": "branzowe",
           "publisher_group": "Bonnier Business Polska",
-          "original_title": "Polscy żołnierze zostają na Bliskim Wschodzie. Prezydent przedłużył misje w Libanie i Iraku",
-          "url": "https://www.bankier.pl/wiadomosc/polscy-zolnierze-zostaja-na-bliskim-wschodzie-prezydent-przedluzyl-misje-w-libanie-i-iraku-9244887.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+          "original_title": "Urodzeni po 2008 r. nie kupią wyrobów tytoniowych. Nowe przepisy",
+          "url": "https://www.bankier.pl/wiadomosc/urodzeni-po-2008-r-nie-kupia-wyrobow-tytoniowych-nowe-przepisy-9244959.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         },
         {
-          "name": "Polsat News — Polska",
-          "profile": "nadawca",
+          "name": "wPolityce.pl — Świat",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "Pierwsze pokolenie bez papierosów. Jest już zakaz!",
+          "url": "https://wpolityce.pl/swiat/pierwsze-pokolenie-bez-papierosow-jest-juz-zakaz,453543"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
           "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Co dalej z polskimi żołnierzami w Libanie? Prezydent Karol Nawrocki zdecydował",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-31/polscy-zolnierze-zostana-w-libanie-nawrocki-zdecydowal/"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Prezydent przedłużył misje polskich żołnierzy w Iraku, Libanie i Turcji",
-          "url": "https://www.rmf24.pl/fakty/polska/news-prezydent-przedluzyl-misje-polskich-zolnierzy-w-iraku-libani,nIdn,1032386"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Nawrocki postanowił. Misje polskich żołnierzy w Iraku i w Libanie przedłużone",
-          "url": "https://tvn24.pl/swiat/misje-polskich-zolnierzy-w-iraku-i-w-libanie-przedluzone-postanowienia-karola-nawrockiego-opublikowane-st9412707"
-        }
-      ]
-    },
-    {
-      "id": "polska-tusk-rozmawia-z-zeenskim-i-stubbem-wiemy-o-czym",
-      "category": "Polska",
-      "title": "Rozmowy Donalda Tuska i Karola Nawrockiego z prezydentami Finlandii i Ukrainy",
-      "what_happened": "Premier Donald Tusk rozmawiał w czwartek z prezydentami Finlandii i Ukrainy. Szef polskiego rządu przekazał, że konsultacje dotyczyły najnowszych wydarzeń w regionie i perspektywy na najbliższe dni.",
-      "lead_source_name": "TVN24 — Polska",
-      "lead_source_url": "https://tvn24.pl/polska/donald-tusk-rozmawial-z-wolodymyrem-zelenskim-i-alexandrem-stubbem-st9412501",
-      "source_count": 5,
-      "publisher_count": 5,
-      "sources": [
-        {
-          "name": "Defence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Tusk rozmawiał z Zełenskim i Stubbem. Wiemy, o czym",
-          "url": "https://defence24.pl/wojna-na-ukrainie-raport-specjalny-defence24/tusk-rozmawial-z-zelenskim-i-stubbem-wiemy-o-czym"
-        },
-        {
-          "name": "Polsat News — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "\"Pilne\" rozmowy Tuska z prezydentami Ukrainy i Finlandii. Omówiono sytuację bezpieczeństwa",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-31/tusk-rozmawial-z-prezydentami-finlandii-i-ukrainy-tematem-sprawy-regionu/"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Rozmowy Donalda Tuska i Karola Nawrockiego z prezydentami Finlandii i Ukrainy",
-          "url": "https://tvn24.pl/polska/donald-tusk-rozmawial-z-wolodymyrem-zelenskim-i-alexandrem-stubbem-st9412501"
+          "original_title": "Od dzisiaj nie kupią legalnie papierosów. \"Pokolenie wolne od dymu\"",
+          "url": "https://biznes.interia.pl/gospodarka/news-od-dzisiaj-nie-kupia-legalnie-papierosow-pokolenie-wolne-od,nId,23595133"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
           "profile": "portal",
           "publisher_group": "Grupa Agora",
-          "original_title": "Tusk i Nawrocki na gorącej linii. Rozmawiali z prezydentami Ukrainy i Finlandii",
-          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33199995,tusk-i-nawrocki-na-goracej-linii-rozmawiali-z-prezydentami.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
-        },
-        {
-          "name": "RMF24 — Fakty",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Pilna rozmowa z przywódcami Finlandii i Ukrainy. Tusk informuje",
-          "url": "https://www.rmf24.pl/fakty/polska/news-pilna-rozmowa-z-przywodcami-finlandii-i-ukrainy-tusk-informu,nIdn,1032377"
-        }
-      ]
-    },
-    {
-      "id": "polska-szuka-patnego-zabojcy-w-darknecie-cbzc-zatrzymao-zlecenio",
-      "category": "Polska",
-      "title": "Szukał płatnego zabójcy w darknecie. CBZC zatrzymało zleceniodawcę",
-      "what_happened": "Funkcjonariusze CBZC zatrzymali mężczyznę, który miał zlecić zabójstwo. Ogłoszenie pojawiło się w darknecie.",
-      "lead_source_name": "CyberDefence24",
-      "lead_source_url": "https://cyberdefence24.pl/armia-i-sluzby/policja/szukal-platnego-zabojcy-w-darknecie-cbzc-zatrzymalo-zleceniodawce",
-      "source_count": 5,
-      "publisher_count": 5,
-      "sources": [
-        {
-          "name": "CyberDefence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Szukał płatnego zabójcy w darknecie. CBZC zatrzymało zleceniodawcę",
-          "url": "https://cyberdefence24.pl/armia-i-sluzby/policja/szukal-platnego-zabojcy-w-darknecie-cbzc-zatrzymalo-zleceniodawce"
-        },
-        {
-          "name": "TVN24 — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "W sieci miał szukać zabójcy. Zamieścił zdjęcie ofiary i jej dane",
-          "url": "https://tvn24.pl/rzeszow/w-sieci-mial-szukac-zabojcy-zamiescil-zdjecie-ofiary-i-jej-dane-st9412104"
-        },
-        {
-          "name": "Polsat News — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "9000 dolarów za zabójstwo. Akcja policji po zleceniu w darkencie",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-31/9000-dolarow-za-zabojstwo-akcja-policji-po-zleceniu-w-darkencie/"
+          "original_title": "Koniec z papierosami wśród młodych. Wielka Brytania zakazuje sprzedaży tytoniu",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33200851,koniec-z-papierosami-wsrod-mlodych-wielka-brytania-zakazuje.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
         },
         {
           "name": "Euronews PL",
           "profile": "nadawca",
           "publisher_group": "Euronews",
-          "original_title": "Zabójstwo w Darknecie opłacone kryptowalutami. CBZC zatrzymało podejrzanego",
-          "url": "https://pl.euronews.com/2026/12/31/zabojstwo-w-darknecie-oplacone-kryptowalutami-cbzc-zatrzymalo-podejrzanego"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Chciał zlecić zabójstwo. Umieścił ogłoszenie w Darknecie",
-          "url": "https://niezalezna.pl/polska/chcial-zlecic-zabojstwo-w-darknecie-cyberpolicja-zatrzymala-go-na-slasku/587562"
+          "original_title": "Wielka Brytania zakazała sprzedaży papierosów osobom urodzonym od 1 stycznia 2009",
+          "url": "https://pl.euronews.com/2027/01/01/wielka-brytania-zakazala-sprzedazy-papierosow-osobom-urodzonym-od-1-stycznia-2009"
         }
       ]
     },
     {
-      "id": "gospodarka-trump-blokuje-chinskie-samochody-w-usa-zakaz-moze-obo",
-      "category": "Gospodarka",
-      "title": "Trump blokuje chińskie samochody w USA. Zakaz może obowiązywać co najmniej do 2042 roku",
-      "what_happened": "Donald Trump podpisał ustawę, która praktycznie zamyka amerykański rynek przed chińskimi samochodami.",
-      "lead_source_name": "Puls Biznesu",
-      "lead_source_url": "https://www.pb.pl/trump-blokuje-chinskie-samochody-w-usa-zakaz-moze-obowiazywac-co-najmniej-do-2042-roku-1272919",
-      "source_count": 5,
-      "publisher_count": 4,
-      "sources": [
-        {
-          "name": "Puls Biznesu",
-          "profile": "dziennik",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Trump blokuje chińskie samochody w USA. Zakaz może obowiązywać co najmniej do 2042 roku",
-          "url": "https://www.pb.pl/trump-blokuje-chinskie-samochody-w-usa-zakaz-moze-obowiazywac-co-najmniej-do-2042-roku-1272919"
-        },
-        {
-          "name": "Rzeczpospolita",
-          "profile": "dziennik",
-          "publisher_group": "Gremi Media",
-          "original_title": "Donald Trump zamyka rynek USA przed chińskimi samochodami. Zakaz na 15 lat",
-          "url": "https://www.rp.pl/biznes/art45705231-donald-trump-zamyka-rynek-usa-przed-chinskimi-samochodami-zakaz-na-15-lat"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Sprzedaż i produkcja aut z Chin zakazana w USA. Trump zdecydował",
-          "url": "https://tvn24.pl/biznes/ze-swiata/usa-sprzedaz-i-produkcja-aut-z-chin-zakazana-donald-trump-zdecydowal-st9411666"
-        },
-        {
-          "name": "Niezależna.pl",
-          "profile": "portal",
-          "publisher_group": "Słowo Niezależne",
-          "original_title": "Zakaz sprzedaży chińskich samochodów. Trump podpisał ustawę",
-          "url": "https://niezalezna.pl/swiat/zakaz-sprzedazy-chinskich-samochodow-trump-podpisal-ustawe/587537"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Amerykanie nie kupią tanich elektryków z Chin. Trump zakazał to ustawą",
-          "url": "https://www.bankier.pl/wiadomosc/amerykanie-nie-kupia-tanich-elektrykow-z-chin-trump-zakazal-to-ustawa-9244769.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        }
-      ]
-    },
-    {
-      "id": "gospodarka-wazne-zmiany-dotyczace-powerbankow-w-samolotach-od-1",
-      "category": "Gospodarka",
-      "title": "Z takim powerbankiem nie wejdziesz na pokład. Nowe zasady od 1 stycznia",
-      "what_happened": "Od 1 stycznia 2027 r. zmienią się zasady przewozu powerbanków w samolotach – poinformowało Lotnisko Chopina. Urządzenia o pojemności powyżej 100 Wh nie będą dopuszczone na pokład, a pasażerowie nie będą mogli uzyskać zgody linii lotniczej na ich przewóz.",
-      "lead_source_name": "Rzeczpospolita — Świat",
-      "lead_source_url": "https://www.rp.pl/spoleczenstwo/art45704761-z-takim-powerbankiem-nie-wejdziesz-na-poklad-nowe-zasady-od-1-stycznia",
-      "source_count": 4,
-      "publisher_count": 4,
-      "sources": [
-        {
-          "name": "CyberDefence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Ważne zmiany dotyczące powerbanków w samolotach od 1 stycznia. Nowy limit",
-          "url": "https://cyberdefence24.pl/technologie/wazne-zmiany-dotyczace-powerbankow-w-samolotach-od-1-stycznia-nowy-limit"
-        },
-        {
-          "name": "Rzeczpospolita — Świat",
-          "profile": "dziennik",
-          "publisher_group": "Gremi Media",
-          "original_title": "Z takim powerbankiem nie wejdziesz na pokład. Nowe zasady od 1 stycznia",
-          "url": "https://www.rp.pl/spoleczenstwo/art45704761-z-takim-powerbankiem-nie-wejdziesz-na-poklad-nowe-zasady-od-1-stycznia"
-        },
-        {
-          "name": "TVN24 — Biznes",
-          "profile": "nadawca",
-          "publisher_group": "Warner Bros. Discovery",
-          "original_title": "Nowy zakaz w samolotach od 1 stycznia. Linie lotnicze nie zrobią wyjątku",
-          "url": "https://tvn24.pl/biznes/turystyka/nowy-zakaz-w-samolotach-od-1-stycznia-chodzi-o-przewoz-powerbankow-st9411927"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Dwa powerbanki na pasażera i zakaz ładowania. Nowe zasady w samolotach",
-          "url": "https://www.bankier.pl/wiadomosc/dwa-powerbanki-na-pasazera-i-zakaz-ladowania-nowe-zasady-w-samolotach-9244809.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
-        }
-      ]
-    },
-    {
-      "id": "swiat-tysiace-amerykanow-mogo-utknac-na-kubie-donald-trump-zapow",
+      "id": "swiat-usa-i-izrael-zaatakoway-iran-celem-w-meszhedzie-mia-byc-na",
       "category": "Świat",
-      "title": "Tysiące Amerykanów mogło utknąć na Kubie. Donald Trump zapowiada działania",
-      "what_happened": "Tysiące Amerykanów mogło utknąć na Kubie po ataku USA na Hawanę. Donald Trump zapowiedział działania mające umożliwić im opuszczenie wyspy.",
+      "title": "USA i Izrael zaatakowały Iran. Celem w Meszhedzie miał być najwyższy przywódca kraju",
+      "what_happened": "Stany Zjednoczone i Izrael przeprowadziły w piątek późnym wieczorem czasu polskiego zmasowane uderzenia na Iran. Według mediów w Meszhedzie Izrael próbował zabić najwyższego przywódcę Iranu Modżtabę Chameneiego.",
       "lead_source_name": "Rzeczpospolita",
-      "lead_source_url": "https://www.rp.pl/konflikty-zbrojne/art45705461-tysiace-amerykanow-moglo-utknac-na-kubie-donald-trump-zapowiada-dzialania",
-      "source_count": 4,
-      "publisher_count": 4,
+      "lead_source_url": "https://www.rp.pl/konflikty-zbrojne/art45706911-usa-i-izrael-zaatakowaly-iran-celem-w-meszhedzie-mial-byc-najwyzszy-przywodca-kraju",
+      "source_count": 5,
+      "publisher_count": 5,
       "sources": [
         {
           "name": "Rzeczpospolita",
           "profile": "dziennik",
           "publisher_group": "Gremi Media",
-          "original_title": "Tysiące Amerykanów mogło utknąć na Kubie. Donald Trump zapowiada działania",
-          "url": "https://www.rp.pl/konflikty-zbrojne/art45705461-tysiace-amerykanow-moglo-utknac-na-kubie-donald-trump-zapowiada-dzialania"
+          "original_title": "USA i Izrael zaatakowały Iran. Celem w Meszhedzie miał być najwyższy przywódca kraju",
+          "url": "https://www.rp.pl/konflikty-zbrojne/art45706911-usa-i-izrael-zaatakowaly-iran-celem-w-meszhedzie-mial-byc-najwyzszy-przywodca-kraju"
         },
         {
-          "name": "Polsat News — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Tysiące Amerykanów utknęły na Kubie. Donald Trump zabrał głos",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-31/tysiace-amerykanow-utknely-na-kubie-trump-zabral-glos/"
-        },
-        {
-          "name": "WP Wiadomości",
+          "name": "wPolityce.pl — Świat",
           "profile": "portal",
-          "publisher_group": "Wirtualna Polska Holding",
-          "original_title": "Trump: Pracujemy nad wydostaniem Amerykanów z Kuby",
-          "url": "https://wiadomosci.wp.pl/trump-pracujemy-nad-wydostaniem-amerykanow-z-kuby-7367668144863712a"
-        },
-        {
-          "name": "RMF24 — Świat",
-          "profile": "nadawca",
-          "publisher_group": "Grupa RMF",
-          "original_title": "Tysiące Amerykanów utknęło na Kubie. Trump szuka sposobu, by ich wydostać",
-          "url": "https://www.rmf24.pl/fakty/swiat/news-tysiace-amerykanow-utknelo-na-kubie-trump-szuka-sposobu-by-i,nIdn,1032409"
-        }
-      ]
-    },
-    {
-      "id": "polska-rosyjski-dron-w-polskiej-przestrzeni-msz-przekazao-note-p",
-      "category": "Polska",
-      "title": "Polska wysłała Rosji notę protestacyjną ze zdjęciami drona. „Zastrzegamy prawo do wszelkich niezbędnych kroków”",
-      "what_happened": "Rzecznik MSZ Maciej Wewiór poinformował PAP, że resort przekazał stronie rosyjskiej notę protestacyjną w związku z naruszeniem polskiej przestrzeni powietrznej przez rosyjski dron uderzeniowy 26 grudnia br.",
-      "lead_source_name": "Bankier.pl",
-      "lead_source_url": "https://www.bankier.pl/wiadomosc/polska-wyslala-rosji-note-protestacyjna-ze-zdjeciami-drona-zastrzegamy-prawo-do-wszelkich-niezbednych-krokow-9244919.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
-      "source_count": 4,
-      "publisher_count": 4,
-      "sources": [
-        {
-          "name": "Defence24",
-          "profile": "branzowe",
-          "publisher_group": "Grupa Defence24",
-          "original_title": "Rosyjski dron w polskiej przestrzeni. MSZ przekazało notę protestacyjną",
-          "url": "https://defence24.pl/wiadomosci/rosyjski-dron-w-polskiej-przestrzeni-msz-przekazalo-note-protestacyjna"
-        },
-        {
-          "name": "Polsat News — Polska",
-          "profile": "nadawca",
-          "publisher_group": "Grupa Polsat Plus",
-          "original_title": "MSZ reaguje na działania Rosji, przekazano notę protestacyjną. \"Stanowczo potępiamy\"",
-          "url": "https://www.polsatnews.pl/wiadomosc/2026-12-31/msz-reaguje-na-dzialania-rosji-przekazano-note-protestacyjna-stanowczo-potepiamy/"
-        },
-        {
-          "name": "Bankier.pl",
-          "profile": "branzowe",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Polska wysłała Rosji notę protestacyjną ze zdjęciami drona. „Zastrzegamy prawo do wszelkich niezbędnych kroków”",
-          "url": "https://www.bankier.pl/wiadomosc/polska-wyslala-rosji-note-protestacyjna-ze-zdjeciami-drona-zastrzegamy-prawo-do-wszelkich-niezbednych-krokow-9244919.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+          "publisher_group": "Fratria",
+          "original_title": "USA i Izrael zaatakowały Iran! Próba zabicia Chameneiego",
+          "url": "https://wpolityce.pl/swiat/usa-i-izrael-zaatakowaly-iran-proba-zabicia-chameneiego,453704"
         },
         {
           "name": "Gazeta.pl — Wiadomości",
           "profile": "portal",
           "publisher_group": "Grupa Agora",
-          "original_title": "MSZ przekazało Rosji notę protestacyjną. \"Domagamy się zaprzestania tego rodzaju działań\"",
-          "url": "https://wiadomosci.gazeta.pl/polityka/7,198012,33200110,msz-przekazalo-rosji-note-protestacyjna-domagamy-sie-zaprzestania.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+          "original_title": "USA i Izrael zaatakowały Iran. Doradcy próbowali odwieść Trumpa od tego pomysłu",
+          "url": "https://wiadomosci.gazeta.pl/swiat/7,198075,33200956,usa-i-izrael-zaatakowaly-iran-doradcy-probowali-odwiesc-trumpa.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Eksplozje w Iranie. Media: USA i Izrael znów zaatakowały",
+          "url": "https://wiadomosci.onet.pl/swiat/eksplozje-w-iranie-usa-i-izrael-znow-zaatakowaly/1s1vqj5"
+        },
+        {
+          "name": "WP Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Wirtualna Polska Holding",
+          "original_title": "Trwa atak na Iran. Media: To on miał być celem Izraela",
+          "url": "https://wiadomosci.wp.pl/trwa-atak-na-iran-to-on-mial-byc-celem-izraela-7368077501581792a"
         }
       ]
     },
     {
-      "id": "tech-bezprecedensowa-fala-cyberatakow-banki-goraczkowo-wzmacniaj",
-      "category": "Tech",
-      "title": "Bezprecedensowa fala cyberataków. Banki gorączkowo wzmacniają systemy",
-      "what_happened": "Rosnące zagrożenie cyberatakami z użyciem sztucznej inteligencji zmusza banki do zaostrzenia procedur bezpieczeństwa. Sektor zmaga się z zakłóceniami w płatnościach cyfrowych, jednak instytucje finansowe zapewniają, że środki klientów są bezpieczne.",
-      "lead_source_name": "Puls Biznesu",
-      "lead_source_url": "https://www.pb.pl/bezprecedensowa-fala-cyberatakow-banki-goraczkowo-wzmacniaja-systemy-1272936",
-      "source_count": 3,
-      "publisher_count": 3,
+      "id": "gospodarka-koniec-chinskiego-giganta-nieruchomosci-upadek-evergr",
+      "category": "Gospodarka",
+      "title": "Koniec chińskiego giganta nieruchomości. Upadek Evergrande i jego twórcy",
+      "what_happened": "Sąd w Chinach formalnie ogłosił upadłość głównej spółki zależnej dawnego giganta rynku nieruchomości Evergrande – poinformowała w piątek agencja dpa.",
+      "lead_source_name": "Parkiet",
+      "lead_source_url": "https://www.parkiet.com/gospodarka-swiatowa/art45706211-koniec-chinskiego-giganta-nieruchomosci-upadek-evergrande-i-jego-tworcy",
+      "source_count": 5,
+      "publisher_count": 5,
       "sources": [
         {
-          "name": "Puls Biznesu",
-          "profile": "dziennik",
-          "publisher_group": "Bonnier Business Polska",
-          "original_title": "Bezprecedensowa fala cyberataków. Banki gorączkowo wzmacniają systemy",
-          "url": "https://www.pb.pl/bezprecedensowa-fala-cyberatakow-banki-goraczkowo-wzmacniaja-systemy-1272936"
-        },
-        {
-          "name": "Rzeczpospolita — Ekonomia",
+          "name": "Parkiet",
           "profile": "dziennik",
           "publisher_group": "Gremi Media",
-          "original_title": "Fala cyberataków. Banki na świecie wzmacniają systemy bezpieczeństwa",
-          "url": "https://www.rp.pl/banki/art45704841-fala-cyberatakow-banki-na-swiecie-wzmacniaja-systemy-bezpieczenstwa"
+          "original_title": "Koniec chińskiego giganta nieruchomości. Upadek Evergrande i jego twórcy",
+          "url": "https://www.parkiet.com/gospodarka-swiatowa/art45706211-koniec-chinskiego-giganta-nieruchomosci-upadek-evergrande-i-jego-tworcy"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Sąd ogłosił upadłość chińskiego giganta. To symbol kryzysu na rynku nieruchomości",
+          "url": "https://businessinsider.com.pl/gospodarka/sad-oglosil-upadlosc-chinskiego-giganta-zalozyciel-skazany-na-dozywocie/kpmxfqe"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Upadek giganta z 330 mld dolarów długu. Finał afery, która wstrząsnęła Chinami",
+          "url": "https://www.bankier.pl/wiadomosc/upadek-giganta-z-330-mld-dolarow-dlugu-final-afery-ktora-wstrzasnela-chinami-9244952.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Symbol kryzysu. Sąd ogłosił upadłość giganta",
+          "url": "https://tvn24.pl/biznes/ze-swiata/symbol-kryzysu-sad-oglosil-upadlosc-giganta-st9413281"
         },
         {
           "name": "Interia — Biznes",
           "profile": "portal",
           "publisher_group": "Grupa Polsat Plus",
-          "original_title": "Bezprecedensowa fala cyberataków. \"Banki gorączkowo wzmacniają systemy\"",
-          "url": "https://biznes.interia.pl/gospodarka/news-bezprecedensowa-fala-cyberatakow-banki-goraczkowo-wzmacniaja,nId,23594831"
+          "original_title": "Chiński gigant na dnie. \"Symbol kryzysu w drugiej gospodarce świata\"",
+          "url": "https://biznes.interia.pl/gospodarka/news-chinski-gigant-na-dnie-symbol-kryzysu-w-drugiej-gospodarce-s,nId,23595112"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-ruszyy-osobiste-konta-inwestycyjne-sposob-na-oszczedz",
+      "category": "Gospodarka",
+      "title": "Ruszyły Osobiste Konta Inwestycyjne. Sposób na oszczędzanie bez podatku Belki",
+      "what_happened": "Jedni powiedzą: wreszcie. Inni będą narzekać, że aby uniknąć podatku od zysków kapitałowych od początku 2027 r., trzeba będzie założyć nowe - dla niektórych pewnie także i skomplikowane - konto.",
+      "lead_source_name": "Parkiet",
+      "lead_source_url": "https://www.parkiet.com/konto-oki/art45585911-ruszyly-osobiste-konta-inwestycyjne-sposob-na-oszczedzanie-bez-podatku-belki",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Parkiet",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Ruszyły Osobiste Konta Inwestycyjne. Sposób na oszczędzanie bez podatku Belki",
+          "url": "https://www.parkiet.com/konto-oki/art45585911-ruszyly-osobiste-konta-inwestycyjne-sposob-na-oszczedzanie-bez-podatku-belki"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Można uniknąć podatku Belki. Banki przedstawiają ofertę osobistych kont",
+          "url": "https://biznes.interia.pl/finanse/news-mozna-uniknac-podatku-belki-banki-przedstawiaja-oferte-osobi,nId,23595068"
+        },
+        {
+          "name": "Business Insider Polska",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Przewodnik po Osobistych Kontach Inwestycyjnych. To musisz wiedzieć o OKI [WYJAŚNIAMY]",
+          "url": "https://businessinsider.com.pl/poradnik-finansowy/inwestowanie/podatek-belki-i-osobiste-konto-inwestycyjne-oto-najwazniejsze-pulapki-oki/d04xl17"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Nowy sposób na uniknięcie podatku Belki. Od 1 stycznia można zakładać OKI",
+          "url": "https://www.bankier.pl/wiadomosc/nowy-sposob-na-unikniecie-podatku-belki-od-dzis-mozna-zakladac-oki-9244946.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Inwestowanie bez podatku Belki. Nowe przepisy od 1 stycznia",
+          "url": "https://tvn24.pl/biznes/pieniadze/inwestowanie-bez-podatku-belki-zmiany-od-1-stycznia-st9413356"
+        }
+      ]
+    },
+    {
+      "id": "swiat-ukraincy-uczcili-rocznice-urodzin-stepana-bandery-marsze-w",
+      "category": "Świat",
+      "title": "We Lwowie i Kijowie uczczono 118. rocznicę urodzin Stepana Bandery",
+      "what_happened": "Ulicami Kijowa oraz Lwowa przeszły w piątek marsze, poświęcone 118. rocznicy urodzin Stepana Bandery, przywódcy ukraińskich nacjonalistów, którzy odpowiedzialni są za czystki etniczne na ludności polskiej na Wołyniu i w Galicji Wschodniej.",
+      "lead_source_name": "Bankier.pl",
+      "lead_source_url": "https://www.bankier.pl/wiadomosc/we-lwowie-i-kijowie-uczczono-118-rocznice-urodzin-stepana-bandery-9244986.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "source_count": 5,
+      "publisher_count": 5,
+      "sources": [
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Ukraińcy uczcili rocznicę urodzin Stepana Bandery. Marsze we Lwowie i Kijowie",
+          "url": "https://wiadomosci.onet.pl/swiat/ukraincy-uczcili-rocznice-urodzin-stepana-bandery-marsze-we-lwowie-i-kijowie/hm27mk3"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "We Lwowie i Kijowie uczczono 118. rocznicę urodzin Stepana Bandery",
+          "url": "https://www.bankier.pl/wiadomosc/we-lwowie-i-kijowie-uczczono-118-rocznice-urodzin-stepana-bandery-9244986.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        },
+        {
+          "name": "wPolityce.pl — Świat",
+          "profile": "portal",
+          "publisher_group": "Fratria",
+          "original_title": "Potem będą chcieli pieniędzy z Polski? Na Ukrainie oddano hołd Banderze!",
+          "url": "https://wpolityce.pl/swiat/potem-beda-chcieli-pieniedzy-z-polski-na-ukrainie-oddano-hold-banderze,453662"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Marsze ku czci Bandery w Kijowie i Lwowie. Świętowali rocznicę urodzin przywódcy OUN",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-marsze-ku-czci-bandery-w-kijowie-i-lwowie-swietowali-rocznic,nIdn,1032456"
+        },
+        {
+          "name": "Interia — Świat",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Marsze we Lwowie i Kijowie. Uczcili urodziny Bandery",
+          "url": "https://wydarzenia.interia.pl/zagranica/news-marsze-we-lwowie-i-kijowie-uczcili-urodziny-bandery,nId,23595323"
+        }
+      ]
+    },
+    {
+      "id": "polska-manifestacja-przed-tk-pozostaje-na-kolejny-rok-jest-decyz",
+      "category": "Polska",
+      "title": "Protest przed Trybunałem Konstytucyjnym zarejestrowany aż do końca listopada 2027 roku",
+      "what_happened": "Zgromadzenie publiczne przed Trybunałem Konstytucyjnym zostało zarejestrowane na kolejny okres - od 6 stycznia do 30 listopada 2027 roku. Informację o przyjęciu zgłoszenia takiego zgromadzenia zamieszczono w BIP warszawskiego Ratusza.",
+      "lead_source_name": "Bankier.pl",
+      "lead_source_url": "https://www.bankier.pl/wiadomosc/protest-przed-trybunalem-konstytucyjnym-zarejestrowany-az-do-konca-listopada-2027-roku-9244989.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Rzeczpospolita",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "Manifestacja przed TK pozostaje na kolejny rok. Jest decyzja",
+          "url": "https://www.rp.pl/sady-i-trybunaly/art45706851-manifestacja-przed-tk-pozostaje-na-kolejny-rok-jest-decyzja"
+        },
+        {
+          "name": "Gazeta.pl — Wiadomości",
+          "profile": "portal",
+          "publisher_group": "Grupa Agora",
+          "original_title": "Nowy protest przed TK niemal na cały 2027 rok. Ratusz: Nie było podstaw do odmowy",
+          "url": "https://wiadomosci.gazeta.pl/polska/7,198073,33200813,nowy-protest-przed-tk-niemal-na-caly-2027-rok-ratusz-nie-bylo.html?utm_source=RSS&utm_medium=RSS&utm_campaign=10199882"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Zapadła decyzja ratusza w sprawie miasteczka przed Trybunałem. \"To oznacza jedno\"",
+          "url": "https://niezalezna.pl/polska/zapadla-decyzja-ratusza-w-sprawie-miasteczka-przed-trybunalem-to-oznacza-jedno/587627"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Protest przed Trybunałem Konstytucyjnym zarejestrowany aż do końca listopada 2027 roku",
+          "url": "https://www.bankier.pl/wiadomosc/protest-przed-trybunalem-konstytucyjnym-zarejestrowany-az-do-konca-listopada-2027-roku-9244989.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
+        }
+      ]
+    },
+    {
+      "id": "swiat-400-tysiecy-rodzin-we-francji-przywitao-rok-bez-pradu-orka",
+      "category": "Świat",
+      "title": "400 tysięcy rodzin we Francji przywitało rok bez prądu. Orkan Eric sparaliżował kraj",
+      "what_happened": "Orkan Eric, który w pierwszy dzień 2027 roku przeszedł nad Francją, odciął od prądu około 400 tys. gospodarstw domowych.",
+      "lead_source_name": "Rzeczpospolita",
+      "lead_source_url": "https://www.rp.pl/kleski-zywiolowe/art45706651-400-tysiecy-rodzin-we-francji-przywitalo-rok-bez-pradu-orkan-eric-sparalizowal-kraj",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Rzeczpospolita",
+          "profile": "dziennik",
+          "publisher_group": "Gremi Media",
+          "original_title": "400 tysięcy rodzin we Francji przywitało rok bez prądu. Orkan Eric sparaliżował kraj",
+          "url": "https://www.rp.pl/kleski-zywiolowe/art45706651-400-tysiecy-rodzin-we-francji-przywitalo-rok-bez-pradu-orkan-eric-sparalizowal-kraj"
+        },
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Atak orkanu Eric we Francji. Setki tysięcy domów w ciemnościach",
+          "url": "https://niezalezna.pl/swiat/atak-orkanu-eric-we-francji-setki-tysiecy-domow-w-ciemnosciach/587667"
+        },
+        {
+          "name": "Onet — Świat",
+          "profile": "portal",
+          "publisher_group": "Ringier Axel Springer Polska",
+          "original_title": "Orkan Eric uderzył we Francję. Setki tysięcy domów bez prądu, rzeki wystąpiły z brzegów [GALERIA]",
+          "url": "https://wiadomosci.onet.pl/swiat/orkan-eric-uderzyl-we-francje-domy-bez-pradu-rzeki-wystapily-z-brzegow-galeria/03f5wm8"
+        },
+        {
+          "name": "RMF24 — Świat",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Orkan Eric uderzył we Francję. Silny wiatr sparaliżował kraj, około 400 tys. gospodarstw bez prądu",
+          "url": "https://www.rmf24.pl/fakty/swiat/news-orkan-eric-uderzyl-we-francje-silny-wiatr-sparalizowal-kraj-,nIdn,1032458"
+        }
+      ]
+    },
+    {
+      "id": "polska-tragiczna-noc-sylwestrowa-w-katowicach-nie-zyja-dwie-osob",
+      "category": "Polska",
+      "title": "Tragiczna noc sylwestrowa w Katowicach. Nie żyją dwie osoby",
+      "what_happened": "Dwie osoby zginęły w noc sylwestrową w Katowicach wskutek pożaru w pustostanie w dzielnicy Józefowiec. Pożar wybuchł około północy w pustostanie znajdującym się niespełna kilometr od miejsca dużej zabawy noworocznej przy Spodku.",
+      "lead_source_name": "Niezależna.pl",
+      "lead_source_url": "https://niezalezna.pl/polska/tragiczna-noc-sylwestrowa-w-katowicach-nie-zyja-dwie-osoby/587629",
+      "source_count": 4,
+      "publisher_count": 4,
+      "sources": [
+        {
+          "name": "Niezależna.pl",
+          "profile": "portal",
+          "publisher_group": "Słowo Niezależne",
+          "original_title": "Tragiczna noc sylwestrowa w Katowicach. Nie żyją dwie osoby",
+          "url": "https://niezalezna.pl/polska/tragiczna-noc-sylwestrowa-w-katowicach-nie-zyja-dwie-osoby/587629"
+        },
+        {
+          "name": "RMF24 — Fakty",
+          "profile": "nadawca",
+          "publisher_group": "Grupa RMF",
+          "original_title": "Tragiczny sylwester. Dwie osoby nie żyją po pożarze w Katowicach",
+          "url": "https://www.rmf24.pl/fakty/polska/news-tragiczny-sylwester-dwie-osoby-nie-zyja-po-pozarze-w-katowic,nIdn,1032418"
+        },
+        {
+          "name": "TVN24 — Polska",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Pożar w noc sylwestrową, nie żyją dwie osoby",
+          "url": "https://tvn24.pl/katowice/katowice-pozar-w-noc-sylwestrowa-nie-zyja-dwie-osoby-st9412986"
+        },
+        {
+          "name": "Interia — Kraj",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Tragiczny pożar w sylwestrową noc. Dwie osoby zginęły w Katowicach",
+          "url": "https://wydarzenia.interia.pl/kraj/news-tragiczny-pozar-w-sylwestrowa-noc-dwie-osoby-zginely-w-katow,nId,23594944"
+        }
+      ]
+    },
+    {
+      "id": "gospodarka-od-1-stycznia-2027-roku-wyzsza-pensja-minimalna-ile-p",
+      "category": "Gospodarka",
+      "title": "Od 1 stycznia 2027 roku wyższa pensja minimalna. Ile pieniędzy trafi na konta pracowników?",
+      "what_happened": "Od 1 stycznia 2027 r. minimalne wynagrodzenie za pracę wzrosło o 144 zł do 4950 zł brutto, a minimalna stawka godzinowa do 32,30 zł. W ciągu dekady pensja minimalna zwiększyła się o 3100 zł, czyli ponad 2,5-krotnie.",
+      "lead_source_name": "Infor.pl — Prawo",
+      "lead_source_url": "https://www.infor.pl/prawo/praca/praca/7738849,od-1-stycznia-2027-roku-wyzsza-pensja-minimalna-ile-pieniedzy-trafi-na-konta-pracownikow.html",
+      "source_count": 3,
+      "publisher_count": 3,
+      "sources": [
+        {
+          "name": "Infor.pl — Prawo",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Infor PL",
+          "original_title": "Od 1 stycznia 2027 roku wyższa pensja minimalna. Ile pieniędzy trafi na konta pracowników?",
+          "url": "https://www.infor.pl/prawo/praca/praca/7738849,od-1-stycznia-2027-roku-wyzsza-pensja-minimalna-ile-pieniedzy-trafi-na-konta-pracownikow.html"
+        },
+        {
+          "name": "TVN24 — Biznes",
+          "profile": "nadawca",
+          "publisher_group": "Warner Bros. Discovery",
+          "original_title": "Najniższa krajowa w 2027 roku. Nowa płaca minimalna",
+          "url": "https://tvn24.pl/biznes/pieniadze/najnizsza-krajowa-w-2027-roku-nowa-placa-minimalna-st9412995"
+        },
+        {
+          "name": "Interia — Biznes",
+          "profile": "portal",
+          "publisher_group": "Grupa Polsat Plus",
+          "original_title": "Od stycznia wzrośnie najniższa krajowa. Nie wszyscy zyskają tyle samo",
+          "url": "https://biznes.interia.pl/praca/news-placa-minimalna-2027-zmiany-odczuja-miliony-pracownikow,nId,23593245"
+        }
+      ]
+    },
+    {
+      "id": "tech-wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla",
+      "category": "Tech",
+      "title": "Wykradziono dane gości znanej sieci hoteli. Ostrzeżenie dla polskich klientów",
+      "what_happened": "Wykradziono dane gości hotelowych grupy Accor, której częścią są takie marki jak m.in. Novotel czy Sofitel. Incydent obejmuje informacje o rezerwacjach i kartach płatniczych klientów.",
+      "lead_source_name": "CyberDefence24",
+      "lead_source_url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow",
+      "source_count": 2,
+      "publisher_count": 2,
+      "sources": [
+        {
+          "name": "CyberDefence24",
+          "profile": "branzowe",
+          "publisher_group": "Grupa Defence24",
+          "original_title": "Wykradziono dane gości znanej sieci hoteli. Ostrzeżenie dla polskich klientów",
+          "url": "https://cyberdefence24.pl/cyberbezpieczenstwo/wycieki-danych/wykradziono-dane-gosci-znanej-sieci-hoteli-ostrzezenie-dla-polskich-klientow"
+        },
+        {
+          "name": "Bankier.pl",
+          "profile": "branzowe",
+          "publisher_group": "Bonnier Business Polska",
+          "original_title": "Goście tych hoteli są na celowniku oszustów. Wyciekły dane rezerwacji",
+          "url": "https://www.bankier.pl/wiadomosc/goscie-tych-hoteli-sa-na-celowniku-oszustow-wyciekly-dane-rezerwacji-9244962.html?utm_source=RSS&utm_medium=RSS&utm_campaign=Wiadomosci"
         }
       ]
     }
